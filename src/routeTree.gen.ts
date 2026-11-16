@@ -9,31 +9,31 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as LocaleRouteImport } from './routes/$locale'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LocaleRouteImport } from './routes/$locale'
 import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
-import { Route as LocaleServicesRouteImport } from './routes/$locale/services'
-import { Route as LocalePrivacyRouteImport } from './routes/$locale/privacy'
-import { Route as LocaleCookiesRouteImport } from './routes/$locale/cookies'
-import { Route as LocaleContactRouteImport } from './routes/$locale/contact'
 import { Route as LocaleAboutRouteImport } from './routes/$locale/about'
-import { Route as LocaleServicesIndexRouteImport } from './routes/$locale/services/index'
-import { Route as LocaleCasesIndexRouteImport } from './routes/$locale/cases/index'
+import { Route as LocaleContactRouteImport } from './routes/$locale/contact'
+import { Route as LocaleCookiesRouteImport } from './routes/$locale/cookies'
+import { Route as LocalePrivacyRouteImport } from './routes/$locale/privacy'
+import { Route as LocaleServicesRouteImport } from './routes/$locale/services'
 import { Route as LocaleBlogIndexRouteImport } from './routes/$locale/blog/index'
-import { Route as LocaleServicesSlugRouteImport } from './routes/$locale/services/$slug'
-import { Route as LocaleCasesSlugRouteImport } from './routes/$locale/cases/$slug'
 import { Route as LocaleBlogSlugRouteImport } from './routes/$locale/blog/$slug'
-import { Route as LocaleBlogCategoriaCategoriaRouteImport } from './routes/$locale/blog/categoria/$categoria'
+import { Route as LocaleCasesIndexRouteImport } from './routes/$locale/cases/index'
+import { Route as LocaleCasesSlugRouteImport } from './routes/$locale/cases/$slug'
+import { Route as LocaleServicesIndexRouteImport } from './routes/$locale/services/index'
+import { Route as LocaleServicesSlugRouteImport } from './routes/$locale/services/$slug'
 import { Route as LocaleBlogBuscaTermoRouteImport } from './routes/$locale/blog/busca/$termo'
+import { Route as LocaleBlogCategoriaCategoriaRouteImport } from './routes/$locale/blog/categoria/$categoria'
 
-const LocaleRoute = LocaleRouteImport.update({
-  id: '/$locale',
-  path: '/$locale',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleRoute = LocaleRouteImport.update({
+  id: '/$locale',
+  path: '/$locale',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocaleIndexRoute = LocaleIndexRouteImport.update({
@@ -41,19 +41,9 @@ const LocaleIndexRoute = LocaleIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LocaleRoute,
 } as any)
-const LocaleServicesRoute = LocaleServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => LocaleRoute,
-} as any)
-const LocalePrivacyRoute = LocalePrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => LocaleRoute,
-} as any)
-const LocaleCookiesRoute = LocaleCookiesRouteImport.update({
-  id: '/cookies',
-  path: '/cookies',
+const LocaleAboutRoute = LocaleAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => LocaleRoute,
 } as any)
 const LocaleContactRoute = LocaleContactRouteImport.update({
@@ -61,19 +51,19 @@ const LocaleContactRoute = LocaleContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => LocaleRoute,
 } as any)
-const LocaleAboutRoute = LocaleAboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const LocaleCookiesRoute = LocaleCookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
   getParentRoute: () => LocaleRoute,
 } as any)
-const LocaleServicesIndexRoute = LocaleServicesIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => LocaleServicesRoute,
+const LocalePrivacyRoute = LocalePrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => LocaleRoute,
 } as any)
-const LocaleCasesIndexRoute = LocaleCasesIndexRouteImport.update({
-  id: '/cases/',
-  path: '/cases/',
+const LocaleServicesRoute = LocaleServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
   getParentRoute: () => LocaleRoute,
 } as any)
 const LocaleBlogIndexRoute = LocaleBlogIndexRouteImport.update({
@@ -81,19 +71,34 @@ const LocaleBlogIndexRoute = LocaleBlogIndexRouteImport.update({
   path: '/blog/',
   getParentRoute: () => LocaleRoute,
 } as any)
-const LocaleServicesSlugRoute = LocaleServicesSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => LocaleServicesRoute,
+const LocaleBlogSlugRoute = LocaleBlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleCasesIndexRoute = LocaleCasesIndexRouteImport.update({
+  id: '/cases/',
+  path: '/cases/',
+  getParentRoute: () => LocaleRoute,
 } as any)
 const LocaleCasesSlugRoute = LocaleCasesSlugRouteImport.update({
   id: '/cases/$slug',
   path: '/cases/$slug',
   getParentRoute: () => LocaleRoute,
 } as any)
-const LocaleBlogSlugRoute = LocaleBlogSlugRouteImport.update({
-  id: '/blog/$slug',
-  path: '/blog/$slug',
+const LocaleServicesIndexRoute = LocaleServicesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LocaleServicesRoute,
+} as any)
+const LocaleServicesSlugRoute = LocaleServicesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => LocaleServicesRoute,
+} as any)
+const LocaleBlogBuscaTermoRoute = LocaleBlogBuscaTermoRouteImport.update({
+  id: '/blog/busca/$termo',
+  path: '/blog/busca/$termo',
   getParentRoute: () => LocaleRoute,
 } as any)
 const LocaleBlogCategoriaCategoriaRoute =
@@ -102,11 +107,6 @@ const LocaleBlogCategoriaCategoriaRoute =
     path: '/blog/categoria/$categoria',
     getParentRoute: () => LocaleRoute,
   } as any)
-const LocaleBlogBuscaTermoRoute = LocaleBlogBuscaTermoRouteImport.update({
-  id: '/blog/busca/$termo',
-  path: '/blog/busca/$termo',
-  getParentRoute: () => LocaleRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -223,18 +223,18 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/$locale': {
-      id: '/$locale'
-      path: '/$locale'
-      fullPath: '/$locale'
-      preLoaderRoute: typeof LocaleRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale': {
+      id: '/$locale'
+      path: '/$locale'
+      fullPath: '/$locale'
+      preLoaderRoute: typeof LocaleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/': {
@@ -244,25 +244,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleIndexRouteImport
       parentRoute: typeof LocaleRoute
     }
-    '/$locale/services': {
-      id: '/$locale/services'
-      path: '/services'
-      fullPath: '/$locale/services'
-      preLoaderRoute: typeof LocaleServicesRouteImport
-      parentRoute: typeof LocaleRoute
-    }
-    '/$locale/privacy': {
-      id: '/$locale/privacy'
-      path: '/privacy'
-      fullPath: '/$locale/privacy'
-      preLoaderRoute: typeof LocalePrivacyRouteImport
-      parentRoute: typeof LocaleRoute
-    }
-    '/$locale/cookies': {
-      id: '/$locale/cookies'
-      path: '/cookies'
-      fullPath: '/$locale/cookies'
-      preLoaderRoute: typeof LocaleCookiesRouteImport
+    '/$locale/about': {
+      id: '/$locale/about'
+      path: '/about'
+      fullPath: '/$locale/about'
+      preLoaderRoute: typeof LocaleAboutRouteImport
       parentRoute: typeof LocaleRoute
     }
     '/$locale/contact': {
@@ -272,25 +258,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleContactRouteImport
       parentRoute: typeof LocaleRoute
     }
-    '/$locale/about': {
-      id: '/$locale/about'
-      path: '/about'
-      fullPath: '/$locale/about'
-      preLoaderRoute: typeof LocaleAboutRouteImport
+    '/$locale/cookies': {
+      id: '/$locale/cookies'
+      path: '/cookies'
+      fullPath: '/$locale/cookies'
+      preLoaderRoute: typeof LocaleCookiesRouteImport
       parentRoute: typeof LocaleRoute
     }
-    '/$locale/services/': {
-      id: '/$locale/services/'
-      path: '/'
-      fullPath: '/$locale/services/'
-      preLoaderRoute: typeof LocaleServicesIndexRouteImport
-      parentRoute: typeof LocaleServicesRoute
+    '/$locale/privacy': {
+      id: '/$locale/privacy'
+      path: '/privacy'
+      fullPath: '/$locale/privacy'
+      preLoaderRoute: typeof LocalePrivacyRouteImport
+      parentRoute: typeof LocaleRoute
     }
-    '/$locale/cases/': {
-      id: '/$locale/cases/'
-      path: '/cases'
-      fullPath: '/$locale/cases/'
-      preLoaderRoute: typeof LocaleCasesIndexRouteImport
+    '/$locale/services': {
+      id: '/$locale/services'
+      path: '/services'
+      fullPath: '/$locale/services'
+      preLoaderRoute: typeof LocaleServicesRouteImport
       parentRoute: typeof LocaleRoute
     }
     '/$locale/blog/': {
@@ -300,12 +286,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleBlogIndexRouteImport
       parentRoute: typeof LocaleRoute
     }
-    '/$locale/services/$slug': {
-      id: '/$locale/services/$slug'
-      path: '/$slug'
-      fullPath: '/$locale/services/$slug'
-      preLoaderRoute: typeof LocaleServicesSlugRouteImport
-      parentRoute: typeof LocaleServicesRoute
+    '/$locale/blog/$slug': {
+      id: '/$locale/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/$locale/blog/$slug'
+      preLoaderRoute: typeof LocaleBlogSlugRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/cases/': {
+      id: '/$locale/cases/'
+      path: '/cases'
+      fullPath: '/$locale/cases/'
+      preLoaderRoute: typeof LocaleCasesIndexRouteImport
+      parentRoute: typeof LocaleRoute
     }
     '/$locale/cases/$slug': {
       id: '/$locale/cases/$slug'
@@ -314,11 +307,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleCasesSlugRouteImport
       parentRoute: typeof LocaleRoute
     }
-    '/$locale/blog/$slug': {
-      id: '/$locale/blog/$slug'
-      path: '/blog/$slug'
-      fullPath: '/$locale/blog/$slug'
-      preLoaderRoute: typeof LocaleBlogSlugRouteImport
+    '/$locale/services/': {
+      id: '/$locale/services/'
+      path: '/'
+      fullPath: '/$locale/services/'
+      preLoaderRoute: typeof LocaleServicesIndexRouteImport
+      parentRoute: typeof LocaleServicesRoute
+    }
+    '/$locale/services/$slug': {
+      id: '/$locale/services/$slug'
+      path: '/$slug'
+      fullPath: '/$locale/services/$slug'
+      preLoaderRoute: typeof LocaleServicesSlugRouteImport
+      parentRoute: typeof LocaleServicesRoute
+    }
+    '/$locale/blog/busca/$termo': {
+      id: '/$locale/blog/busca/$termo'
+      path: '/blog/busca/$termo'
+      fullPath: '/$locale/blog/busca/$termo'
+      preLoaderRoute: typeof LocaleBlogBuscaTermoRouteImport
       parentRoute: typeof LocaleRoute
     }
     '/$locale/blog/categoria/$categoria': {
@@ -326,13 +333,6 @@ declare module '@tanstack/react-router' {
       path: '/blog/categoria/$categoria'
       fullPath: '/$locale/blog/categoria/$categoria'
       preLoaderRoute: typeof LocaleBlogCategoriaCategoriaRouteImport
-      parentRoute: typeof LocaleRoute
-    }
-    '/$locale/blog/busca/$termo': {
-      id: '/$locale/blog/busca/$termo'
-      path: '/blog/busca/$termo'
-      fullPath: '/$locale/blog/busca/$termo'
-      preLoaderRoute: typeof LocaleBlogBuscaTermoRouteImport
       parentRoute: typeof LocaleRoute
     }
   }

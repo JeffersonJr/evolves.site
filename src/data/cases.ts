@@ -104,7 +104,7 @@ export const casesData: CaseStudy[] = [
     scope:
       "Portal Institucional, Blog Doutrinário, Filtro Inteligente de Qualificação & Otimização LLMs",
     country: "🇧🇷 Santos & Praia Grande, SP",
-    liveUrl: "https://uniaofraternal.evolves.site/",
+    liveUrl: "https://arlsuniaofraternal.com.br/",
     text: "Presença digital para uma das oficinas maçônicas mais respeitadas do litoral paulista, com blog semântico e sistema inteligente de captação e filtragem de candidatos.",
     tags: [
       "Institucional",
@@ -169,7 +169,7 @@ export const casesData: CaseStudy[] = [
     scope:
       "Portal da Potência, Acervo do Rito, Biblioteca Dinâmica de Conteúdos & Gestão Institucional",
     country: "🇧🇷 Brasil · Âmbito Nacional",
-    liveUrl: "https://glebra.evolves.site/",
+    liveUrl: "https://glebra.com.br/",
     text: "Portal oficial da potência para o Rito de Memphis-Misraïm no Brasil, reunindo doutrina ancestral, história dos colégios e uma biblioteca dinâmica de conteúdos maçônicos.",
     tags: [
       "Potência Maçônica",

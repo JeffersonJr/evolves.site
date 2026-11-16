@@ -1,6 +1,6 @@
 import { r as __toESM } from "../_runtime.mjs";
 import { c as require_react } from "./@radix-ui/react-accordion+[...].mjs";
-import processModule from "node:process";
+import process from "node:process";
 //#region node_modules/@vercel/speed-insights/dist/react/index.mjs
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var initQueue = () => {
@@ -76,12 +76,12 @@ function injectSpeedInsights(props = {}, confString) {
 	} };
 }
 function getBasePath() {
-	if (typeof processModule === "undefined" || typeof processModule.env === "undefined") return;
-	return processModule.env.REACT_APP_VERCEL_OBSERVABILITY_BASEPATH;
+	if (typeof process === "undefined" || typeof process.env === "undefined") return;
+	return process.env.REACT_APP_VERCEL_OBSERVABILITY_BASEPATH;
 }
 function getConfigString() {
-	if (typeof processModule === "undefined" || typeof processModule.env === "undefined") return;
-	return processModule.env.REACT_APP_VERCEL_OBSERVABILITY_CLIENT_CONFIG;
+	if (typeof process === "undefined" || typeof process.env === "undefined") return;
+	return process.env.REACT_APP_VERCEL_OBSERVABILITY_CLIENT_CONFIG;
 }
 function SpeedInsights(props) {
 	(0, import_react.useEffect)(() => {
