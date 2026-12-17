@@ -13,7 +13,7 @@ function CookiesPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <main className="flex-1 mx-auto max-w-4xl px-6 py-32 sm:py-40">
+      <main lang="pt-BR" className="flex-1 mx-auto max-w-4xl px-6 py-32 sm:py-40">
         <h1 className="mb-8 text-4xl font-semibold tracking-tight sm:text-5xl">
           Política de Cookies
         </h1>

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/$locale/contact")({
         mainEntity: {
           "@type": "Organization",
           name: "Evolves Tecnologia",
-          email: "contato@evolves.site",
+          email: "contato@evolvestecnologia.com.br",
           telephone: "+55-13-98132-6869",
         },
       },

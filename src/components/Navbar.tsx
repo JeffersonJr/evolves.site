@@ -17,12 +17,20 @@ export function Navbar() {
   const drawerRef = useRef<HTMLDivElement>(null);
 
   const links = [
-    { label: t.nav.services, to: "/$locale/" as const, hash: "services" },
-    { label: t.nav.cases, to: "/$locale/cases" as const },
-    { label: t.nav.infrastructure, to: "/$locale/" as const, hash: "infrastructure" },
-    { label: t.nav.pricing, to: "/$locale/" as const, hash: "pricing" },
-    { label: "Blog", to: "/$locale/blog" as const },
-    { label: t.nav.about, to: "/$locale/about" as const },
+    {
+      label: t.nav.services,
+      to: "/$locale/services" as const,
+      hash: undefined,
+    },
+    { label: t.nav.cases, to: "/$locale/cases" as const, hash: undefined },
+    {
+      label: t.nav.infrastructure,
+      to: "/$locale" as const,
+      hash: "infrastructure",
+    },
+    { label: t.nav.pricing, to: "/$locale" as const, hash: "pricing" },
+    { label: "Blog", to: "/$locale/blog" as const, hash: undefined },
+    { label: t.nav.about, to: "/$locale/about" as const, hash: undefined },
   ];
 
   useEffect(() => {
@@ -53,7 +61,7 @@ export function Navbar() {
           {/* Brand */}
           <div className="flex items-center gap-5">
             <Link
-              to="/$locale/"
+              to="/$locale"
               params={{ locale }}
               className="flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-lg"
               onClick={() => setOpen(false)}
@@ -61,7 +69,8 @@ export function Navbar() {
             >
               <img
                 src={logo}
-                alt="Evolves"
+                alt="Evolves Tecnologia"
+                title="Evolves Tecnologia"
                 width={96}
                 height={24}
                 fetchPriority="high"
@@ -70,14 +79,18 @@ export function Navbar() {
               />
               <img
                 src={scrolled || open ? logoGray : logoWhite}
-                alt="Evolves"
+                alt="Evolves Tecnologia"
+                title="Evolves Tecnologia"
                 width={96}
                 height={24}
                 fetchPriority="high"
                 decoding="async"
                 className="h-6 w-auto hidden dark:block"
               />
-              <span className="text-[10px] text-muted-foreground font-medium" aria-hidden="true">
+              <span
+                className="text-[10px] text-muted-foreground font-medium"
+                aria-hidden="true"
+              >
                 ®
               </span>
             </Link>

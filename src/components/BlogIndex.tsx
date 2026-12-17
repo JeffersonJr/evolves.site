@@ -1,10 +1,11 @@
 import { blogPosts } from "@/data/blog";
-import { toFriendlySlug } from "@/lib/blog-url";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { blogCategoryDescriptions } from "@/data/blog-categories";
+import { matchesBlogSearch, toFriendlySlug } from "@/lib/blog-url";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ArrowRight, Search } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useLocale } from "@/lib/i18n-urls";
 
 export function BlogIndex({
@@ -18,24 +19,15 @@ export function BlogIndex({
   const locale = useLocale();
   const [searchQuery, setSearchQuery] = useState(initialTerm);
 
-  const normalize = (value: string) =>
-    value
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, " ")
-      .trim();
+  useEffect(() => setSearchQuery(initialTerm), [initialTerm]);
 
   const categories = Array.from(new Set(blogPosts.map((p) => p.category)));
 
-  const filteredPosts = blogPosts.filter((p) => {
-    const matchesCategory = !initialCategory || p.category === initialCategory;
-    const query = normalize(initialTerm);
-    const content = normalize(`${p.title} ${p.excerpt} ${p.category}`);
-    const matchesSearch =
-      !query || query.split(" ").every((word) => content.includes(word));
-    return matchesCategory && matchesSearch;
-  });
+  const filteredPosts = blogPosts.filter(
+    (post) =>
+      (!initialCategory || post.category === initialCategory) &&
+      matchesBlogSearch(post, initialTerm),
+  );
 
   const showFeatured =
     filteredPosts.length > 0 && !initialTerm && !initialCategory;
@@ -46,10 +38,13 @@ export function BlogIndex({
     event.preventDefault();
     const term = toFriendlySlug(searchQuery);
     if (!term) {
-      void navigate({ to: "/blog" });
+      void navigate({ to: "/$locale/blog", params: { locale } });
       return;
     }
-    void navigate({ to: "/blog/busca/$termo", params: { termo: term } });
+    void navigate({
+      to: "/$locale/blog/busca/$termo",
+      params: { locale, termo: term },
+    });
   }
 
   return (
@@ -65,8 +60,9 @@ export function BlogIndex({
                 : "Blog Evolves"}
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl">
-            Artigos, tendências e dicas sobre desenvolvimento, design, IA e SEO
-            para alavancar o seu negócio digital.
+            {initialCategory
+              ? blogCategoryDescriptions[initialCategory]
+              : "Guias práticos sobre desenvolvimento web, design, IA e SEO para empresas."}
           </p>
         </div>
 
@@ -110,6 +106,7 @@ export function BlogIndex({
               maxLength={80}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="block w-full rounded-full border border-border bg-background py-2.5 pl-10 pr-24 text-sm outline-none transition focus:border-primary focus:ring-1 focus:ring-primary"
+              aria-label="Buscar artigos"
               placeholder="Buscar artigos..."
             />
             <button
@@ -184,8 +181,9 @@ export function BlogIndex({
                   height={450}
                   fetchPriority="high"
                   decoding="async"
-                  src={featuredPost.image}
-                  alt={featuredPost.title}
+                  src={featuredPost.imageThumbnail}
+                  alt={featuredPost.imageAlt}
+                  title={featuredPost.title}
                   className="w-full h-full object-cover rounded-3xl"
                 />
               </div>
@@ -222,8 +220,9 @@ export function BlogIndex({
                     height={450}
                     loading="lazy"
                     decoding="async"
-                    src={post.image}
-                    alt={post.title}
+                    src={post.imageThumbnail}
+                    alt={post.imageAlt}
+                    title={post.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>

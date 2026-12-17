@@ -1,10 +1,6 @@
-import caseHidrolinfa from "@/assets/case-hidrolinfa.webp";
 import caseHidrolinfaSm from "@/assets/case-hidrolinfa-sm.webp";
-import caseUniaofraternal from "@/assets/case-uniaofraternal.webp";
 import caseUniaofraternalSm from "@/assets/case-uniaofraternal-sm.webp";
-import caseGlebra from "@/assets/case-glebra.webp";
 import caseGlebraSm from "@/assets/case-glebra-sm.webp";
-import caseKura from "@/assets/case-kura-terapias.webp";
 import caseKuraSm from "@/assets/case-kura-terapias-sm.webp";
 
 export interface CaseFeature {
@@ -16,6 +12,7 @@ export interface CaseStudy {
   slug: string;
   img: string;
   imgSm?: string;
+  imageAlt: string;
   category: string;
   title: string;
   client?: string;
@@ -36,7 +33,9 @@ export interface CaseStudy {
 export const casesData: CaseStudy[] = [
   {
     slug: "hidrolinfa-portugal",
-    img: caseHidrolinfa,
+    imageAlt:
+      "Prévia do site Hidrolinfa Detox Portugal desenvolvido pela Evolves",
+    img: "/images/cases/hidrolinfa-portugal.webp",
     imgSm: caseHidrolinfaSm,
     category: "Clínica & Bem-Estar · Portugal",
     title: "Hidrolinfa Detox Portugal",
@@ -95,7 +94,9 @@ export const casesData: CaseStudy[] = [
   },
   {
     slug: "uniao-fraternal",
-    img: caseUniaofraternal,
+    imageAlt:
+      "Prévia do portal institucional ARLS União Fraternal desenvolvido pela Evolves",
+    img: "/images/cases/uniao-fraternal.webp",
     imgSm: caseUniaofraternalSm,
     category: "Instituição Tradicional & Portal Web",
     title: "ARLS União Fraternal nº 3567",
@@ -160,7 +161,9 @@ export const casesData: CaseStudy[] = [
   },
   {
     slug: "glebra-grande-loja-egipcia",
-    img: caseGlebra,
+    imageAlt:
+      "Prévia do portal e biblioteca digital GLEBRA desenvolvidos pela Evolves",
+    img: "/images/cases/glebra-grande-loja-egipcia.webp",
     imgSm: caseGlebraSm,
     category: "Potência Maçônica & Biblioteca Digital",
     title: "GLEBRA · Grande Loja Egípcia Brasileira",
@@ -224,7 +227,8 @@ export const casesData: CaseStudy[] = [
   },
   {
     slug: "kura-terapias-naturais",
-    img: caseKura,
+    imageAlt: "Prévia do site Kura Terapias Naturais desenvolvido pela Evolves",
+    img: "/images/cases/kura-terapias-naturais.webp",
     imgSm: caseKuraSm,
     category: "Saúde Natural & Bem-Estar · São Paulo",
     title: "Kura Terapias Naturais",

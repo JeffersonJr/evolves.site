@@ -4,14 +4,7 @@ import { localeFromPathname, type Locale } from "@/lib/i18n-urls";
 import { useRegion } from "./RegionContext";
 
 export type Language =
-  | "pt-BR"
-  | "pt-PT"
-  | "en-US"
-  | "en-GB"
-  | "en"
-  | "es"
-  | "fr"
-  | "it";
+  "pt-BR" | "pt-PT" | "en-US" | "en-GB" | "en" | "es" | "fr" | "it";
 
 export interface LanguageOption {
   code: Language;
@@ -132,6 +125,8 @@ export interface Translations {
     p3Item2: string;
     p3Item3: string;
     p3Metric: string;
+    p4Title: string;
+    p4Desc: string;
     specsCloud: string;
     specsCache: string;
     specsSecurity: string;
@@ -336,6 +331,9 @@ export const DICTIONARY: Record<Language, Translations> = {
       p3Item2: "Código limpo, sustentável e auditável",
       p3Item3: "Conformidade estrita com RGPD (Europa) e LGPD (Brasil)",
       p3Metric: "Métrica: Redução de 60% no tempo de time-to-market",
+      p4Title: "Suporte e monitoramento",
+      p4Desc:
+        "Monitoramento, backups automáticos e suporte técnico conforme o escopo e nível de serviço contratados.",
       specsCloud: "Hostinger Cloud Dedicada",
       specsCache: "LiteSpeed & Redis Caching",
       specsSecurity: "Cloudflare Edge Security & SSL",
@@ -576,6 +574,9 @@ export const DICTIONARY: Record<Language, Translations> = {
       p3Item2: "Código limpo, sustentável e auditável",
       p3Item3: "Conformidade estrita com o RGPD (Europa)",
       p3Metric: "Métrica: Redução de 60% no tempo de time-to-market",
+      p4Title: "Suporte e monitorização",
+      p4Desc:
+        "Monitorização, cópias de segurança automáticas e apoio técnico de acordo com o âmbito e nível de serviço contratados.",
       specsCloud: "Hostinger Cloud Dedicada",
       specsCache: "LiteSpeed & Redis Caching",
       specsSecurity: "Cloudflare Edge Security & SSL",
@@ -818,6 +819,9 @@ export const DICTIONARY: Record<Language, Translations> = {
       p3Item2: "Clean, auditable, and maintainable codebase",
       p3Item3: "Strict GDPR (Europe) and LGPD (Brazil) compliance",
       p3Metric: "Benchmark: 60% faster time-to-market",
+      p4Title: "Support and monitoring",
+      p4Desc:
+        "Monitoring, automated backups and technical support according to the agreed scope and service level.",
       specsCloud: "Dedicated Hostinger Cloud",
       specsCache: "LiteSpeed & Redis Caching",
       specsSecurity: "Cloudflare Edge Security & SSL",
@@ -1059,6 +1063,9 @@ export const DICTIONARY: Record<Language, Translations> = {
       p3Item2: "Clean, auditable, and maintainable codebase",
       p3Item3: "Strict GDPR (Europe) and LGPD (Brazil) compliance",
       p3Metric: "Benchmark: 60% faster time-to-market",
+      p4Title: "Support and monitoring",
+      p4Desc:
+        "Monitoring, automated backups and technical support according to the agreed scope and service level.",
       specsCloud: "Dedicated Hostinger Cloud",
       specsCache: "LiteSpeed & Redis Caching",
       specsSecurity: "Cloudflare Edge Security & SSL",
@@ -1303,6 +1310,9 @@ export const DICTIONARY: Record<Language, Translations> = {
       p3Item2: "Código limpio, sostenible y auditable",
       p3Item3: "Cumplimiento estricto de RGPD (Europa) y LGPD (Brasil)",
       p3Metric: "Métrica: Reducción del 60% en time-to-market",
+      p4Title: "Soporte y monitorización",
+      p4Desc:
+        "Monitorización, copias de seguridad automáticas y soporte técnico según el alcance y nivel de servicio contratados.",
       specsCloud: "Hostinger Cloud Dedicada",
       specsCache: "LiteSpeed & Redis Caching",
       specsSecurity: "Cloudflare Edge Security & SSL",
@@ -1545,6 +1555,9 @@ export const DICTIONARY: Record<Language, Translations> = {
       p3Item2: "Code source propre, durable et auditable",
       p3Item3: "Conformité stricte au RGPD européen",
       p3Metric: "Métrique : 60% d'accélération du time-to-market",
+      p4Title: "Assistance et surveillance",
+      p4Desc:
+        "Surveillance, sauvegardes automatiques et assistance technique selon le périmètre et le niveau de service contractuels.",
       specsCloud: "Hostinger Cloud Dédié",
       specsCache: "LiteSpeed & Redis Caching",
       specsSecurity: "Cloudflare Edge Security & SSL",
@@ -1790,6 +1803,9 @@ export const DICTIONARY: Record<Language, Translations> = {
       p3Item2: "Codice pulito, sostenibile e verificabile",
       p3Item3: "Conformità rigorosa al GDPR europeo",
       p3Metric: "Metrica: Riduzione del 60% del time-to-market",
+      p4Title: "Assistenza e monitoraggio",
+      p4Desc:
+        "Monitoraggio, backup automatici e assistenza tecnica secondo il perimetro e il livello di servizio concordati.",
       specsCloud: "Hostinger Cloud Dedicato",
       specsCache: "LiteSpeed & Redis Caching",
       specsSecurity: "Cloudflare Edge Security & SSL",
@@ -1975,7 +1991,9 @@ const I18nContext = createContext<I18nContextType>({
 export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
   const language = localeToLanguage(localeFromPathname(pathname));
   const { setRegion } = useRegion();
 

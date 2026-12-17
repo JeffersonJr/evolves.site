@@ -15,11 +15,11 @@ export const Route = createFileRoute("/$locale/cases/")({
         name: "Cases da Evolves",
         description:
           "Projetos de sites, sistemas e branding com desafios, soluções e resultados.",
-        url: new URL(localizedPath(locale, "cases"), siteUrl).href,
+        url: new URL(localizedPath("pt", "cases"), siteUrl).href,
       },
       breadcrumbSchema([
-        { name: "Início", path: localizedPath(locale, "home") },
-        { name: "Cases", path: localizedPath(locale, "cases") },
+        { name: "Início", path: localizedPath("pt", "home") },
+        { name: "Cases", path: localizedPath("pt", "cases") },
       ]),
     ]);
   },
@@ -30,7 +30,7 @@ function CasesIndexPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <main className="flex-1 pt-20">
+      <main lang="pt-BR" className="flex-1 pt-20">
         <Cases standalone />
       </main>
       <Footer />

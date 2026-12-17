@@ -1,8 +1,8 @@
 import { useParams } from "@tanstack/react-router";
 import routes from "@/data/i18n-routes.json";
 
-export const LOCALES = routes.locales;
-export type Locale = (typeof LOCALES)[number];
+export type Locale = keyof typeof routes.htmlLang;
+export const LOCALES = routes.locales as Locale[];
 export type PageKey = keyof typeof routes.segments;
 
 export const X_DEFAULT_LOCALE = routes.xDefault as Locale;
@@ -84,7 +84,8 @@ function restToInternal(locale: Locale, rest: string[]): string[] | null {
 
 function restToPublic(locale: Locale, rest: string[]): string[] | null {
   if (rest.length === 0) return [];
-  const page = pageFromInternalSlug(rest[0]) ?? pageFromPublicSlug(locale, rest[0]);
+  const page =
+    pageFromInternalSlug(rest[0]) ?? pageFromPublicSlug(locale, rest[0]);
   if (!page) return null;
   const mapped = [publicSegment(page, locale), ...rest.slice(1)];
   if (page === "blog" && mapped[1]) {
@@ -213,6 +214,20 @@ export function redirectPath(pathname: string): string | null {
   }
 
   const normalized = pathname.replace(/\/$/, "") || "/";
+  // Old router templates were exposed as URLs. Static templates have a
+  // real equivalent; dynamic templates without a slug do not.
+  const template = normalized.replace(/%24/gi, "$");
+  if (template.startsWith("/$locale/")) {
+    const rest = template.slice("/$locale".length);
+    if (rest.includes("$")) return null;
+    const internal = restToInternal("en", splitPath(rest));
+    return internal
+      ? joinPath([
+          CONTENT_DEFAULT_LOCALE,
+          ...(restToPublic(CONTENT_DEFAULT_LOCALE, internal) ?? internal),
+        ])
+      : null;
+  }
   if (normalized === "/") return `/${CONTENT_DEFAULT_LOCALE}`;
 
   const parts = splitPath(normalized);
@@ -223,7 +238,7 @@ export function redirectPath(pathname: string): string | null {
       parts[0],
       ...(restToPublic(parts[0], rest) ?? rest),
     ]);
-    return canonical !== normalized ? canonical : null;
+    return canonical !== pathname ? canonical : null;
   }
 
   const rest = restToInternal("en", parts);

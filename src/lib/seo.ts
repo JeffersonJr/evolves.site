@@ -19,12 +19,14 @@ export function pageUrl(
 
 export const siteUrl = site.url;
 
-const OG_LOCALES = {
-  pt: ["pt_BR", "en_US", "es_ES", "it_IT"],
-  en: ["en_US", "pt_BR", "es_ES", "it_IT"],
+const OG_LOCALES: Record<string, readonly string[]> = {
+  pt: ["pt_BR", "pt_PT", "en_US", "en_GB", "es_ES", "it_IT"],
+  "pt-pt": ["pt_PT", "pt_BR", "en_US", "en_GB", "es_ES", "it_IT"],
+  en: ["en_US", "en_GB", "pt_BR", "pt_PT", "es_ES", "it_IT"],
+  "en-gb": ["en_GB", "en_US", "pt_BR", "pt_PT", "es_ES", "it_IT"],
   es: ["es_ES", "en_US", "pt_BR", "it_IT"],
   it: ["it_IT", "en_US", "pt_BR", "es_ES"],
-} as const;
+};
 
 export function seoHead({
   title,
@@ -32,20 +34,29 @@ export function seoHead({
   path,
   locale,
   image = site.image,
+  imageAlt = site.name,
   type = "website",
   structuredData,
+  editorial = false,
 }: {
   title: string;
   description: string;
   path: string;
   locale: Locale;
   image?: string;
+  imageAlt?: string;
   type?: "website" | "article";
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  editorial?: boolean;
 }) {
-  const publicHref = publicPath(path);
+  const publicHref = publicPath(
+    editorial ? path.replace(/^\/[^/]+/, "/pt") : path,
+  );
   const url = `${site.url}${publicHref}`;
-  const language = htmlLang(locale);
+  const contentLocale = editorial ? "pt" : locale;
+  const language = htmlLang(contentLocale);
+  const imageUrl = new URL(image, site.url).href;
+  const imageId = `${url}#primaryimage`;
   const pageSchema = {
     "@type": "WebPage",
     "@id": `${url}#webpage`,
@@ -54,10 +65,20 @@ export function seoHead({
     description,
     inLanguage: language,
     isPartOf: { "@id": `${site.url}/#website` },
+    publisher: { "@id": `${site.url}/#organization` },
+    primaryImageOfPage: { "@id": imageId },
     ...(type === "article" ? { mainEntity: { "@id": `${url}#article` } } : {}),
   };
   const schemaEntries = [
     pageSchema,
+    {
+      "@type": "ImageObject",
+      "@id": imageId,
+      contentUrl: imageUrl,
+      caption: imageAlt,
+    },
+    organizationSchema,
+    websiteSchema,
     ...(Array.isArray(structuredData)
       ? structuredData
       : structuredData
@@ -73,16 +94,18 @@ export function seoHead({
       { property: "og:url", content: url },
       { property: "og:type", content: type },
       { property: "og:site_name", content: site.name },
-      { property: "og:locale", content: OG_LOCALES[locale][0] },
-      ...OG_LOCALES[locale].slice(1).map((content) => ({
+      { property: "og:locale", content: OG_LOCALES[contentLocale][0] },
+      ...(editorial ? [] : OG_LOCALES[locale].slice(1)).map((content) => ({
         property: "og:locale:alternate",
         content,
       })),
-      { property: "og:image", content: new URL(image, site.url).href },
+      { property: "og:image", content: imageUrl },
+      { property: "og:image:alt", content: imageAlt },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: new URL(image, site.url).href },
+      { name: "twitter:image", content: imageUrl },
+      { name: "twitter:image:alt", content: imageAlt },
       {
         "script:ld+json": {
           "@context": "https://schema.org",
@@ -92,7 +115,7 @@ export function seoHead({
     ],
     links: [
       { rel: "canonical", href: url },
-      ...hreflangLinks(publicHref, site.url),
+      ...(editorial ? [] : hreflangLinks(publicHref, site.url)),
     ],
   };
 }
@@ -118,13 +141,13 @@ export const organizationSchema = {
   alternateName: "Evolves",
   url: site.url,
   logo: new URL("/favicon.png", site.url).href,
-  email: "contato@evolves.site",
+  email: "contato@evolvestecnologia.com.br",
   telephone: "+55-13-98132-6869",
   foundingDate: "2020",
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
-    email: "contato@evolves.site",
+    email: "contato@evolvestecnologia.com.br",
     telephone: "+55-13-98132-6869",
     availableLanguage: ["Portuguese", "English", "Spanish", "Italian"],
   },
@@ -202,7 +225,7 @@ export const websiteSchema = {
   name: "Evolves",
   alternateName: site.name,
   url: site.url,
-  inLanguage: ["pt-BR", "en", "es", "it"],
+  inLanguage: ["pt-BR", "pt-PT", "en-US", "en-GB", "es", "it"],
   publisher: { "@id": `${site.url}/#organization` },
   potentialAction: {
     "@type": "SearchAction",
@@ -288,15 +311,7 @@ export function blogPostingSchema(
       name: post.author,
       url: "https://www.linkedin.com/in/jeffersonjunior/",
     },
-    publisher: {
-      "@type": "Organization",
-      name: site.name,
-      url: site.url,
-      logo: {
-        "@type": "ImageObject",
-        url: new URL("/favicon.png", site.url).href,
-      },
-    },
+    publisher: { "@id": `${site.url}/#organization` },
   };
 }
 
@@ -344,16 +359,11 @@ export function serviceSchema({
     serviceType: name,
     description,
     url,
-    provider: organizationSchema,
+    provider: { "@id": `${site.url}/#organization` },
     areaServed: [
       { "@type": "Country", name: "Brasil" },
       { "@type": "Country", name: "Portugal" },
     ],
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      priceCurrency: "BRL",
-    },
   };
 }
 
@@ -363,13 +373,39 @@ export function pageHead(
   structuredData?: Record<string, unknown> | Record<string, unknown>[],
   overrides?: { title?: string; description?: string },
 ) {
-  const copy = PAGE_SEO[page][locale];
-  const path =
-    page === "home" ? `/${locale}` : `/${locale}/${page}`;
+  const portugueseOnly = [
+    "privacy",
+    "cookies",
+    "about",
+    "services",
+    "cases",
+    "blog",
+  ].includes(page);
+  const copyLocale =
+    portugueseOnly || locale === "pt-pt"
+      ? "pt"
+      : locale === "en-gb"
+        ? "en"
+        : locale;
+  const copy = PAGE_SEO[page][copyLocale] ?? PAGE_SEO[page].pt;
+  const path = page === "home" ? `/${locale}` : `/${locale}/${page}`;
   return seoHead({
     ...copy,
+    title:
+      !portugueseOnly && locale === "pt-pt"
+        ? `${copy.title} · Portugal`
+        : !portugueseOnly && locale === "en-gb"
+          ? `${copy.title} · UK`
+          : copy.title,
+    description:
+      !portugueseOnly && locale === "pt-pt"
+        ? "Informações para empresas em Portugal. " + copy.description
+        : !portugueseOnly && locale === "en-gb"
+          ? "Information for businesses in the UK. " + copy.description
+          : copy.description,
     path,
     locale,
+    editorial: portugueseOnly,
     ...(overrides?.title ? { title: overrides.title } : {}),
     ...(overrides?.description ? { description: overrides.description } : {}),
     structuredData,

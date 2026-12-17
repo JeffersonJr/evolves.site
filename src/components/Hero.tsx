@@ -100,7 +100,7 @@ export function Hero() {
 
           {/* Secondary CTA */}
           <Link
-            to="/$locale/"
+            to="/$locale"
             params={{ locale }}
             hash="cases"
             className="inline-flex items-center gap-2 rounded-full border border-black/[0.1] bg-black/[0.03] px-6 py-3 text-sm font-medium text-foreground backdrop-blur-sm transition-all hover:bg-black/[0.06] dark:border-white/[0.1] dark:bg-white/[0.04] dark:hover:bg-white/[0.08]"

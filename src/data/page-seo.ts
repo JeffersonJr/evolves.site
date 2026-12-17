@@ -2,31 +2,25 @@ import type { Locale, PageKey } from "@/lib/i18n-urls";
 
 type PageCopy = { title: string; description: string };
 
-export const PAGE_SEO: Record<
-  PageKey | "home",
-  Record<Locale, PageCopy>
-> = {
+export const PAGE_SEO: Record<PageKey | "home", Record<Exclude<Locale, "pt-pt" | "en-gb">, PageCopy>> = {
   home: {
     pt: {
-      title:
-        "Evolves® · Engenharia Digital & Plataformas Web de Alta Performance",
+      title: "Criação de Sites, Sistemas e SEO Técnico | Evolves",
       description:
         "Estúdio de desenvolvimento de websites corporativos, landing pages de alta conversão e infraestrutura em nuvem de alta velocidade para empresas na Europa e no Brasil.",
     },
     en: {
-      title: "Evolves® · Digital Engineering & High-Performance Web Platforms",
+      title: "Web Development, Custom Software & Technical SEO | Evolves",
       description:
         "Studio for corporate websites, high-conversion landing pages and high-speed cloud infrastructure for companies in Europe, Brazil and the United States.",
     },
     es: {
-      title:
-        "Evolves® · Ingeniería digital y plataformas web de alto rendimiento",
+      title: "Desarrollo web, software a medida y SEO técnico | Evolves",
       description:
         "Estudio de sitios corporativos, landing pages de alta conversión e infraestructura cloud de alta velocidad para empresas en Europa, Brasil y Estados Unidos.",
     },
     it: {
-      title:
-        "Evolves® · Ingegneria digitale e piattaforme web ad alte prestazioni",
+      title: "Sviluppo web, software su misura e SEO tecnico | Evolves",
       description:
         "Studio per siti corporate, landing page ad alta conversione e infrastruttura cloud ad alta velocità per aziende in Europa, Brasile e Stati Uniti.",
     },
@@ -79,7 +73,8 @@ export const PAGE_SEO: Record<
   },
   cases: {
     pt: {
-      title: "Projetos e Cases: Sites, Portais e Sistemas para Empresas | Evolves",
+      title:
+        "Projetos e Cases: Sites, Portais e Sistemas para Empresas | Evolves",
       description:
         "Conheça os projetos reais da Evolves: portal europeu de alta conversão para Hidrolinfa Detox, presença digital para a ARLS União Fraternal e portal institucional da GLEBRA.",
     },

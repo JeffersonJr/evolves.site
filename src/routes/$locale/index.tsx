@@ -1,4 +1,4 @@
-import { organizationSchema, pageHead, websiteSchema } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import type { Locale } from "@/lib/i18n-urls";
 import { Toaster } from "sonner";
@@ -14,11 +14,7 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
 export const Route = createFileRoute("/$locale/")({
-  head: ({ params }) =>
-    pageHead(params.locale as Locale, "home", [
-      organizationSchema,
-      websiteSchema,
-    ]),
+  head: ({ params }) => pageHead(params.locale as Locale, "home"),
   component: Index,
 });
 
@@ -26,7 +22,7 @@ function Index() {
   return (
     <div className="min-h-screen bg-background selection:bg-primary/20 selection:text-foreground">
       <Navbar />
-      <main id="main-content">
+      <main>
         <Hero />
         <Cases />
         <Infrastructure />

@@ -60,9 +60,31 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const url = new URL(request.url);
+      const path = url.pathname.replace(/%24/gi, "$");
+      // A literal dynamic parameter is never a public document.
+      if (/(?:^|\/)\$(?:slug|categoria|termo)(?:\/|$)/.test(path)) {
+        return new Response("Página inexistente / Page not found.", {
+          status: 410,
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "X-Robots-Tag": "noindex",
+          },
+        });
+      }
       const redirected = redirectPath(url.pathname);
-      if (redirected) {
-        url.pathname = redirected;
+      const isMainHost =
+        url.hostname === "evolves.site" || url.hostname === "www.evolves.site";
+      if (
+        redirected ||
+        (isMainHost &&
+          (url.protocol !== "https:" || url.hostname !== "www.evolves.site"))
+      ) {
+        if (redirected) url.pathname = redirected;
+        if (isMainHost) {
+          url.protocol = "https:";
+          url.hostname = "www.evolves.site";
+          url.port = "";
+        }
         return Response.redirect(url, 301);
       }
 

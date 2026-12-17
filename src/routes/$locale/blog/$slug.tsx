@@ -2,11 +2,7 @@ import { RelatedLinks } from "@/components/RelatedLinks";
 import { contentConnections } from "@/data/related-content";
 import { blogPostingSchema, breadcrumbSchema, seoHead } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import {
-  localizeHref,
-  localizedPath,
-  type Locale,
-} from "@/lib/i18n-urls";
+import { localizeHref, localizedPath, type Locale } from "@/lib/i18n-urls";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { blogPosts } from "@/data/blog";
@@ -23,19 +19,21 @@ export const Route = createFileRoute("/$locale/blog/$slug")({
     const locale = params.locale as Locale;
     if (!item)
       return { meta: [{ name: "robots", content: "noindex, follow" }] };
-    const path = localizedPath(locale, "blog", [item.slug]);
+    const path = localizedPath("pt", "blog", [item.slug]);
     return seoHead({
       title: `${item.title} | Evolves`,
       description: item.excerpt,
       path: `/${locale}/blog/${item.slug}`,
       locale,
       type: "article",
+      editorial: true,
       image: item.image,
+      imageAlt: item.imageAlt,
       structuredData: [
-        blogPostingSchema(item, locale),
+        blogPostingSchema(item, "pt"),
         breadcrumbSchema([
-          { name: "Início", path: localizedPath(locale, "home") },
-          { name: "Blog", path: localizedPath(locale, "blog") },
+          { name: "Início", path: localizedPath("pt", "home") },
+          { name: "Blog", path: localizedPath("pt", "blog") },
           { name: item.title, path },
         ]),
       ],
@@ -47,6 +45,18 @@ export const Route = createFileRoute("/$locale/blog/$slug")({
 function BlogPostPage() {
   const { locale } = Route.useParams();
   const { post } = Route.useLoaderData();
+
+  const connections = contentConnections.filter((entry) =>
+    entry.articles.some((article) => article.href === `/blog/${post.slug}`),
+  );
+  const suggested = Array.from(
+    new Map(
+      connections
+        .flatMap((entry) => entry.articles)
+        .filter((article) => article.href !== `/blog/${post.slug}`)
+        .map((article) => [article.href, article]),
+    ).values(),
+  ).slice(0, 4);
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -92,7 +102,11 @@ function BlogPostPage() {
             <p className="lead text-xl text-foreground font-medium mb-8">
               {post.excerpt}
             </p>
-            <div dangerouslySetInnerHTML={{ __html: post.content }} />
+            <div
+              className="blog-article-content"
+              lang="pt-BR"
+              dangerouslySetInnerHTML={{ __html: post.content }}
+            />
           </div>
 
           <div className="mt-16 flex flex-col items-center gap-6 rounded-3xl bg-[#f5f5f7] p-8 dark:bg-surface sm:flex-row">
@@ -117,6 +131,13 @@ function BlogPostPage() {
               </a>
             </div>
           </div>
+          <RelatedLinks
+            title="Continue lendo"
+            links={suggested.map((article) => ({
+              ...article,
+              href: localizeHref(locale as Locale, article.href),
+            }))}
+          />
           <RelatedLinks
             title="Soluções relacionadas a este artigo"
             links={contentConnections

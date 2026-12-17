@@ -1,77 +1,84 @@
 # Evolves Tecnologia
 
-> Empresa especializada em criação de sites profissionais, sistemas customizados, SEO técnico, hospedagem cloud de alta performance e branding digital para empresas no Brasil e em Portugal.
+> Empresa de engenharia digital especializada em criação de sites profissionais, sistemas sob medida, SEO técnico, hospedagem cloud, UX/UI, branding e inteligência artificial aplicada para empresas.
 
-Site oficial: https://www.evolves.site. Conteúdo em português do Brasil. Propostas e condições comerciais devem ser consultadas na página de contato. Os cases descrevem projetos individuais; seus resultados não são garantias para outros projetos.
+Official website: https://www.evolves.site. Evolves is a digital engineering studio focused on professional websites, custom software, technical SEO, cloud hosting, accessibility, UX/UI, e-commerce, B2B branding and AI integration. The main editorial and detailed service content is in Brazilian Portuguese. The home and contact pages have localized versions in Brazilian and European Portuguese, American and British English, Spanish and Italian.
 
-## Expertise
+Contato comercial / Business inquiries: contato@evolvestecnologia.com.br, +55 13 98132-6869. Projetos, propostas, preços e níveis de serviço dependem de escopo contratado. Cases representam projetos específicos e não garantem resultados futuros.
 
-- Criação de sites profissionais e landing pages de alta conversão
-- Desenvolvimento de sistemas customizados (SaaS, portais, intranets)
-- SEO técnico: Core Web Vitals, Schema.org, dados estruturados
-- Hospedagem cloud com SLA 99.9% e CDN global
-- Consultoria UX/UI e design de produto digital
-- Inteligência artificial aplicada a produtos e fluxos digitais
-- Branding B2B e identidade visual para empresas de tecnologia
-- Acessibilidade digital WCAG 2.2
-- Lojas virtuais e e-commerce
+## International home and contact
+- [Evolves (pt-BR)](https://www.evolves.site/pt): Home page. Contact: https://www.evolves.site/pt/contato.
+- [Evolves (pt-PT)](https://www.evolves.site/pt-pt): Home page. Contact: https://www.evolves.site/pt-pt/contactos.
+- [Evolves (en-US)](https://www.evolves.site/en): Home page. Contact: https://www.evolves.site/en/contact.
+- [Evolves (en-GB)](https://www.evolves.site/en-gb): Home page. Contact: https://www.evolves.site/en-gb/contact.
+- [Evolves (es)](https://www.evolves.site/es): Home page. Contact: https://www.evolves.site/es/contacto.
+- [Evolves (it)](https://www.evolves.site/it): Home page. Contact: https://www.evolves.site/it/contatto.
 
 ## Categorias do Blog
 
-- [SEO](https://www.evolves.site/blog/categoria/seo): Artigos sobre SEO.
-- [Sistemas](https://www.evolves.site/blog/categoria/sistemas): Artigos sobre Sistemas.
-- [Tecnologia](https://www.evolves.site/blog/categoria/tecnologia): Artigos sobre Tecnologia.
-- [Design](https://www.evolves.site/blog/categoria/design): Artigos sobre Design.
-- [Desenvolvimento](https://www.evolves.site/blog/categoria/desenvolvimento): Artigos sobre Desenvolvimento.
-- [Segurança](https://www.evolves.site/blog/categoria/seguranca): Artigos sobre Segurança.
-- [Infraestrutura](https://www.evolves.site/blog/categoria/infraestrutura): Artigos sobre Infraestrutura.
-- [Marketing](https://www.evolves.site/blog/categoria/marketing): Artigos sobre Marketing.
-- [Branding](https://www.evolves.site/blog/categoria/branding): Artigos sobre Branding.
+- [SEO](https://www.evolves.site/pt/blog/categoria/seo): Artigos sobre SEO.
+- [Sistemas](https://www.evolves.site/pt/blog/categoria/sistemas): Artigos sobre Sistemas.
+- [Tecnologia](https://www.evolves.site/pt/blog/categoria/tecnologia): Artigos sobre Tecnologia.
+- [Design](https://www.evolves.site/pt/blog/categoria/design): Artigos sobre Design.
+- [Desenvolvimento](https://www.evolves.site/pt/blog/categoria/desenvolvimento): Artigos sobre Desenvolvimento.
+- [Segurança](https://www.evolves.site/pt/blog/categoria/seguranca): Artigos sobre Segurança.
+- [Infraestrutura](https://www.evolves.site/pt/blog/categoria/infraestrutura): Artigos sobre Infraestrutura.
+- [Marketing](https://www.evolves.site/pt/blog/categoria/marketing): Artigos sobre Marketing.
+- [Branding](https://www.evolves.site/pt/blog/categoria/branding): Artigos sobre Branding.
 
 ## Institucional
 
-- [Criação de Sites Profissionais, Sistemas e Soluções Digitais | Evolves](https://www.evolves.site/): Evolves: empresa especializada em criação de sites profissionais, sistemas customizados, SEO técnico, hospedagem cloud de alta performance, UX/UI e branding digital para empresas no Brasil e em Portugal.
-- [Sobre a Evolves Tecnologia | Empresa de Desenvolvimento Web e Design Digital](https://www.evolves.site/about): Conheça a Evolves: empresa de tecnologia especializada em desenvolvimento web, sistemas sob medida, inteligência artificial, SEO técnico e design de produto para negócios digitais no Brasil e exterior.
-- [Serviços de Desenvolvimento Web, SEO Técnico, Sistemas e Cloud | Evolves](https://www.evolves.site/services): Serviços especializados da Evolves: criação de sites profissionais, desenvolvimento de sistemas customizados, SEO técnico, hospedagem cloud, consultoria UX/UI, inteligência artificial e branding B2B para empresas.
-- [Projetos e Cases: Sites, Portais e Sistemas para Empresas | Evolves](https://www.evolves.site/cases): Conheça os projetos reais da Evolves: portal europeu de alta conversão para Hidrolinfa Detox, presença digital para a ARLS União Fraternal e portal institucional da GLEBRA. Resultados, tecnologias e desafios de cada case.
-- [Blog: Desenvolvimento Web, SEO Técnico, IA e Design Digital | Evolves](https://www.evolves.site/blog): Artigos aprofundados sobre criação de sites, SEO técnico, Core Web Vitals, sistemas customizados, hospedagem cloud, inteligência artificial e branding para empresas que querem dominar o digital.
-- [Solicitar Orçamento de Site, Sistema ou Hospedagem | Evolves](https://www.evolves.site/contact): Solicite uma proposta técnica para seu projeto de site profissional, sistema customizado, hospedagem cloud ou branding digital. A Evolves atende empresas no Brasil e em Portugal.
+- [Criação de Sites Profissionais, Sistemas e Soluções Digitais | Evolves](https://www.evolves.site/pt): Evolves: empresa especializada em criação de sites profissionais, sistemas customizados, SEO técnico, hospedagem cloud de alta performance, UX/UI e branding digital para empresas no Brasil e em Portugal.
+- [Sobre a Evolves Tecnologia | Empresa de Desenvolvimento Web e Design Digital](https://www.evolves.site/pt/sobre): Conheça a Evolves: empresa de tecnologia especializada em desenvolvimento web, sistemas sob medida, inteligência artificial, SEO técnico e design de produto para negócios digitais no Brasil e exterior.
+- [Serviços de Desenvolvimento Web, SEO Técnico, Sistemas e Cloud | Evolves](https://www.evolves.site/pt/servicos): Serviços especializados da Evolves: criação de sites profissionais, desenvolvimento de sistemas customizados, SEO técnico, hospedagem cloud, consultoria UX/UI, inteligência artificial e branding B2B para empresas.
+- [Projetos e Cases: Sites, Portais e Sistemas para Empresas | Evolves](https://www.evolves.site/pt/cases): Conheça os projetos reais da Evolves: portal europeu de alta conversão para Hidrolinfa Detox, presença digital para a ARLS União Fraternal e portal institucional da GLEBRA. Resultados, tecnologias e desafios de cada case.
+- [Blog: Desenvolvimento Web, SEO Técnico, IA e Design Digital | Evolves](https://www.evolves.site/pt/blog): Artigos aprofundados sobre criação de sites, SEO técnico, Core Web Vitals, sistemas customizados, hospedagem cloud, inteligência artificial e branding para empresas que querem dominar o digital.
+- [Solicitar Orçamento de Site, Sistema ou Hospedagem | Evolves](https://www.evolves.site/pt/contato): Solicite uma proposta técnica para seu projeto de site profissional, sistema customizado, hospedagem cloud ou branding digital. A Evolves atende empresas no Brasil e em Portugal.
 
 ## Serviços
 
-- [Consultoria UX/UI e Design de Produto](https://www.evolves.site/services/consultoria-ux-ui): A consultoria UX/UI da Evolves ajuda empresas a entender onde sites e sistemas criam atrito para seus usuários. Analisamos fluxos, conteúdo e interface, e então propomos melhorias sustentadas por pesquisa, avaliação de usabilidade e protótipos. O escopo é definido conforme o produto e os dados disponíveis.
-- [Criação de Sites Profissionais](https://www.evolves.site/services/sites-inteligentes): A Evolves planeja e desenvolve sites profissionais para empresas que precisam apresentar seus serviços, explicar soluções complexas e facilitar o contato comercial. O projeto combina arquitetura de informação, conteúdo, design responsivo e desenvolvimento web. A tecnologia e as integrações são escolhidas conforme os objetivos e a operação de cada negócio.
-- [Sistemas Customizados para Empresas](https://www.evolves.site/services/sistemas-customizados): Desenvolvemos sistemas sob medida para empresas cujos processos não são atendidos por ferramentas prontas. O trabalho começa pelo mapeamento das regras de negócio e dos usuários; depois definimos fluxos, dados, integrações e uma arquitetura que possa ser mantida e evoluída. O escopo pode incluir portais, dashboards, APIs e automações.
-- [Hospedagem Cloud e Performance](https://www.evolves.site/services/hospedagem-performance): A Evolves planeja e configura hospedagem cloud para sites e sistemas considerando tráfego, dependências, armazenamento, disponibilidade e orçamento. A escolha da infraestrutura, as rotinas de backup, os controles de segurança e o monitoramento precisam refletir os requisitos reais da aplicação; recursos e níveis de serviço são definidos no escopo contratado.
-- [Branding B2B e Identidade Visual](https://www.evolves.site/services/branding-design): O branding B2B organiza como uma empresa se posiciona e se apresenta a clientes, parceiros e equipes. A Evolves trabalha estratégia e identidade visual para traduzir atributos e diferenciais em uma linguagem consistente, que pode ser aplicada no site, em apresentações e nos demais pontos de contato da marca.
-- [SEO Técnico para Sites](https://www.evolves.site/services/seo-tecnico): SEO técnico é a base que ajuda mecanismos de busca a acessar e compreender um site. A Evolves revisa rastreamento, indexação, arquitetura de URLs, links internos, metadados, renderização e dados estruturados. O diagnóstico prioriza correções por impacto e esforço; conteúdo útil e autoridade seguem essenciais para competir por posições orgânicas.
-- [Inteligência Artificial para Empresas](https://www.evolves.site/services/inteligencia-artificial): A Evolves ajuda empresas a avaliar onde inteligência artificial pode apoiar produtos e processos. O trabalho começa com um caso de uso delimitado e considera dados disponíveis, integrações, privacidade, custos e revisão humana. A implementação pode conectar serviços de IA a sistemas, portais ou fluxos existentes, com critérios de qualidade definidos para cada projeto.
-- [Desenvolvimento de Lojas Virtuais](https://www.evolves.site/services/lojas-virtuais): A criação de uma loja virtual envolve mais que as páginas de produto: catálogo, estoque, pagamento, frete, atendimento e gestão precisam funcionar juntos. A Evolves planeja e desenvolve experiências de e-commerce conforme o modelo de venda, os sistemas existentes e as necessidades da equipe, avaliando se uma plataforma pronta ou uma solução customizada é mais adequada.
-- [Acessibilidade Digital para Sites](https://www.evolves.site/services/acessibilidade-digital): A acessibilidade digital busca reduzir barreiras para pessoas com diferentes capacidades e formas de interação. A Evolves avalia sites e sistemas com verificações de estrutura semântica, foco e teclado, contraste, formulários e conteúdo. Os achados são priorizados e transformados em recomendações ou correções conforme o escopo. Uma auditoria não substitui avaliação jurídica de conformidade.
-- [Consultoria Tech e Arquitetura de Software](https://www.evolves.site/services/consultoria-tech): A consultoria tech da Evolves ajuda equipes a tomar decisões sobre software, arquitetura e integrações com base no contexto do negócio. O trabalho pode revisar uma aplicação existente, comparar caminhos de migração, esclarecer requisitos e organizar um roadmap. A recomendação considera capacidade da equipe, riscos, manutenção e restrições técnicas já identificadas.
+- [Consultoria UX/UI e Design de Produto](https://www.evolves.site/pt/servicos/consultoria-ux-ui): A consultoria UX/UI da Evolves ajuda empresas a entender onde sites e sistemas criam atrito para seus usuários. Analisamos fluxos, conteúdo e interface, e então propomos melhorias sustentadas por pesquisa, avaliação de usabilidade e protótipos. O escopo é definido conforme o produto e os dados disponíveis.
+- [Criação de Sites Profissionais](https://www.evolves.site/pt/servicos/sites-inteligentes): A Evolves planeja e desenvolve sites profissionais para empresas que precisam apresentar seus serviços, explicar soluções complexas e facilitar o contato comercial. O projeto combina arquitetura de informação, conteúdo, design responsivo e desenvolvimento web. A tecnologia e as integrações são escolhidas conforme os objetivos e a operação de cada negócio.
+- [Sistemas Customizados para Empresas](https://www.evolves.site/pt/servicos/sistemas-customizados): Desenvolvemos sistemas sob medida para empresas cujos processos não são atendidos por ferramentas prontas. O trabalho começa pelo mapeamento das regras de negócio e dos usuários; depois definimos fluxos, dados, integrações e uma arquitetura que possa ser mantida e evoluída. O escopo pode incluir portais, dashboards, APIs e automações.
+- [Hospedagem Cloud e Performance](https://www.evolves.site/pt/servicos/hospedagem-performance): A Evolves planeja e configura hospedagem cloud para sites e sistemas considerando tráfego, dependências, armazenamento, disponibilidade e orçamento. A escolha da infraestrutura, as rotinas de backup, os controles de segurança e o monitoramento precisam refletir os requisitos reais da aplicação; recursos e níveis de serviço são definidos no escopo contratado.
+- [Branding B2B e Identidade Visual](https://www.evolves.site/pt/servicos/branding-design): O branding B2B organiza como uma empresa se posiciona e se apresenta a clientes, parceiros e equipes. A Evolves trabalha estratégia e identidade visual para traduzir atributos e diferenciais em uma linguagem consistente, que pode ser aplicada no site, em apresentações e nos demais pontos de contato da marca.
+- [SEO Técnico para Sites](https://www.evolves.site/pt/servicos/seo-tecnico): SEO técnico é a base que ajuda mecanismos de busca a acessar e compreender um site. A Evolves revisa rastreamento, indexação, arquitetura de URLs, links internos, metadados, renderização e dados estruturados. O diagnóstico prioriza correções por impacto e esforço; conteúdo útil e autoridade seguem essenciais para competir por posições orgânicas.
+- [Inteligência Artificial para Empresas](https://www.evolves.site/pt/servicos/inteligencia-artificial): A Evolves ajuda empresas a avaliar onde inteligência artificial pode apoiar produtos e processos. O trabalho começa com um caso de uso delimitado e considera dados disponíveis, integrações, privacidade, custos e revisão humana. A implementação pode conectar serviços de IA a sistemas, portais ou fluxos existentes, com critérios de qualidade definidos para cada projeto.
+- [Desenvolvimento de Lojas Virtuais](https://www.evolves.site/pt/servicos/lojas-virtuais): A criação de uma loja virtual envolve mais que as páginas de produto: catálogo, estoque, pagamento, frete, atendimento e gestão precisam funcionar juntos. A Evolves planeja e desenvolve experiências de e-commerce conforme o modelo de venda, os sistemas existentes e as necessidades da equipe, avaliando se uma plataforma pronta ou uma solução customizada é mais adequada.
+- [Acessibilidade Digital para Sites](https://www.evolves.site/pt/servicos/acessibilidade-digital): A acessibilidade digital busca reduzir barreiras para pessoas com diferentes capacidades e formas de interação. A Evolves avalia sites e sistemas com verificações de estrutura semântica, foco e teclado, contraste, formulários e conteúdo. Os achados são priorizados e transformados em recomendações ou correções conforme o escopo. Uma auditoria não substitui avaliação jurídica de conformidade.
+- [Consultoria Tech e Arquitetura de Software](https://www.evolves.site/pt/servicos/consultoria-tech): A consultoria tech da Evolves ajuda equipes a tomar decisões sobre software, arquitetura e integrações com base no contexto do negócio. O trabalho pode revisar uma aplicação existente, comparar caminhos de migração, esclarecer requisitos e organizar um roadmap. A recomendação considera capacidade da equipe, riscos, manutenção e restrições técnicas já identificadas.
 
 ## Cases
 
-- [Hidrolinfa Detox Portugal](https://www.evolves.site/cases/hidrolinfa-portugal): Plataforma de alta conversão e presença europeia para tratamentos estéticos e equipamentos terapêuticos de alto padrão.
-- [ARLS União Fraternal nº 3567](https://www.evolves.site/cases/uniao-fraternal): Presença digital para uma das oficinas maçônicas mais respeitadas do litoral paulista, com blog semântico e sistema inteligente de captação e filtragem de candidatos.
-- [GLEBRA · Grande Loja Egípcia Brasileira](https://www.evolves.site/cases/glebra-grande-loja-egipcia): Portal oficial da potência para o Rito de Memphis-Misraïm no Brasil, reunindo doutrina ancestral, história dos colégios e uma biblioteca dinâmica de conteúdos maçônicos.
-- [Kura Terapias Naturais](https://www.evolves.site/cases/kura-terapias-naturais): Primeira presença digital de uma clínica de terapias naturais em Vila Matilde, SP, inaugurando o espaço da Kura no mundo online com posicionamento orgânico, design acolhedor e sistema de captação de novos pacientes.
+- [Hidrolinfa Detox Portugal](https://www.evolves.site/pt/cases/hidrolinfa-portugal): Plataforma de alta conversão e presença europeia para tratamentos estéticos e equipamentos terapêuticos de alto padrão.
+- [ARLS União Fraternal nº 3567](https://www.evolves.site/pt/cases/uniao-fraternal): Presença digital para uma das oficinas maçônicas mais respeitadas do litoral paulista, com blog semântico e sistema inteligente de captação e filtragem de candidatos.
+- [GLEBRA · Grande Loja Egípcia Brasileira](https://www.evolves.site/pt/cases/glebra-grande-loja-egipcia): Portal oficial da potência para o Rito de Memphis-Misraïm no Brasil, reunindo doutrina ancestral, história dos colégios e uma biblioteca dinâmica de conteúdos maçônicos.
+- [Kura Terapias Naturais](https://www.evolves.site/pt/cases/kura-terapias-naturais): Primeira presença digital de uma clínica de terapias naturais em Vila Matilde, SP, inaugurando o espaço da Kura no mundo online com posicionamento orgânico, design acolhedor e sistema de captação de novos pacientes.
 
 ## Artigos
 
-- [Velocidade de Site, Core Web Vitals e SEO: Como Avaliar](https://www.evolves.site/blog/importancia-de-um-site-rapido-para-seo): Saiba como medir LCP, INP e CLS, separar dados reais de testes de laboratório e priorizar melhorias de desempenho sem promessas de posição no Google.
-- [Sistemas Customizados vs Sistemas Prontos: Qual o melhor para sua empresa?](https://www.evolves.site/blog/sistemas-customizados-vs-prontos): Entenda as vantagens e desvantagens de investir em um software sob medida em comparação a soluções de prateleira.
-- [Como Avaliar Inteligência Artificial em Produtos Digitais](https://www.evolves.site/blog/como-a-ia-esta-mudando-o-desenvolvimento-web): Veja onde IA pode apoiar produtos digitais, como delimitar um caso de uso e quais cuidados considerar com dados, qualidade, custos e revisão humana.
-- [Acessibilidade Digital: Como Avaliar um Site com a WCAG 2.2](https://www.evolves.site/blog/o-guia-definitivo-de-acessibilidade-web): Conheça critérios da WCAG 2.2 e um roteiro inicial para avaliar semântica, teclado, foco, formulários e conteúdo em sites e sistemas.
-- [Design UI/UX: Princípios para Interfaces Digitais Claras](https://www.evolves.site/blog/tendencias-de-ui-ux-para-2024): Princípios práticos de hierarquia, consistência, acessibilidade e feedback para planejar interfaces que ajudem as pessoas a concluir tarefas.
-- [Migrando do WordPress para um site em React (Next.js/Vite)](https://www.evolves.site/blog/migrando-do-wordpress-para-react): Descubra por que tantas empresas estão abandonando temas tradicionais e apostando no modelo Headless CMS.
-- [LGPD para Sites Institucionais: O Guia Prático](https://www.evolves.site/blog/lgpd-o-que-voce-precisa-saber): Sua página coleta dados? Veja os passos básicos para garantir a adequação à Lei Geral de Proteção de Dados.
-- [Hospedagem Cloud: Como Comparar Arquitetura e Requisitos](https://www.evolves.site/blog/o-que-e-hospedagem-cloud): Entenda o que avaliar ao escolher hospedagem cloud: carga da aplicação, disponibilidade, backup, monitoramento, segurança e custo operacional.
-- [Como otimizar seu site para aumentar a conversão B2B](https://www.evolves.site/blog/estrategias-de-conversao-b2b): Técnicas validadas de Copywriting e Design para transformar visitantes corporativos em leads qualificados.
-- [O impacto do Branding no valor percebido do seu Software](https://www.evolves.site/blog/impacto-do-branding-na-percepcao-de-valor): Por que uma interface bem polida e uma identidade forte permitem que você cobre mais pelos seus serviços.
+- [Velocidade de site e SEO: como melhorar os Core Web Vitals](https://www.evolves.site/pt/blog/importancia-de-um-site-rapido-para-seo): Aprenda a medir LCP, INP e CLS, identificar gargalos no PageSpeed Insights e tornar seu site mais rápido sem sacrificar design ou conteúdo.
+- [Sistemas customizados ou prontos: como decidir para sua empresa](https://www.evolves.site/pt/blog/sistemas-customizados-vs-prontos): Compare software sob medida e SaaS pronto: custos, integração, manutenção e critérios para escolher a solução ideal para seus processos.
+- [Inteligência artificial para empresas: como aplicar IA em produtos digitais](https://www.evolves.site/pt/blog/como-a-ia-esta-mudando-o-desenvolvimento-web): Conheça aplicações de IA em sites e sistemas, como atendimento, busca e automação, e saiba avaliar qualidade, custo e segurança antes de integrar.
+- [Acessibilidade digital: checklist WCAG para sites e sistemas](https://www.evolves.site/pt/blog/o-guia-definitivo-de-acessibilidade-web): Veja como avaliar contraste, teclado, leitores de tela, formulários e conteúdo com um checklist prático de acessibilidade digital e WCAG 2.2.
+- [Design UI/UX: como criar interfaces que facilitam a conversão](https://www.evolves.site/pt/blog/tendencias-de-ui-ux-para-2024): Entenda a diferença entre UI e UX, descubra princípios de design de interfaces e aprenda a validar navegação, usabilidade e conversão.
+- [Migração de WordPress para React: como preservar SEO e conteúdo](https://www.evolves.site/pt/blog/migrando-do-wordpress-para-react): Entenda quando vale migrar do WordPress para React, compare arquiteturas e siga um checklist para preservar URLs, tráfego orgânico e edição de conteúdo.
+- [Privacidade e segurança em sites: checklist para formulários e dados](https://www.evolves.site/pt/blog/lgpd-o-que-voce-precisa-saber): Revise coleta de dados, formulários, cookies, acessos, retenção e manutenção técnica do site com um roteiro prático para discutir privacidade.
+- [O que é hospedagem cloud? Guia para escolher infraestrutura web](https://www.evolves.site/pt/blog/o-que-e-hospedagem-cloud): Entenda como funciona a hospedagem cloud e compare infraestrutura, disponibilidade, CDN, backups, escalabilidade e custo para seu site ou sistema.
+- [Conversão B2B: como transformar visitas ao site em oportunidades](https://www.evolves.site/pt/blog/estrategias-de-conversao-b2b): Aprenda a otimizar sites B2B com mensagem clara, cases, formulários, CTAs e métricas para atrair contatos com intenção comercial.
+- [Branding digital: como fortalecer a percepção de valor da marca](https://www.evolves.site/pt/blog/impacto-do-branding-na-percepcao-de-valor): Entenda como branding digital, posicionamento, identidade visual e experiência do usuário contribuem para a confiança em uma empresa de serviços.
+- [Criação de sites profissionais: como planejar o projeto certo](https://www.evolves.site/pt/blog/criacao-de-sites-profissionais-planejamento): Saiba como planejar a criação de um site profissional para sua empresa, definir páginas, requisitos, tecnologia, orçamento e critérios de entrega.
+- [SEO técnico: checklist de auditoria para indexar seu site no Google](https://www.evolves.site/pt/blog/seo-tecnico-como-fazer-auditoria): Aprenda a investigar páginas não indexadas no Google com Search Console, sitemap, robots.txt, canonical, HTML renderizado e redirecionamentos.
+- [Como criar lojas virtuais: guia de e-commerce para empresas](https://www.evolves.site/pt/blog/lojas-virtuais-como-criar-ecommerce): Planeje sua loja virtual do catálogo ao checkout: plataforma, integrações, SEO para produtos, pagamentos, entrega e manutenção.
+- [Consultoria tech: quando contratar e como avaliar seu projeto](https://www.evolves.site/pt/blog/consultoria-tech-quando-contratar): Entenda como uma consultoria de tecnologia ajuda empresas a avaliar arquitetura, integrações, custos, riscos e prioridades antes de desenvolver software.
+- [Portal institucional com biblioteca digital: lições do projeto GLEBRA](https://www.evolves.site/pt/blog/portal-institucional-biblioteca-digital-glebra): Conheça os desafios de estruturar uma biblioteca digital pesquisável e aprenda a organizar acervos, categorias, metadados e leitura em portais institucionais.
+- [SEO internacional e sites em Portugal: lições do projeto Hidrolinfa](https://www.evolves.site/pt/blog/seo-internacional-site-portugal-hidrolinfa): Veja como planejar uma presença digital voltada para Portugal, adaptando conteúdo, experiência mobile, hospedagem e caminhos de contato ao público local.
+- [SEO local para empresas de serviços: lições do projeto Kura](https://www.evolves.site/pt/blog/seo-local-site-primeira-presenca-digital-kura): Descubra como organizar o primeiro site de uma empresa local, apresentar serviços e localização, conectar canais de contato e acompanhar buscas regionais.
+- [Portal institucional e formulário de qualificação: case União Fraternal](https://www.evolves.site/pt/blog/portal-institucional-formulario-qualificacao-uniao-fraternal): Entenda como integrar conteúdo educativo e formulários progressivos em um portal institucional, respeitando a experiência, o contexto e a privacidade.
 
 ## Optional
 
-- [Política de Privacidade](https://www.evolves.site/privacy)
-- [Política de Cookies](https://www.evolves.site/cookies)
+- [Conteúdo editorial completo / Full editorial content](https://www.evolves.site/llms-full.txt): Public articles and service descriptions in plain Markdown.
+- [Política de Privacidade](https://www.evolves.site/pt/privacidade)
+- [Política de Cookies](https://www.evolves.site/pt/cookies)
 - [Sitemap XML](https://www.evolves.site/sitemap.xml)

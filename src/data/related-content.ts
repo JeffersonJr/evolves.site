@@ -24,6 +24,14 @@ export const contentConnections = [
     },
     articles: [
       {
+        href: "/blog/criacao-de-sites-profissionais-planejamento",
+        label: "Guia de criação de sites profissionais",
+      },
+      {
+        href: "/blog/portal-institucional-formulario-qualificacao-uniao-fraternal",
+        label: "Portais institucionais e qualificação de contatos",
+      },
+      {
         href: "/blog/importancia-de-um-site-rapido-para-seo",
         label: "Velocidade de sites e SEO",
       },
@@ -41,6 +49,7 @@ export const contentConnections = [
       },
     ],
     cases: [
+      "kura-terapias-naturais",
       "uniao-fraternal",
       "glebra-grande-loja-egipcia",
       "hidrolinfa-portugal",
@@ -53,6 +62,14 @@ export const contentConnections = [
     },
     articles: [
       {
+        href: "/blog/portal-institucional-biblioteca-digital-glebra",
+        label: "Bibliotecas digitais e portais sob medida",
+      },
+      {
+        href: "/blog/portal-institucional-formulario-qualificacao-uniao-fraternal",
+        label: "Formulários progressivos em portais institucionais",
+      },
+      {
         href: "/blog/sistemas-customizados-vs-prontos",
         label: "Sistemas customizados ou prontos?",
       },
@@ -61,7 +78,7 @@ export const contentConnections = [
         label: "Inteligência artificial no desenvolvimento web",
       },
     ],
-    cases: ["uniao-fraternal"],
+    cases: ["glebra-grande-loja-egipcia", "uniao-fraternal"],
   },
   {
     service: {
@@ -69,6 +86,10 @@ export const contentConnections = [
       label: "Hospedagem Cloud e Performance",
     },
     articles: [
+      {
+        href: "/blog/seo-internacional-site-portugal-hidrolinfa",
+        label: "Infraestrutura e SEO internacional para sites em Portugal",
+      },
       {
         href: "/blog/o-que-e-hospedagem-cloud",
         label: "Como funciona a hospedagem cloud",
@@ -87,11 +108,19 @@ export const contentConnections = [
     },
     articles: [
       {
+        href: "/blog/seo-local-site-primeira-presenca-digital-kura",
+        label: "Primeira presença digital de uma empresa local",
+      },
+      {
         href: "/blog/impacto-do-branding-na-percepcao-de-valor",
         label: "Branding e percepção de valor",
       },
     ],
-    cases: ["glebra-grande-loja-egipcia", "hidrolinfa-portugal"],
+    cases: [
+      "kura-terapias-naturais",
+      "glebra-grande-loja-egipcia",
+      "hidrolinfa-portugal",
+    ],
   },
   {
     service: {
@@ -99,6 +128,18 @@ export const contentConnections = [
       label: "SEO Técnico para Sites",
     },
     articles: [
+      {
+        href: "/blog/seo-tecnico-como-fazer-auditoria",
+        label: "Checklist de auditoria de SEO técnico",
+      },
+      {
+        href: "/blog/seo-local-site-primeira-presenca-digital-kura",
+        label: "SEO local e presença digital",
+      },
+      {
+        href: "/blog/seo-internacional-site-portugal-hidrolinfa",
+        label: "SEO internacional para sites em Portugal",
+      },
       {
         href: "/blog/importancia-de-um-site-rapido-para-seo",
         label: "Velocidade, rastreamento e SEO técnico",
@@ -108,7 +149,7 @@ export const contentConnections = [
         label: "Planejamento técnico de uma migração de site",
       },
     ],
-    cases: ["uniao-fraternal", "hidrolinfa-portugal"],
+    cases: ["kura-terapias-naturais", "uniao-fraternal", "hidrolinfa-portugal"],
   },
   {
     service: {
@@ -128,7 +169,12 @@ export const contentConnections = [
       href: "/services/lojas-virtuais",
       label: "Desenvolvimento de Lojas Virtuais",
     },
-    articles: [],
+    articles: [
+      {
+        href: "/blog/lojas-virtuais-como-criar-ecommerce",
+        label: "Guia de planejamento de lojas virtuais",
+      },
+    ],
     cases: [],
   },
   {
@@ -151,6 +197,10 @@ export const contentConnections = [
     },
     articles: [
       {
+        href: "/blog/consultoria-tech-quando-contratar",
+        label: "Quando contratar consultoria tech",
+      },
+      {
         href: "/blog/sistemas-customizados-vs-prontos",
         label: "Como avaliar sistemas sob medida e soluções prontas",
       },
@@ -162,3 +212,22 @@ export const contentConnections = [
     cases: [],
   },
 ];
+
+export const caseArticles: Record<string, { href: string; label: string }> = {
+  "glebra-grande-loja-egipcia": {
+    href: "/blog/portal-institucional-biblioteca-digital-glebra",
+    label: "Como estruturar uma biblioteca digital institucional",
+  },
+  "hidrolinfa-portugal": {
+    href: "/blog/seo-internacional-site-portugal-hidrolinfa",
+    label: "SEO internacional e sites em Portugal",
+  },
+  "kura-terapias-naturais": {
+    href: "/blog/seo-local-site-primeira-presenca-digital-kura",
+    label: "SEO local para empresas de serviços",
+  },
+  "uniao-fraternal": {
+    href: "/blog/portal-institucional-formulario-qualificacao-uniao-fraternal",
+    label: "Portais institucionais e formulários de qualificação",
+  },
+};

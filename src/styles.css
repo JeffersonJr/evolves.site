@@ -330,3 +330,37 @@
 section {
   contain: layout style;
 }
+
+/* Editorial content is rendered as semantic HTML. Tailwind's reset removes
+   default margins, heading weights and list markers, so restore those here. */
+.blog-article-content {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.blog-article-content p, .blog-article-content ul, .blog-article-content ol {
+  margin-block: 1rem;
+}
+.blog-article-content h2 {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  margin: 2.4rem 0 1rem;
+  scroll-margin-top: 6rem;
+}
+.blog-article-content h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 1.65rem 0 0.6rem;
+}
+.blog-article-content ul { list-style: disc; padding-inline-start: 1.6rem; }
+.blog-article-content ol { list-style: decimal; padding-inline-start: 1.6rem; }
+.blog-article-content li + li { margin-top: 0.65rem; }
+.blog-article-content a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.blog-article-content img { height: auto; }

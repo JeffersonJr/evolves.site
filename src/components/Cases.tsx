@@ -190,7 +190,8 @@ export function Cases({ standalone = false }: { standalone?: boolean } = {}) {
                           : undefined
                       }
                       sizes="(max-width: 768px) 100vw, 1200px"
-                      alt={featuredCase.title}
+                      alt={featuredCase.imageAlt}
+                      title={featuredCase.title}
                       width={1200}
                       height={677}
                       loading="lazy"
@@ -223,7 +224,8 @@ export function Cases({ standalone = false }: { standalone?: boolean } = {}) {
                         c.imgSm ? `${c.imgSm} 640w, ${c.img} 1200w` : undefined
                       }
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-                      alt={c.title}
+                      alt={c.imageAlt}
+                      title={c.title}
                       width={640}
                       height={361}
                       loading="lazy"

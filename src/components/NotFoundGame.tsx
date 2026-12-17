@@ -99,7 +99,8 @@ function spawnAsteroid(
       y = wrap(cy + (Math.random() - 0.5) * 220, h);
     }
   }
-  const speed = (size === 3 ? 38 : size === 2 ? 62 : 90) * (0.7 + Math.random());
+  const speed =
+    (size === 3 ? 38 : size === 2 ? 62 : 90) * (0.7 + Math.random());
   const dir = Math.random() * TWO_PI;
   return {
     x,
@@ -145,20 +146,32 @@ function oklchToRgb(l: number, c: number, hDeg: number) {
     const v = Math.min(1, Math.max(0, x));
     return v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055;
   };
-  const r = toSrgb(4.0767416621 * lmsL - 3.3077115913 * lmsM + 0.2309699292 * lmsS);
-  const g = toSrgb(-1.2684380046 * lmsL + 2.6097574011 * lmsM - 0.3413193965 * lmsS);
-  const bl = toSrgb(-0.0041960863 * lmsL - 0.7034186147 * lmsM + 1.707614701 * lmsS);
+  const r = toSrgb(
+    4.0767416621 * lmsL - 3.3077115913 * lmsM + 0.2309699292 * lmsS,
+  );
+  const g = toSrgb(
+    -1.2684380046 * lmsL + 2.6097574011 * lmsM - 0.3413193965 * lmsS,
+  );
+  const bl = toSrgb(
+    -0.0041960863 * lmsL - 0.7034186147 * lmsM + 1.707614701 * lmsS,
+  );
   return `rgb(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(bl * 255)})`;
 }
 
 function resolveCssColor(value: string, fallback: string) {
-  const m = value.trim().match(/^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)/i);
+  const m = value
+    .trim()
+    .match(/^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)/i);
   if (m) {
     let l = Number(m[1]);
     if (m[2] === "%") l /= 100;
     return oklchToRgb(l, Number(m[3]), Number(m[4]));
   }
-  if (value.startsWith("rgb") || value.startsWith("#") || value.startsWith("hsl")) {
+  if (
+    value.startsWith("rgb") ||
+    value.startsWith("#") ||
+    value.startsWith("hsl")
+  ) {
     return value;
   }
   return fallback;
@@ -169,7 +182,11 @@ export function NotFoundGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const primarySwatchRef = useRef<HTMLSpanElement>(null);
-  const paletteRef = useRef({ fg: "#111111", bg: "#ffffff", primary: "#5b5bd6" });
+  const paletteRef = useRef({
+    fg: "#111111",
+    bg: "#ffffff",
+    primary: "#5b5bd6",
+  });
   const rafRef = useRef(0);
   const lastRef = useRef(0);
   const fireAtRef = useRef(0);
@@ -197,21 +214,24 @@ export function NotFoundGame() {
   const [lives, setLives] = useState(3);
   const [highScore, setHighScore] = useState(0);
 
-  const burst = useCallback((x: number, y: number, n: number, speed: number) => {
-    for (let i = 0; i < n; i++) {
-      const a = Math.random() * TWO_PI;
-      const s = speed * (0.35 + Math.random());
-      const life = 0.25 + Math.random() * 0.45;
-      particlesRef.current.push({
-        x,
-        y,
-        vx: Math.cos(a) * s,
-        vy: Math.sin(a) * s,
-        life,
-        maxLife: life,
-      });
-    }
-  }, []);
+  const burst = useCallback(
+    (x: number, y: number, n: number, speed: number) => {
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * TWO_PI;
+        const s = speed * (0.35 + Math.random());
+        const life = 0.25 + Math.random() * 0.45;
+        particlesRef.current.push({
+          x,
+          y,
+          vx: Math.cos(a) * s,
+          vy: Math.sin(a) * s,
+          life,
+          maxLife: life,
+        });
+      }
+    },
+    [],
+  );
 
   const seedField = useCallback((w: number, h: number, count: number) => {
     asteroidsRef.current = [];
@@ -257,8 +277,8 @@ export function NotFoundGame() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const wrap = wrapRef.current;
-    if (!canvas || !wrap) return;
+    const wrapper = wrapRef.current;
+    if (!canvas || !wrapper) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -277,7 +297,7 @@ export function NotFoundGame() {
     };
 
     const resize = () => {
-      const rect = wrap.getBoundingClientRect();
+      const rect = wrapper.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       sizeRef.current = { w: rect.width, h: rect.height, dpr };
       canvas.width = Math.max(1, Math.floor(rect.width * dpr));
@@ -304,7 +324,7 @@ export function NotFoundGame() {
 
     resize();
     const ro = new ResizeObserver(resize);
-    ro.observe(wrap);
+    ro.observe(wrapper);
 
     const themeObserver = new MutationObserver(refreshPalette);
     themeObserver.observe(document.documentElement, {
@@ -596,7 +616,7 @@ export function NotFoundGame() {
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-background select-none">
       <div className="absolute top-0 left-0 right-0 z-50 flex h-20 items-center px-6">
         <Link
-          to="/$locale/"
+          to="/$locale"
           params={{ locale }}
           className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
         >
@@ -619,7 +639,10 @@ export function NotFoundGame() {
             <p className="text-[11px] uppercase text-muted-foreground">Score</p>
             <p className="text-2xl tabular-nums text-primary">{score}</p>
           </div>
-          <div className="flex items-center gap-2 pt-5" aria-label={`${lives} vidas`}>
+          <div
+            className="flex items-center gap-2 pt-5"
+            aria-label={`${lives} vidas`}
+          >
             {Array.from({ length: 3 }).map((_, i) => (
               <span
                 key={i}
@@ -689,7 +712,7 @@ export function NotFoundGame() {
                 Jogar de novo
               </button>
               <Link
-                to="/$locale/"
+                to="/$locale"
                 params={{ locale }}
                 className="inline-flex w-full items-center justify-center rounded-full border border-input bg-background/50 px-8 py-3 text-sm font-medium transition-all hover:bg-accent sm:w-auto"
               >
@@ -703,16 +726,10 @@ export function NotFoundGame() {
       {playing && (
         <div className="absolute inset-x-0 bottom-6 z-40 flex items-end justify-between px-5 sm:hidden">
           <div className="flex gap-3">
-            <HoldButton
-              label="Girar esquerda"
-              onHold={(v) => hold("left", v)}
-            >
+            <HoldButton label="Girar esquerda" onHold={(v) => hold("left", v)}>
               ←
             </HoldButton>
-            <HoldButton
-              label="Girar direita"
-              onHold={(v) => hold("right", v)}
-            >
+            <HoldButton label="Girar direita" onHold={(v) => hold("right", v)}>
               →
             </HoldButton>
           </div>

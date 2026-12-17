@@ -42,7 +42,10 @@ function ErrorComponent({
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4" role="alert">
+    <div
+      className="flex min-h-screen items-center justify-center bg-background px-4"
+      role="alert"
+    >
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
           This page didn't load
@@ -62,7 +65,7 @@ function ErrorComponent({
             Try again
           </button>
           <Link
-            to="/$locale/"
+            to="/$locale"
             params={{ locale }}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
@@ -81,9 +84,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { title: "Evolves® · Web Engineering & Cloud Infrastructure" },
-        { name: "description", content: "Evolves: Engenharia web e infraestrutura cloud de alta performance. Desenvolvimento de sites, sistemas customizados, SEO técnico e hospedagem cloud para empresas B2B." },
+        {
+          name: "description",
+          content:
+            "Evolves: Engenharia web e infraestrutura cloud de alta performance. Desenvolvimento de sites, sistemas customizados, SEO técnico e hospedagem cloud para empresas B2B.",
+        },
         { name: "author", content: "Evolves Tecnologia" },
-        { name: "robots", content: "index, follow" },
+        {
+          name: "robots",
+          content:
+            "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        },
         { property: "og:site_name", content: "Evolves" },
         { property: "og:locale", content: "pt_BR" },
         { property: "og:type", content: "website" },
@@ -107,7 +118,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           rel: "stylesheet",
           href: "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=optional",
           media: "print",
-          // @ts-expect-error onload is valid HTML but not in TanStack types
           onload: "this.media='all'",
         },
         { rel: "describedby", href: "/llms.txt", type: "text/plain" },
@@ -159,6 +169,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
+            title="Google Tag Manager"
+            aria-hidden="true"
             src="https://www.googletagmanager.com/ns.html?id=GTM-TQZF3PXK"
             height="0"
             width="0"
@@ -173,9 +185,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         >
           Pular para o conteúdo principal
         </a>
-        <div id="main-content">
-          {children}
-        </div>
+        <div id="main-content">{children}</div>
         <Scripts />
         <SpeedInsights />
       </body>

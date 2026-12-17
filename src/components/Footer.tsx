@@ -57,14 +57,15 @@ export function Footer() {
           {/* Brand info */}
           <div className="lg:col-span-2">
             <Link
-              to="/$locale/"
+              to="/$locale"
               params={{ locale }}
               className="inline-flex items-center gap-1 mb-4 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-lg"
               aria-label="Evolves - Ir para página inicial"
             >
               <img
                 src={logo}
-                alt="Evolves"
+                alt="Evolves Tecnologia"
+                title="Evolves Tecnologia"
                 width={96}
                 height={24}
                 loading="lazy"
@@ -73,14 +74,18 @@ export function Footer() {
               />
               <img
                 src={logoWhite}
-                alt="Evolves"
+                alt="Evolves Tecnologia"
+                title="Evolves Tecnologia"
                 width={96}
                 height={24}
                 loading="lazy"
                 decoding="async"
                 className="h-6 w-auto hidden dark:block"
               />
-              <span className="text-[10px] text-muted-foreground font-medium" aria-hidden="true">
+              <span
+                className="text-[10px] text-muted-foreground font-medium"
+                aria-hidden="true"
+              >
                 ®
               </span>
             </Link>
@@ -133,7 +138,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs text-muted-foreground">
               <li>
                 <Link
-                  to="/$locale/"
+                  to="/$locale"
                   params={{ locale }}
                   hash="services"
                   className="hover:text-foreground transition-colors"
@@ -152,7 +157,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/$locale/"
+                  to="/$locale"
                   params={{ locale }}
                   hash="infrastructure"
                   className="hover:text-foreground transition-colors"
@@ -162,7 +167,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/$locale/"
+                  to="/$locale"
                   params={{ locale }}
                   hash="pricing"
                   className="hover:text-foreground transition-colors"

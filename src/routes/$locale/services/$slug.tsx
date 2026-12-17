@@ -3,17 +3,12 @@ import { contentConnections } from "@/data/related-content";
 import {
   breadcrumbSchema,
   faqSchema,
-  organizationSchema,
   serviceSchema,
   seoHead,
   siteUrl,
 } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import {
-  localizedPath,
-  localizeHref,
-  type Locale,
-} from "@/lib/i18n-urls";
+import { localizedPath, localizeHref, type Locale } from "@/lib/i18n-urls";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { servicesData } from "@/data/services";
@@ -33,13 +28,14 @@ export const Route = createFileRoute("/$locale/services/$slug")({
     const locale = params.locale as Locale;
     if (!item)
       return { meta: [{ name: "robots", content: "noindex, follow" }] };
-    const path = localizedPath(locale, "services", [item.slug]);
+    const path = localizedPath("pt", "services", [item.slug]);
     const serviceUrl = new URL(path, siteUrl).href;
     return seoHead({
       title: item.seoTitle,
       description: item.seoDescription,
       path: `/${locale}/services/${item.slug}`,
       locale,
+      editorial: true,
       structuredData: [
         serviceSchema({
           name: item.title,
@@ -47,8 +43,8 @@ export const Route = createFileRoute("/$locale/services/$slug")({
           url: serviceUrl,
         }),
         breadcrumbSchema([
-          { name: "Início", path: localizedPath(locale, "home") },
-          { name: "Serviços", path: localizedPath(locale, "services") },
+          { name: "Início", path: localizedPath("pt", "home") },
+          { name: "Serviços", path: localizedPath("pt", "services") },
           { name: item.title, path },
         ]),
         ...(item.faq && item.faq.length > 0 ? [faqSchema(item.faq)] : []),
@@ -92,7 +88,7 @@ function ServicePage() {
           <span>Todos os Serviços</span>
         </Link>
 
-        <article>
+        <article lang="pt-BR">
           {/* Header */}
           <div className="mb-16 grid md:grid-cols-12 gap-8 items-start">
             <div className="md:col-span-7">
@@ -196,6 +192,32 @@ function ServicePage() {
                 ))}
               </div>
             </div>
+          )}
+
+          {service.faq?.length > 0 && (
+            <section className="mb-16" aria-labelledby="service-faq">
+              <h2
+                id="service-faq"
+                className="mb-6 text-2xl font-semibold tracking-tight"
+              >
+                Perguntas frequentes
+              </h2>
+              <div className="space-y-3">
+                {service.faq.map((item) => (
+                  <details
+                    key={item.question}
+                    className="rounded-2xl border border-border bg-card p-5"
+                  >
+                    <summary className="cursor-pointer font-medium">
+                      {item.question}
+                    </summary>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      {item.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </section>
           )}
 
           {/* CTA Box */}

@@ -15,11 +15,11 @@ export const Route = createFileRoute("/$locale/services/")({
         name: "Serviços da Evolves",
         description:
           "Criação de sites, sistemas customizados, SEO técnico, hospedagem cloud, branding B2B, UX/UI e soluções digitais para empresas.",
-        url: new URL(localizedPath(locale, "services"), siteUrl).href,
+        url: new URL(localizedPath("pt", "services"), siteUrl).href,
       },
       breadcrumbSchema([
-        { name: "Início", path: localizedPath(locale, "home") },
-        { name: "Serviços", path: localizedPath(locale, "services") },
+        { name: "Início", path: localizedPath("pt", "home") },
+        { name: "Serviços", path: localizedPath("pt", "services") },
       ]),
     ]);
   },
@@ -30,7 +30,7 @@ function ServicesPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <main className="flex-1 pt-20">
+      <main lang="pt-BR" className="flex-1 pt-20">
         <Services standalone />
       </main>
       <Footer />

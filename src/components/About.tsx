@@ -218,7 +218,7 @@ export function About() {
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
-                to="/$locale/"
+                to="/$locale"
                 params={{ locale }}
                 hash="contact"
                 className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-xs sm:text-sm font-medium text-background transition hover:opacity-90 shadow-sm"

@@ -18,12 +18,12 @@ export const Route = createFileRoute("/$locale/about")({
         "@context": "https://schema.org",
         "@type": "AboutPage",
         name: "Sobre a Evolves® · Estúdio de Engenharia Digital",
-        url: new URL(localizedPath(locale, "about"), siteUrl).href,
-        about: organizationSchema,
+        url: new URL(localizedPath("pt", "about"), siteUrl).href,
+        about: { "@id": organizationSchema["@id"] },
       },
       breadcrumbSchema([
-        { name: "Início", path: localizedPath(locale, "home") },
-        { name: "Sobre", path: localizedPath(locale, "about") },
+        { name: "Início", path: localizedPath("pt", "home") },
+        { name: "Sobre", path: localizedPath("pt", "about") },
       ]),
     ]);
   },
@@ -34,7 +34,7 @@ function AboutPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <main className="flex-1">
+      <main lang="pt-BR" className="flex-1">
         {/* Hero Section Sobre */}
         <div className="relative overflow-hidden bg-background pb-16 pt-32 sm:pb-24 sm:pt-40 border-b border-border/60">
           <div

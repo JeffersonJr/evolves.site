@@ -1,5 +1,5 @@
 import { RelatedLinks } from "@/components/RelatedLinks";
-import { contentConnections } from "@/data/related-content";
+import { caseArticles, contentConnections } from "@/data/related-content";
 import { breadcrumbSchema, seoHead, siteUrl } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import {
@@ -41,27 +41,30 @@ export const Route = createFileRoute("/$locale/cases/$slug")({
     const locale = params.locale as Locale;
     if (!item)
       return { meta: [{ name: "robots", content: "noindex, follow" }] };
-    const path = localizedPath(locale, "cases", [item.slug]);
+    const path = localizedPath("pt", "cases", [item.slug]);
     return seoHead({
       title: `${item.title} · Estudo de Caso de Engenharia | Evolves`,
       description: item.text,
       path: `/${locale}/cases/${item.slug}`,
       locale,
       image: item.img,
+      imageAlt: item.imageAlt,
+      editorial: true,
       structuredData: [
         {
           "@context": "https://schema.org",
           "@type": "CreativeWork",
           headline: item.title,
           description: item.text,
-          image: item.img,
+          image: new URL(item.img, siteUrl).href,
+          creator: { "@id": `${siteUrl}/#organization` },
           url: new URL(path, siteUrl).href,
           keywords: item.tags,
-          inLanguage: htmlLang(locale),
+          inLanguage: htmlLang("pt"),
         },
         breadcrumbSchema([
-          { name: "Início", path: localizedPath(locale, "home") },
-          { name: "Cases", path: localizedPath(locale, "cases") },
+          { name: "Início", path: localizedPath("pt", "home") },
+          { name: "Cases", path: localizedPath("pt", "cases") },
           { name: item.title, path },
         ]),
       ],
@@ -104,7 +107,7 @@ function CaseStudyPage() {
           </span>
         </div>
 
-        <article>
+        <article lang="pt-BR">
           {/* Header */}
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-black/[0.03] px-3.5 py-1 text-xs font-mono text-primary uppercase tracking-wider dark:border-white/[0.08] dark:bg-white/[0.03] mb-4">
@@ -220,7 +223,8 @@ function CaseStudyPage() {
                     : undefined
                 }
                 sizes="(max-width: 768px) 100vw, 1200px"
-                alt={`Mockup e interface do projeto ${project.title}`}
+                alt={project.imageAlt}
+                title={project.title}
                 width={1200}
                 height={677}
                 loading="eager"
@@ -456,6 +460,22 @@ function CaseStudyPage() {
             </Link>
           </div>
 
+          <RelatedLinks
+            title="Artigos relacionados ao projeto"
+            links={
+              caseArticles[project.slug]
+                ? [
+                    {
+                      ...caseArticles[project.slug],
+                      href: localizeHref(
+                        locale as Locale,
+                        caseArticles[project.slug].href,
+                      ),
+                    },
+                  ]
+                : []
+            }
+          />
           <RelatedLinks
             title="Conheça os serviços relacionados"
             links={contentConnections

@@ -1,4 +1,5 @@
 import { blogPosts } from "@/data/blog";
+import { blogCategoryDescriptions } from "@/data/blog-categories";
 import { toFriendlySlug } from "@/lib/blog-url";
 import { seoHead, breadcrumbSchema, siteUrl } from "@/lib/seo";
 import { createFileRoute, notFound } from "@tanstack/react-router";
@@ -17,16 +18,19 @@ export const Route = createFileRoute("/$locale/blog/categoria/$categoria")({
     const locale = params.locale as Locale;
     const category = loaderData?.category ?? "tecnologia";
     const slug = toFriendlySlug(category);
-    const path = localizedPath(locale, "blog", ["categoria", slug]);
+    const path = localizedPath("pt", "blog", ["categoria", slug]);
     return seoHead({
       title: `${category}: Artigos e Guias Práticos | Blog Evolves`,
-      description: `Artigos, guias e análises sobre ${category} publicados pela Evolves. Conteúdo técnico especializado para empresas e profissionais que buscam referência em ${category.toLowerCase()}.`,
+      description:
+        blogCategoryDescriptions[category] ??
+        `Artigos sobre ${category} no Blog Evolves.`,
       path: `/${locale}/blog/categoria/${slug}`,
       locale,
+      editorial: true,
       structuredData: [
         breadcrumbSchema([
-          { name: "Início", path: localizedPath(locale, "home") },
-          { name: "Blog", path: localizedPath(locale, "blog") },
+          { name: "Início", path: localizedPath("pt", "home") },
+          { name: "Blog", path: localizedPath("pt", "blog") },
           { name: category, path },
         ]),
         {
