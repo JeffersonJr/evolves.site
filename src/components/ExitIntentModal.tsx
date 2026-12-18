@@ -1,44 +1,25 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { X, ArrowUpRight, Sparkles } from "lucide-react";
 import { useI18n } from "@/contexts/I18nContext";
 
 const WHATSAPP_NUMBER = "5513981326869";
-const STORAGE_KEY = "evolves_exit_dismissed";
-
-export function ExitIntentModal() {
+export function ExitIntentModal({
+  onDismiss: dismiss,
+}: {
+  onDismiss: () => void;
+}) {
   const { t } = useI18n();
-  const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
-
-  const dismiss = useCallback(() => {
-    setIsOpen(false);
-    sessionStorage.setItem(STORAGE_KEY, "1");
-  }, []);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (sessionStorage.getItem(STORAGE_KEY)) return;
-
-    let triggered = false;
-
-    const handleMouseLeave = (e: MouseEvent) => {
-      if (e.clientY <= 5 && !triggered) {
-        triggered = true;
-        setIsOpen(true);
-      }
-    };
-
-    const timer = setTimeout(() => {
-      document.addEventListener("mouseleave", handleMouseLeave);
-    }, 3000);
-
     return () => {
-      clearTimeout(timer);
-      document.removeEventListener("mouseleave", handleMouseLeave);
+      if (closeTimer.current) clearTimeout(closeTimer.current);
     };
   }, []);
 
@@ -48,14 +29,8 @@ export function ExitIntentModal() {
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
     window.open(url, "_blank");
     setSubmitted(true);
-    setTimeout(() => {
-      dismiss();
-      setFormData({ name: "", email: "", message: "" });
-      setSubmitted(false);
-    }, 1800);
+    closeTimer.current = setTimeout(dismiss, 1800);
   };
-
-  if (!isOpen) return null;
 
   return (
     <div

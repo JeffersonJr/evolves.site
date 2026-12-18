@@ -1,7 +1,25 @@
+import caseHidrolinfa360 from "@/assets/case-hidrolinfa-360.webp";
+import caseHidrolinfa480 from "@/assets/case-hidrolinfa-480.webp";
+import caseHidrolinfa768 from "@/assets/case-hidrolinfa-768.webp";
+import caseHidrolinfa960 from "@/assets/case-hidrolinfa-960.webp";
+import caseUniaofraternal360 from "@/assets/case-uniaofraternal-360.webp";
+import caseUniaofraternal480 from "@/assets/case-uniaofraternal-480.webp";
+import caseUniaofraternal768 from "@/assets/case-uniaofraternal-768.webp";
+import caseUniaofraternal960 from "@/assets/case-uniaofraternal-960.webp";
+import caseGlebra360 from "@/assets/case-glebra-360.webp";
+import caseGlebra480 from "@/assets/case-glebra-480.webp";
+import caseGlebra768 from "@/assets/case-glebra-768.webp";
+import caseGlebra960 from "@/assets/case-glebra-960.webp";
+import caseKura360 from "@/assets/case-kura-terapias-360.webp";
+import caseKura480 from "@/assets/case-kura-terapias-480.webp";
+import caseKura768 from "@/assets/case-kura-terapias-768.webp";
+import caseKura960 from "@/assets/case-kura-terapias-960.webp";
+import caseKura1200 from "@/assets/case-kura-terapias-1200.webp";
+import caseKura1600 from "@/assets/case-kura-terapias-1600.webp";
 import caseHidrolinfaSm from "@/assets/case-hidrolinfa-sm.webp";
 import caseUniaofraternalSm from "@/assets/case-uniaofraternal-sm.webp";
 import caseGlebraSm from "@/assets/case-glebra-sm.webp";
-import caseKuraSm from "@/assets/case-kura-terapias-sm.webp";
+import caseKuraSm from "@/assets/case-kura-terapias-640.webp";
 
 export interface CaseFeature {
   title: string;
@@ -12,6 +30,7 @@ export interface CaseStudy {
   slug: string;
   img: string;
   imgSm?: string;
+  imgSrcSet: string;
   imageAlt: string;
   category: string;
   title: string;
@@ -37,6 +56,7 @@ export const casesData: CaseStudy[] = [
       "Prévia do site Hidrolinfa Detox Portugal desenvolvido pela Evolves",
     img: "/images/cases/hidrolinfa-portugal.webp",
     imgSm: caseHidrolinfaSm,
+    imgSrcSet: `${caseHidrolinfa360} 360w, ${caseHidrolinfa480} 480w, ${caseHidrolinfaSm} 640w, ${caseHidrolinfa768} 768w, ${caseHidrolinfa960} 960w, /images/cases/hidrolinfa-portugal.webp 1200w`,
     category: "Clínica & Bem-Estar · Portugal",
     title: "Hidrolinfa Detox Portugal",
     client: "Hidrolinfa Detox Europa",
@@ -98,6 +118,7 @@ export const casesData: CaseStudy[] = [
       "Prévia do portal institucional ARLS União Fraternal desenvolvido pela Evolves",
     img: "/images/cases/uniao-fraternal.webp",
     imgSm: caseUniaofraternalSm,
+    imgSrcSet: `${caseUniaofraternal360} 360w, ${caseUniaofraternal480} 480w, ${caseUniaofraternalSm} 640w, ${caseUniaofraternal768} 768w, ${caseUniaofraternal960} 960w, /images/cases/uniao-fraternal.webp 1200w`,
     category: "Instituição Tradicional & Portal Web",
     title: "ARLS União Fraternal nº 3567",
     client: "ARLS União Fraternal (Baixada Santista)",
@@ -165,6 +186,7 @@ export const casesData: CaseStudy[] = [
       "Prévia do portal e biblioteca digital GLEBRA desenvolvidos pela Evolves",
     img: "/images/cases/glebra-grande-loja-egipcia.webp",
     imgSm: caseGlebraSm,
+    imgSrcSet: `${caseGlebra360} 360w, ${caseGlebra480} 480w, ${caseGlebraSm} 640w, ${caseGlebra768} 768w, ${caseGlebra960} 960w, /images/cases/glebra-grande-loja-egipcia.webp 1200w`,
     category: "Potência Maçônica & Biblioteca Digital",
     title: "GLEBRA · Grande Loja Egípcia Brasileira",
     client: "GLEBRA (Rito Antigo e Primitivo de Memphis-Misraïm)",
@@ -230,6 +252,7 @@ export const casesData: CaseStudy[] = [
     imageAlt: "Prévia do site Kura Terapias Naturais desenvolvido pela Evolves",
     img: "/images/cases/kura-terapias-naturais.webp",
     imgSm: caseKuraSm,
+    imgSrcSet: `${caseKura360} 360w, ${caseKura480} 480w, ${caseKuraSm} 640w, ${caseKura768} 768w, ${caseKura960} 960w, ${caseKura1200} 1200w, ${caseKura1600} 1600w`,
     category: "Saúde Natural & Bem-Estar · São Paulo",
     title: "Kura Terapias Naturais",
     client: "Kura Terapias Naturais",

@@ -7,22 +7,30 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LgpdModal } from "../components/LgpdModal";
-import { ExitIntentModal } from "../components/ExitIntentModal";
+import { ExitIntentTrigger } from "../components/ExitIntentTrigger";
 import { EvoAssistant } from "../components/EvoAssistant";
-import { NotFoundGame } from "../components/NotFoundGame";
 import { htmlLang, useLocale, hreflangLinks } from "@/lib/i18n-urls";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+
+// The game is only needed for 404 responses, not on every page visit.
+const NotFoundGame = lazy(() =>
+  import("../components/NotFoundGame").then((module) => ({
+    default: module.NotFoundGame,
+  })),
+);
 
 function NotFoundComponent() {
   return (
     <>
       <meta name="robots" content="noindex, follow" />
-      <NotFoundGame />
+      <Suspense fallback={null}>
+        <NotFoundGame />
+      </Suspense>
     </>
   );
 }
@@ -104,21 +112,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { name: "theme-color", content: "#fbfbfd" },
       ],
       links: [
-        { rel: "dns-prefetch", href: "https://fonts.googleapis.com" },
         { rel: "dns-prefetch", href: "https://fonts.gstatic.com" },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-          crossOrigin: "anonymous",
-        },
         { rel: "stylesheet", href: appCss },
-        // Non-blocking font load: media=print + onload swap eliminates render-blocking
+        // Fetch without blocking initial paint. RootShell activates the stylesheet after hydration.
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=optional",
+          href: "https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400..500&display=optional",
           media: "print",
-          onload: "this.media='all'",
         },
         { rel: "describedby", href: "/llms.txt", type: "text/plain" },
         { rel: "icon", href: "/favicon.png", type: "image/png" },
@@ -134,6 +135,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootShell({ children }: { children: ReactNode }) {
   const locale = useLocale();
   const lang = htmlLang(locale);
+
+  useEffect(() => {
+    // React's server HTML does not emit string onload handlers on stylesheet links.
+    // Activate the already requested optional fonts without blocking first paint.
+    const fonts = document.querySelector<HTMLLinkElement>(
+      'link[rel="stylesheet"][href^="https://fonts.googleapis.com/css2?family=Geist:"]',
+    );
+    if (fonts) fonts.media = "all";
+  }, []);
 
   return (
     /* Light mode is the default experience */
@@ -199,7 +209,7 @@ function RootComponent() {
           <Outlet />
           <EvoAssistant />
           <LgpdModal />
-          <ExitIntentModal />
+          <ExitIntentTrigger />
         </I18nProvider>
       </RegionProvider>
     </QueryClientProvider>

@@ -162,12 +162,8 @@ export function Cases({ standalone = false }: { standalone?: boolean } = {}) {
                   <div className="relative overflow-hidden bg-black/5 p-2 sm:p-3 dark:bg-black/60">
                     <img
                       src={featuredCase.img}
-                      srcSet={
-                        featuredCase.imgSm
-                          ? `${featuredCase.imgSm} 640w, ${featuredCase.img} 1200w`
-                          : undefined
-                      }
-                      sizes="(max-width: 768px) 100vw, 1200px"
+                      srcSet={featuredCase.imgSrcSet}
+                      sizes="auto, (min-width: 1152px) 506px, (min-width: 1024px) calc((100vw - 140px) / 2), (min-width: 640px) calc(100vw - 74px), calc(100vw - 66px)"
                       alt={featuredCase.imageAlt}
                       title={featuredCase.title}
                       width={1200}
@@ -198,10 +194,8 @@ export function Cases({ standalone = false }: { standalone?: boolean } = {}) {
                   <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-secondary/40 p-4 border-b border-border dark:bg-black/40">
                     <img
                       src={c.img}
-                      srcSet={
-                        c.imgSm ? `${c.imgSm} 640w, ${c.img} 1200w` : undefined
-                      }
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                      srcSet={c.imgSrcSet}
+                      sizes="auto, (min-width: 1152px) 313px, (min-width: 1024px) calc((100vw - 214px) / 3), (min-width: 640px) calc((100vw - 148px) / 2), calc(100vw - 82px)"
                       alt={c.imageAlt}
                       title={c.title}
                       width={640}

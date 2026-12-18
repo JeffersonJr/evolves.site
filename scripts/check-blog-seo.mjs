@@ -40,6 +40,28 @@ const canonical = (html) =>
   matches(html, /<link rel="canonical" href="([^"]+)"/g);
 const robots = (html) =>
   matches(html, /<meta name="robots" content="([^"]+)"/g);
+
+// Verify width descriptors against the delivered WebP files, not filenames.
+// A mismatched descriptor makes browsers choose unnecessarily large images.
+function webpWidth(file) {
+  const bytes = readFileSync(
+    new URL(`../.output/public${file}`, import.meta.url),
+  );
+  assert.equal(bytes.toString("ascii", 0, 4), "RIFF", file);
+  assert.equal(bytes.toString("ascii", 8, 12), "WEBP", file);
+  for (let offset = 12; offset + 8 <= bytes.length;) {
+    const type = bytes.toString("ascii", offset, offset + 4);
+    const size = bytes.readUInt32LE(offset + 4);
+    const data = offset + 8;
+    if (type === "VP8X") return bytes.readUIntLE(data + 4, 3) + 1;
+    if (type === "VP8 ") return bytes.readUInt16LE(data + 6) & 0x3fff;
+    if (type === "VP8L") return (bytes.readUInt32LE(data + 1) & 0x3fff) + 1;
+    offset = data + size + (size % 2);
+  }
+  assert.fail(`missing WebP width: ${file}`);
+}
+
+const verifiedImages = new Set();
 for (const url of urls) {
   const path = new URL(url).pathname;
   const { status, html } = await render(path);
@@ -76,6 +98,25 @@ for (const url of urls) {
   for (const [image] of html.matchAll(/<img\b[^>]*>/g)) {
     assert(/\balt="/.test(image), `missing image alt: ${path}`);
     assert(/\btitle="/.test(image), `missing image title: ${path}`);
+    if (/\bsrc="\/images\/cases\//.test(image)) {
+      const candidates = image.match(/\bsrcset="([^"]+)"/i)?.[1];
+      assert(candidates, `missing responsive case image: ${path}`);
+      assert(/\bsizes="[^"]+"/i.test(image), `missing sizes: ${path}`);
+      for (const candidate of candidates.split(",")) {
+        const [file, descriptor] = candidate.trim().split(/\s+/);
+        if (verifiedImages.has(candidate.trim())) continue;
+        assert(
+          /^\d+w$/.test(descriptor),
+          `invalid image descriptor: ${candidate}`,
+        );
+        assert.equal(
+          webpWidth(file),
+          Number.parseInt(descriptor),
+          `image width: ${file}`,
+        );
+        verifiedImages.add(candidate.trim());
+      }
+    }
   }
   assert(html.includes('property="og:image:alt"'), `missing OG alt: ${path}`);
   assert(

@@ -210,12 +210,8 @@ function CaseStudyPage() {
             <div className="relative overflow-hidden bg-black/5 p-3 sm:p-4 dark:bg-black/60">
               <img
                 src={project.img}
-                srcSet={
-                  project.imgSm
-                    ? `${project.imgSm} 640w, ${project.img} 1200w`
-                    : undefined
-                }
-                sizes="(max-width: 768px) 100vw, 1200px"
+                srcSet={project.imgSrcSet}
+                sizes="(min-width: 1024px) 942px, (min-width: 640px) calc(100vw - 82px), calc(100vw - 74px)"
                 alt={project.imageAlt}
                 title={project.title}
                 width={1200}
