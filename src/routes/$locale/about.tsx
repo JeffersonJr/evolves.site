@@ -36,18 +36,18 @@ function AboutPage() {
       <Navbar />
       <main lang="pt-BR" className="flex-1">
         {/* Hero Section Sobre */}
-        <div className="relative overflow-hidden bg-background pb-16 pt-32 sm:pb-24 sm:pt-40 border-b border-border/60">
-          <div className="mx-auto max-w-5xl px-6 text-center relative z-10">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground mb-6">
+        <div className="relative bg-background page-space">
+          <div className="site-container">
+            <div className="eyebrow mb-8">
               <span>Sobre a Evolves</span>
             </div>
-            <h1 className="text-balance text-4xl font-semibold tracking-[-0.03em] sm:text-6xl lg:text-7xl text-foreground">
+            <h1 className="page-heading max-w-[24ch]">
               Não criamos apenas sites.
-              <span className="block text-muted-foreground font-normal">
+              <span className="mt-1 block text-brand-blue-ink">
                 Construímos negócios digitais.
               </span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
+            <p className="section-lead mt-6">
               Unimos engenharia de software de ponta, acabamento editorial
               refinado e infraestrutura Cloud dedicada para posicionar empresas
               no padrão mais alto da web internacional.

@@ -13,7 +13,7 @@ export function CurrencyToggle({ className = "" }: { className?: string }) {
     <div
       role="group"
       aria-label="Select currency region"
-      className={`inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] p-0.5 text-xs font-mono transition-colors dark:border-white/[0.08] dark:bg-white/[0.03] ${className}`}
+      className={`inline-flex items-center rounded-lg border border-border bg-surface p-1 text-xs font-mono ${className}`}
     >
       {OPTIONS.map((opt) => {
         const active = region === opt.value;
@@ -23,9 +23,9 @@ export function CurrencyToggle({ className = "" }: { className?: string }) {
             type="button"
             onClick={() => setRegion(opt.value)}
             aria-pressed={active}
-            className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition-all duration-200 cursor-pointer ${
+            className={`flex items-center gap-1.5 min-h-11 rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
               active
-                ? "bg-white text-zinc-900 shadow-xs dark:bg-white/10 dark:text-white"
+                ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >

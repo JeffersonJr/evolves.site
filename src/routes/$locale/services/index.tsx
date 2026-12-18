@@ -30,7 +30,7 @@ function ServicesPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <main lang="pt-BR" className="flex-1 pt-20">
+      <main lang="pt-BR" className="flex-1">
         <Services standalone />
       </main>
       <Footer />

@@ -612,9 +612,9 @@ export function Pricing() {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="relative border-t border-border bg-secondary py-16 sm:py-24"
+      className="relative border-t border-border bg-surface section-space"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="site-container">
         {/* Section Header */}
         <div className="max-w-3xl">
           <div className="eyebrow">
@@ -624,9 +624,7 @@ export function Pricing() {
           <h2 id="pricing-heading" className="section-heading mt-4">
             {t.pricing.title}
           </h2>
-          <p className="mt-3 text-base text-muted-foreground sm:text-lg">
-            {t.pricing.description}
-          </p>
+          <p className="section-lead mt-4">{t.pricing.description}</p>
 
           {/* Currency info badge — read only, auto-detected from region */}
           <div className="mt-4 inline-flex items-center gap-2">
@@ -647,23 +645,18 @@ export function Pricing() {
           {plans.map((p) => (
             <div
               key={p.name}
-              className={`relative flex flex-col justify-between rounded-xl border p-6 sm:p-8 ${
-                p.highlight ? "border-action bg-card" : "border-border bg-card"
+              className={`relative flex flex-col justify-between surface-panel p-6 sm:p-8 ${
+                p.highlight ? "border-action" : "border-border"
               }`}
             >
-              {p.highlight && p.badge && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="rounded-md border border-action bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
-                    {p.badge}
-                  </span>
-                </div>
-              )}
-
               <div>
-                <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-medium tracking-tight text-foreground">
-                    {p.name}
-                  </h3>
+                <div className="lg:min-h-7">
+                  {p.highlight && p.badge && (
+                    <p className="eyebrow text-action mb-2">{p.badge}</p>
+                  )}
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="card-heading">{p.name}</h3>
                   <span className="text-xs font-mono text-muted-foreground">
                     {currencySymbol} {region}
                   </span>
@@ -732,10 +725,10 @@ export function Pricing() {
         </div>
 
         {/* Maintenance Recurrent Pillars Box */}
-        <div className="mt-12 rounded-xl border border-border bg-card p-8 sm:p-8">
+        <div className="mt-12 surface-panel p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border pb-6">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-brand-green-ink">
+              <div className="flex h-9 w-9 items-center justify-center text-muted-foreground">
                 <ShieldCheck className="h-4.5 w-4.5" />
               </div>
               <div>
@@ -761,11 +754,8 @@ export function Pricing() {
             {maintenancePillars.map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.title}
-                  className="rounded-xl border border-border bg-surface p-4 transition-colors hover:border-input"
-                >
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-action">
+                <div key={item.title} className="border-t border-border py-4">
+                  <div className="flex h-8 w-8 items-center justify-center text-muted-foreground">
                     <Icon className="h-4 w-4" strokeWidth={1.5} />
                   </div>
                   <p className="mt-3 text-xs font-medium text-foreground">

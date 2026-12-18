@@ -12,15 +12,13 @@ export function Footer() {
   return (
     <footer className="relative border-t border-border bg-surface text-foreground">
       {/* Pre-Footer Action Block */}
-      <div className="mx-auto max-w-6xl px-6 pt-20 pb-16">
+      <div className="site-container pt-20 pb-16">
         <div className="border-b border-border pb-10">
           <div className="max-w-2xl">
             <div className="eyebrow">
               <span>{t.footer.preTitle}</span>
             </div>
-            <h2 className="mt-4 text-balance text-2xl font-medium tracking-tight sm:text-4xl text-foreground">
-              {t.footer.preHeadline}
-            </h2>
+            <h2 className="section-heading mt-4">{t.footer.preHeadline}</h2>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
               {t.footer.preSub}
             </p>
@@ -52,7 +50,7 @@ export function Footer() {
       </div>
 
       {/* Main Footer Links */}
-      <div className="mx-auto max-w-6xl px-6 pb-16 pt-6">
+      <div className="site-container pb-16 pt-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand info */}
           <div className="lg:col-span-2">
@@ -106,7 +104,7 @@ export function Footer() {
                 href="https://www.linkedin.com/company/71072104/"
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:text-foreground hover:border-input transition-colors"
+                className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground hover:border-input transition-colors"
                 aria-label="LinkedIn da Evolves"
               >
                 <Linkedin className="h-3.5 w-3.5" />
@@ -115,7 +113,7 @@ export function Footer() {
                 href="https://wa.me/5513981326869"
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:text-action hover:border-input transition-colors"
+                className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:text-action hover:border-input transition-colors"
                 aria-label="WhatsApp da Evolves"
               >
                 <svg

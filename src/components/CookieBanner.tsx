@@ -17,7 +17,7 @@ export function CookieBanner() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background p-4 sm:p-6">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
+      <div className="site-container flex flex-col items-center justify-between gap-4 sm:flex-row">
         <p className="text-sm text-muted-foreground text-center sm:text-left">
           Nós usamos cookies para analisar o tráfego e melhorar sua experiência
           em nosso site. Ao continuar navegando, você concorda com a nossa{" "}
@@ -44,7 +44,7 @@ export function CookieBanner() {
               localStorage.setItem("cookies_accepted", "true");
               setShow(false);
             }}
-            className="whitespace-nowrap rounded-lg bg-primary px-6 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
+            className="button-primary whitespace-nowrap"
           >
             Aceitar e Continuar
           </button>

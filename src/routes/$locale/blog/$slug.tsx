@@ -61,11 +61,11 @@ function BlogPostPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <main className="flex-1 mx-auto max-w-4xl px-6 py-32 sm:py-40">
+      <main className="flex-1 reading-container page-space">
         <Link
           to="/$locale/blog"
           params={{ locale }}
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-action mb-8"
+          className="breadcrumb-link mb-6"
         >
           <ArrowLeft className="h-4 w-4" />
           Voltar para o Blog
@@ -74,9 +74,7 @@ function BlogPostPage() {
         <article>
           <div className="mb-10 border-b border-border pb-10">
             <span className="eyebrow inline-block mb-4">{post.category}</span>
-            <h1 className="mb-6 text-4xl font-semibold tracking-tight sm:text-5xl">
-              {post.title}
-            </h1>
+            <h1 className="mb-6 page-heading">{post.title}</h1>
             <div className="flex flex-wrap items-center gap-4 font-mono text-xs uppercase tracking-wider text-muted-foreground">
               <div className="flex items-center gap-2">
                 <User className="h-4 w-4" />
@@ -96,10 +94,8 @@ function BlogPostPage() {
             </div>
           </div>
 
-          <div className="prose prose-neutral dark:prose-invert max-w-none prose-lg">
-            <p className="lead text-xl text-foreground font-medium mb-8">
-              {post.excerpt}
-            </p>
+          <div className="max-w-none">
+            <p className="section-lead mb-8 text-foreground">{post.excerpt}</p>
             <div
               className="blog-article-content"
               lang="pt-BR"
@@ -107,12 +103,12 @@ function BlogPostPage() {
             />
           </div>
 
-          <div className="mt-16 flex flex-col items-center gap-6 rounded-xl bg-card border border-border p-8 dark:bg-surface sm:flex-row">
+          <div className="mt-16 flex flex-col items-center gap-6 surface-panel p-8 dark:bg-surface sm:flex-row">
             <div className="h-20 w-20 shrink-0 rounded-full bg-secondary flex items-center justify-center text-secondary-foreground text-2xl font-bold">
               JC
             </div>
             <div className="text-center sm:text-left flex-1">
-              <h3 className="text-xl font-bold mb-1">{post.author}</h3>
+              <h3 className="card-heading mb-1">{post.author}</h3>
               <p className="text-sm text-muted-foreground mb-4">
                 Desenvolvedor, entusiasta de tecnologia e fundador na Evolves
                 Tecnologia. Apaixonado por criar soluções web de alta
@@ -122,7 +118,7 @@ function BlogPostPage() {
                 href="https://www.linkedin.com/in/jeffersonjunior/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center text-sm font-medium text-action hover:underline underline-offset-4"
+                className="action-link"
               >
                 Conectar no LinkedIn{" "}
                 <ArrowLeft className="ml-1 h-3 w-3 rotate-[135deg]" />

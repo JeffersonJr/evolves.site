@@ -62,27 +62,27 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
     toast.success("Abrindo WhatsApp para enviar a proposta diretamente.");
   }
 
-  const field =
-    "w-full min-h-11 rounded-lg border border-input bg-card px-4 py-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-action focus:ring-1 focus:ring-ring";
+  const field = "field-control";
 
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative border-t border-border bg-surface py-16 sm:py-24"
+      className={`relative ${standalone ? "bg-background page-space" : "border-t border-border bg-surface section-space"}`}
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="site-container">
         <div className="max-w-3xl">
           <div className="eyebrow">
             <span>{t.contact.eyebrow}</span>
           </div>
 
-          <Heading id="contact-heading" className="section-heading mt-4">
+          <Heading
+            id="contact-heading"
+            className={`mt-4 ${standalone ? "page-heading" : "section-heading"}`}
+          >
             {t.contact.title}
           </Heading>
-          <p className="mt-3 text-base text-muted-foreground sm:text-lg">
-            {t.contact.description}
-          </p>
+          <p className="section-lead mt-4">{t.contact.description}</p>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-12">
@@ -146,7 +146,7 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
           {/* Contact Form */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-xl border border-border bg-card p-8 md:col-span-7 space-y-4"
+            className="surface-panel p-8 md:col-span-7 space-y-4"
           >
             <div>
               <label

@@ -9,14 +9,14 @@ export function RelatedLinks({
 }) {
   if (!links.length) return null;
   return (
-    <section className="mt-12 rounded-xl bg-card border border-border p-6 dark:bg-surface sm:p-8">
-      <h2 className="text-2xl font-semibold tracking-tight mb-4">{title}</h2>
-      <ul className="space-y-3">
+    <section className="mt-12 border-t border-border pt-6">
+      <h2 className="section-heading mb-4">{title}</h2>
+      <ul className="divide-y divide-border">
         {links.map((link) => (
           <li key={link.href}>
             <a
               href={localizeHref("pt", link.href)}
-              className="text-action underline underline-offset-4 hover:decoration-2"
+              className="action-link py-3"
             >
               {link.label}
             </a>

@@ -182,7 +182,7 @@ export function EvoAssistantPanel({
         <button
           type="button"
           onClick={restart}
-          className="rounded-full px-2 py-1 text-xs text-muted-foreground transition hover:bg-secondary hover:text-foreground cursor-pointer"
+          className="min-h-11 rounded-lg px-2 py-1 text-xs text-muted-foreground transition hover:bg-secondary hover:text-foreground cursor-pointer"
         >
           {t.assistant.restart}
         </button>
@@ -190,7 +190,7 @@ export function EvoAssistantPanel({
           type="button"
           onClick={onClose}
           aria-label={t.assistant.close}
-          className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition hover:bg-secondary hover:text-foreground cursor-pointer"
+          className="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-secondary hover:text-foreground cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
@@ -226,7 +226,7 @@ export function EvoAssistantPanel({
                 key={service}
                 type="button"
                 onClick={() => chooseService(service)}
-                className="flex min-h-11 w-full items-center justify-between rounded-xl border border-border bg-card px-4 py-2 text-left text-xs font-medium text-foreground transition hover:border-primary/50 hover:bg-secondary/60 cursor-pointer"
+                className="flex min-h-11 w-full items-center justify-between surface-panel px-4 py-2 text-left text-xs font-medium text-foreground transition hover:border-primary/50 hover:bg-secondary/60 cursor-pointer"
               >
                 <span>{service}</span>
                 <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
@@ -242,7 +242,7 @@ export function EvoAssistantPanel({
                 key={opt}
                 type="button"
                 onClick={() => chooseOther(opt)}
-                className="flex min-h-11 w-full items-center justify-between rounded-xl border border-border bg-card px-4 py-2 text-left text-xs font-medium text-foreground transition hover:border-primary/50 hover:bg-secondary/60 cursor-pointer"
+                className="flex min-h-11 w-full items-center justify-between surface-panel px-4 py-2 text-left text-xs font-medium text-foreground transition hover:border-primary/50 hover:bg-secondary/60 cursor-pointer"
               >
                 <span>{opt}</span>
                 <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
@@ -301,7 +301,7 @@ export function EvoAssistantPanel({
                 trackWhatsApp("evo_assistant");
                 window.open(whatsappUrl, "_blank", "noopener,noreferrer");
               }}
-              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg min-h-11 bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
+              className="button-primary w-full cursor-pointer"
             >
               <MessageCircle className="h-4 w-4" />
               <span>{t.assistant.continueWhatsapp}</span>
@@ -309,7 +309,7 @@ export function EvoAssistantPanel({
             <button
               type="button"
               onClick={openContactForm}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-xs font-medium text-foreground transition hover:bg-secondary cursor-pointer"
+              className="button-secondary w-full cursor-pointer"
             >
               <span>{t.assistant.fillForm}</span>
             </button>

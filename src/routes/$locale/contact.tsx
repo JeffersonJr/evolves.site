@@ -35,7 +35,7 @@ function ContactPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <main className="flex-1 pt-20">
+      <main className="flex-1">
         <Contact standalone />
       </main>
       <Footer />

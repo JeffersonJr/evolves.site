@@ -78,11 +78,11 @@ function ServicePage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <main className="flex-1 mx-auto max-w-5xl px-6 py-28 sm:py-36">
+      <main className="flex-1 site-container page-space">
         <Link
           to="/$locale/services"
           params={{ locale }}
-          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors mb-10"
+          className="breadcrumb-link mb-8"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Todos os Serviços</span>
@@ -90,20 +90,16 @@ function ServicePage() {
 
         <article lang="pt-BR">
           {/* Header */}
-          <div className="mb-16 grid md:grid-cols-12 gap-8 items-start">
-            <div className="md:col-span-7">
-              <div className="mb-6 inline-flex h-12 w-12 items-center justify-center text-muted-foreground">
+          <div className="mb-12 grid gap-8 lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] lg:gap-12 xl:gap-16 items-start">
+            <div className="min-w-0">
+              <div className="mb-4 inline-flex items-center text-muted-foreground">
                 <Icon className="h-6 w-6" strokeWidth={1.75} />
               </div>
-              <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-5xl text-foreground">
-                {service.title}
-              </h1>
-              <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
-                {service.description}
-              </p>
+              <h1 className="page-heading">{service.title}</h1>
+              <p className="section-lead mt-6">{service.description}</p>
             </div>
 
-            <div className="md:col-span-5 border-b border-border py-6 sm:p-8">
+            <div className="min-w-0 border-y border-border py-6">
               <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground font-mono uppercase">
                 <CheckCircle2 className="h-4 w-4 text-brand-green-ink" />
                 <span>Principais Entregáveis</span>
@@ -112,7 +108,7 @@ function ServicePage() {
                 {service.features.map((feature, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2 text-xs sm:text-sm text-foreground"
+                    className="flex items-start gap-2 text-sm text-foreground"
                   >
                     <span className="mt-1 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
                     <span>{feature}</span>
@@ -126,16 +122,14 @@ function ServicePage() {
 
           {/* Por que Escolher */}
           <div className="mb-16">
-            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground mb-8 text-center">
-              Diferenciais de Engenharia
-            </h2>
+            <h2 className="section-heading mb-8">Diferenciais de Engenharia</h2>
             <div className="grid sm:grid-cols-3 gap-8 border-t border-border">
               {service.whyChooseUs.map((reason, idx) => (
                 <div key={idx} className="border-b border-border py-6">
-                  <span className="font-mono text-2xl font-bold text-muted-foreground mb-3 block">
+                  <span className="font-mono text-2xl font-medium text-muted-foreground mb-3 block">
                     0{idx + 1}
                   </span>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                     {reason}
                   </p>
                 </div>
@@ -146,22 +140,18 @@ function ServicePage() {
           {/* Processo */}
           {service.phases && service.phases.length > 0 && (
             <div className="mb-20">
-              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground mb-10 text-center">
-                Fases de Execução
-              </h2>
+              <h2 className="section-heading mb-8">Fases de Execução</h2>
               <div className="grid sm:grid-cols-2 gap-6">
                 {service.phases.map((phase, pIdx) => (
                   <div
                     key={pIdx}
-                    className="rounded-xl border border-border bg-surface/50 p-4 flex flex-col justify-between"
+                    className="border-t border-border py-6 flex flex-col justify-between"
                   >
                     <div>
                       <span className="eyebrow">Fase 0{pIdx + 1}</span>
-                      <h3 className="mt-2 text-sm font-semibold text-foreground">
-                        {phase.name}
-                      </h3>
+                      <h3 className="card-heading mt-2">{phase.name}</h3>
                       {phase.description && (
-                        <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                        <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
                           {phase.description}
                         </p>
                       )}
@@ -170,7 +160,7 @@ function ServicePage() {
                           {phase.steps.map((st) => (
                             <li
                               key={st.id}
-                              className="text-xs text-muted-foreground leading-relaxed"
+                              className="text-sm text-muted-foreground leading-relaxed"
                             >
                               <span className="font-medium text-foreground block">
                                 {st.title}
@@ -191,19 +181,16 @@ function ServicePage() {
 
           {service.faq?.length > 0 && (
             <section className="mb-16" aria-labelledby="service-faq">
-              <h2
-                id="service-faq"
-                className="mb-6 text-2xl font-semibold tracking-tight"
-              >
+              <h2 id="service-faq" className="section-heading mb-6">
                 Perguntas frequentes
               </h2>
               <div className="space-y-3">
                 {service.faq.map((item) => (
                   <details
                     key={item.question}
-                    className="rounded-xl border border-border bg-card p-4"
+                    className="border-b border-border py-2"
                   >
-                    <summary className="cursor-pointer font-medium">
+                    <summary className="min-h-11 cursor-pointer py-3 font-medium">
                       {item.question}
                     </summary>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -216,11 +203,11 @@ function ServicePage() {
           )}
 
           {/* CTA Box */}
-          <div className="relative mt-20 overflow-hidden rounded-xl border border-border bg-card p-8 sm:p-12 text-center">
-            <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground mb-3">
+          <div className="relative mt-16 surface-panel p-6 sm:p-10">
+            <h3 className="section-heading mb-4">
               Pronto para implementar essa solução?
             </h3>
-            <p className="text-muted-foreground text-sm max-w-lg mx-auto mb-8 leading-relaxed">
+            <p className="section-lead mb-6">
               Vamos conversar sobre o seu projeto e estruturar uma proposta com
               prazos ágeis e preço fixo.
             </p>

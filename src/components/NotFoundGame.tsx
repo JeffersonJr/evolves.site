@@ -670,10 +670,7 @@ export function NotFoundGame() {
             <p className="mb-10 font-mono text-xs uppercase tracking-widest text-muted-foreground/80">
               ← → girar · ↑ acelerar · espaço atirar
             </p>
-            <button
-              onClick={startGame}
-              className="inline-flex items-center rounded-full bg-primary px-8 py-4 text-base font-bold text-primary-foreground transition-all hover:bg-primary-hover"
-            >
+            <button onClick={startGame} className="button-primary">
               Jogar
             </button>
           </div>
@@ -706,7 +703,7 @@ export function NotFoundGame() {
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <button
                 onClick={startGame}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-3 text-sm font-bold text-primary-foreground transition-all hover:bg-primary-hover sm:w-auto"
+                className="button-primary w-full sm:w-auto"
               >
                 <RefreshCcw className="h-4 w-4" />
                 Jogar de novo
@@ -714,7 +711,7 @@ export function NotFoundGame() {
               <Link
                 to="/$locale"
                 params={{ locale }}
-                className="inline-flex w-full items-center justify-center rounded-full border border-input bg-background/50 px-8 py-3 text-sm font-medium transition-all hover:bg-accent sm:w-auto"
+                className="button-secondary w-full sm:w-auto"
               >
                 Voltar para o site
               </Link>

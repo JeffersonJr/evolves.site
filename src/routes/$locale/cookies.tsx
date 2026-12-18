@@ -14,23 +14,16 @@ function CookiesPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <main
-        lang="pt-BR"
-        className="flex-1 mx-auto max-w-4xl px-6 py-32 sm:py-40"
-      >
-        <h1 className="mb-8 text-4xl font-semibold tracking-tight sm:text-5xl">
-          Política de Cookies
-        </h1>
-        <div className="prose prose-neutral dark:prose-invert max-w-none">
+      <main lang="pt-BR" className="flex-1 reading-container page-space">
+        <h1 className="mb-8 page-heading">Política de Cookies</h1>
+        <div className="legal-content">
           <p>
             Como é prática comum em quase todos os sites profissionais, este
             site usa cookies, que são pequenos arquivos baixados no seu
             computador, para melhorar sua experiência.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-8 mb-4">
-            O que são cookies?
-          </h2>
+          <h2>O que são cookies?</h2>
           <p>
             Os cookies são pequenos arquivos de texto que um site, quando
             visitado, coloca no computador do usuário ou no seu dispositivo
@@ -38,9 +31,7 @@ function CookiesPage() {
             ajudará o site a reconhecer o seu dispositivo na próxima visita.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-8 mb-4">
-            Como usamos os cookies?
-          </h2>
+          <h2>Como usamos os cookies?</h2>
           <p>Utilizamos cookies por vários motivos, detalhados abaixo:</p>
           <ul className="list-disc pl-6 mb-4">
             <li className="mb-2">
@@ -61,9 +52,7 @@ function CookiesPage() {
             </li>
           </ul>
 
-          <h2 className="text-2xl font-semibold mt-8 mb-4">
-            Desativar Cookies
-          </h2>
+          <h2>Desativar Cookies</h2>
           <p>
             Você pode impedir a configuração de cookies ajustando as
             configurações do seu navegador (consulte a Ajuda do navegador para
@@ -77,7 +66,7 @@ function CookiesPage() {
             onClick={() =>
               window.dispatchEvent(new Event(OPEN_COOKIE_PREFERENCES))
             }
-            className="mt-6 min-h-11 cursor-pointer rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="button-secondary mt-6 cursor-pointer"
           >
             Alterar preferências de cookies
           </button>

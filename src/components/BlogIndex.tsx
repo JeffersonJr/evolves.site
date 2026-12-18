@@ -50,16 +50,16 @@ export function BlogIndex({
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <main className="flex-1 mx-auto max-w-6xl px-6 py-32 sm:py-40">
-        <div className="mb-12 text-center sm:text-left">
-          <h1 className="mb-4 text-4xl font-semibold tracking-tight sm:text-6xl">
+      <main className="flex-1 site-container page-space">
+        <div className="mb-10">
+          <h1 className="mb-4 page-heading">
             {initialTerm
               ? `Resultados para “${initialTerm}”`
               : initialCategory
                 ? `Artigos sobre ${initialCategory}`
                 : "Blog Evolves"}
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl">
+          <p className="section-lead">
             {initialCategory
               ? blogCategoryDescriptions[initialCategory]
               : "Guias práticos sobre desenvolvimento web, design, IA e SEO para empresas."}
@@ -67,14 +67,14 @@ export function BlogIndex({
         </div>
 
         {/* Search & Categories / Tags */}
-        <div className="mb-12 flex flex-col gap-6">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="mb-12 flex flex-col gap-6 border-y border-border py-6">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <Link
               to="/$locale/blog"
               params={{ locale }}
-              className={`text-sm font-medium transition-colors ${
+              className={`inline-flex min-h-11 items-center text-sm font-medium transition-colors ${
                 !initialCategory
-                  ? "text-action"
+                  ? "text-action underline decoration-2 underline-offset-8"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -85,9 +85,9 @@ export function BlogIndex({
                 key={cat}
                 to="/$locale/blog/categoria/$categoria"
                 params={{ locale, categoria: toFriendlySlug(cat) }}
-                className={`text-sm font-medium transition-colors ${
+                className={`inline-flex min-h-11 items-center text-sm font-medium transition-colors ${
                   initialCategory === cat
-                    ? "text-action"
+                    ? "text-action underline decoration-2 underline-offset-8"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -96,22 +96,26 @@ export function BlogIndex({
             ))}
           </div>
 
-          <form onSubmit={submitSearch} className="relative w-full sm:w-96">
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-              <Search className="w-4 h-4 text-muted-foreground" />
-            </div>
+          <form
+            onSubmit={submitSearch}
+            className="flex w-full max-w-xl items-center gap-2"
+          >
+            <Search
+              className="h-4 w-4 shrink-0 text-muted-foreground"
+              aria-hidden="true"
+            />
             <input
               type="text"
               value={searchQuery}
               maxLength={80}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="block w-full rounded-full border border-border bg-background py-2 pl-10 pr-24 text-sm outline-none transition focus:border-action focus:ring-1 focus:ring-ring"
+              className="field-control min-w-0"
               aria-label="Buscar artigos"
               placeholder="Buscar artigos..."
             />
             <button
               type="submit"
-              className="absolute inset-y-1.5 right-1.5 rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground transition hover:brightness-105"
+              className="button-primary shrink-0 cursor-pointer"
             >
               Buscar
             </button>
@@ -153,10 +157,10 @@ export function BlogIndex({
             <Link
               to="/$locale/blog/$slug"
               params={{ locale, slug: featuredPost.slug }}
-              className="group flex flex-col gap-8 rounded-xl bg-card border border-border p-6 transition-colors hover:bg-surface dark:bg-surface dark:hover:bg-secondary/70 md:flex-row sm:p-10"
+              className="group flex flex-col gap-8 surface-panel p-6 transition-colors hover:bg-surface dark:bg-surface dark:hover:bg-secondary/70 md:flex-row sm:p-10"
             >
               <div className="flex-1 flex flex-col justify-center">
-                <div className="flex items-center gap-3 mb-6">
+                <div className="flex items-center flex-wrap gap-3 mb-4">
                   <span className="eyebrow">
                     Destaque · {featuredPost.category}
                   </span>
@@ -164,10 +168,10 @@ export function BlogIndex({
                     {featuredPost.readTime} leitura
                   </span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-bold mb-4 group-hover:text-action transition-colors">
+                <h2 className="section-heading mb-4 group-hover:text-action transition-colors">
                   {featuredPost.title}
                 </h2>
-                <p className="text-lg text-muted-foreground mb-8 line-clamp-3">
+                <p className="section-lead mb-6 line-clamp-3">
                   {featuredPost.excerpt}
                 </p>
                 <div className="flex items-center text-sm font-medium text-action mt-auto">
@@ -175,7 +179,7 @@ export function BlogIndex({
                   <ArrowRight className="ml-2 h-4 w-4 " />
                 </div>
               </div>
-              <div className="flex-1 hidden md:block">
+              <div className="flex-1 min-w-0">
                 <img
                   width={800}
                   height={450}
@@ -184,7 +188,7 @@ export function BlogIndex({
                   src={featuredPost.imageThumbnail}
                   alt={featuredPost.imageAlt}
                   title={featuredPost.title}
-                  className="w-full h-full object-cover rounded-xl"
+                  className="w-full aspect-video object-cover rounded-lg"
                 />
               </div>
             </Link>
@@ -212,9 +216,9 @@ export function BlogIndex({
                 key={post.slug}
                 to="/$locale/blog/$slug"
                 params={{ locale, slug: post.slug }}
-                className="group flex flex-col justify-between overflow-hidden rounded-xl bg-card border border-border transition-colors hover:bg-surface dark:bg-surface dark:hover:bg-secondary/70"
+                className="group flex flex-col justify-between overflow-hidden surface-panel transition-colors hover:bg-surface dark:bg-surface dark:hover:bg-secondary/70"
               >
-                <div className="h-48 w-full shrink-0 overflow-hidden">
+                <div className="aspect-video w-full shrink-0 overflow-hidden">
                   <img
                     width={800}
                     height={450}
@@ -227,16 +231,16 @@ export function BlogIndex({
                   />
                 </div>
                 <div className="p-6 flex-1 flex flex-col">
-                  <div className="flex items-center gap-2 mb-4">
+                  <div className="flex items-center flex-wrap gap-2 mb-4">
                     <span className="eyebrow">{post.category}</span>
                     <span className="text-xs text-muted-foreground">
                       {post.readTime} leitura
                     </span>
                   </div>
-                  <h2 className="text-xl font-semibold mb-2 group-hover:text-action transition-colors line-clamp-2">
+                  <h2 className="card-heading mb-3 group-hover:text-action transition-colors">
                     {post.title}
                   </h2>
-                  <p className="text-sm text-muted-foreground line-clamp-3 mb-6">
+                  <p className="text-sm leading-relaxed text-muted-foreground line-clamp-3 mb-6">
                     {post.excerpt}
                   </p>
                 </div>

@@ -51,7 +51,7 @@ export function Navbar() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
-        <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <nav className="site-container xl:max-w-7xl flex h-16 items-center justify-between gap-3">
           {/* Brand */}
           <div className="flex items-center gap-4">
             <Link
@@ -94,7 +94,7 @@ export function Navbar() {
           </div>
 
           {/* Desktop nav links */}
-          <div className="hidden items-center gap-4 xl:gap-6 xl:flex">
+          <div className="hidden items-center gap-4 xl:gap-5 xl:flex">
             {links.map((l) => (
               <Link
                 key={l.label}
@@ -102,7 +102,7 @@ export function Navbar() {
                 params={{ locale }}
                 hash={l.hash}
                 activeOptions={{ exact: true, includeHash: true }}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground [&[data-status=active]]:text-action"
+                className="inline-flex min-h-11 items-center whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-foreground [&[data-status=active]]:text-action [&[data-status=active]]:underline underline-offset-8"
               >
                 {l.label}
               </Link>

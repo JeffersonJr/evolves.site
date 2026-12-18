@@ -15,20 +15,21 @@ export function Cases({ standalone = false }: { standalone?: boolean } = {}) {
     <section
       id="cases"
       aria-labelledby="cases-heading"
-      className="relative border-t border-border bg-surface py-16 sm:py-24"
+      className={`relative ${standalone ? "bg-background page-space" : "border-t border-border bg-surface section-space"}`}
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="site-container">
         {/* Section Header */}
         <div className="max-w-3xl">
           <div className="eyebrow">
             <span>{t.cases.eyebrow}</span>
           </div>
-          <Heading id="cases-heading" className="section-heading mt-4">
+          <Heading
+            id="cases-heading"
+            className={`mt-4 ${standalone ? "page-heading" : "section-heading"}`}
+          >
             {t.cases.title}
           </Heading>
-          <p className="mt-3 text-base text-muted-foreground sm:text-lg">
-            {t.cases.description}
-          </p>
+          <p className="section-lead mt-4">{t.cases.description}</p>
         </div>
 
         {/* Featured Editorial Case: Hidrolinfa Portugal */}
@@ -39,7 +40,7 @@ export function Cases({ standalone = false }: { standalone?: boolean } = {}) {
               <div className="lg:col-span-6 flex flex-col justify-between">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                       <span>🇵🇹</span> Portugal · Estética & Saúde
                     </span>
                     <span className="text-xs font-mono text-muted-foreground">
@@ -159,7 +160,7 @@ export function Cases({ standalone = false }: { standalone?: boolean } = {}) {
                   </div>
 
                   {/* Browser content */}
-                  <div className="relative overflow-hidden bg-black/5 p-2 sm:p-3 dark:bg-black/60">
+                  <div className="relative overflow-hidden bg-surface p-2 sm:p-3">
                     <img
                       src={featuredCase.img}
                       srcSet={featuredCase.imgSrcSet}
@@ -188,10 +189,10 @@ export function Cases({ standalone = false }: { standalone?: boolean } = {}) {
                 key={c.slug}
                 to="/$locale/cases/$slug"
                 params={{ locale, slug: c.slug }}
-                className="group flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:border-input"
+                className="group flex flex-col justify-between overflow-hidden surface-panel transition-all duration-300 hover:border-input"
               >
                 <div>
-                  <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-secondary/40 p-4 border-b border-border dark:bg-black/40">
+                  <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-secondary/40 p-4 border-b border-border">
                     <img
                       src={c.img}
                       srcSet={c.imgSrcSet}
@@ -282,7 +283,7 @@ export function Cases({ standalone = false }: { standalone?: boolean } = {}) {
             <Link
               to="/$locale/cases"
               params={{ locale }}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-8 py-3 text-xs font-medium text-foreground transition-all hover:bg-secondary hover:border-input"
+              className="button-secondary"
             >
               <span>{t.cases.viewAllCasesCta}</span>
               <ArrowRight
@@ -294,7 +295,7 @@ export function Cases({ standalone = false }: { standalone?: boolean } = {}) {
         )}
 
         {/* Transcontinental Presence Banner */}
-        <div className="mt-12 rounded-xl border border-border bg-card p-6">
+        <div className="mt-12 surface-panel p-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-action shrink-0">
@@ -311,16 +312,16 @@ export function Cases({ standalone = false }: { standalone?: boolean } = {}) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1">
+              <span className="inline-flex items-center gap-1.5 px-1 py-1">
                 <span>🇵🇹</span> {t.footer.countryPT}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1">
+              <span className="inline-flex items-center gap-1.5 px-1 py-1">
                 <span>🇬🇧</span> {t.footer.countryUK}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1">
+              <span className="inline-flex items-center gap-1.5 px-1 py-1">
                 <span>🇧🇷</span> {t.footer.countryBR}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1">
+              <span className="inline-flex items-center gap-1.5 px-1 py-1">
                 <span>🇳🇿</span> {t.footer.countryNZ}
               </span>
             </div>

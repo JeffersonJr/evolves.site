@@ -8,21 +8,19 @@ export function Infrastructure() {
     <section
       id="infrastructure"
       aria-labelledby="infrastructure-heading"
-      className="border-t border-border bg-background py-16 sm:py-24"
+      className="border-t border-border bg-background section-space"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="site-container">
         {/* Section header */}
         <div className="max-w-2xl">
           <p className="eyebrow">{t.infrastructure.eyebrow}</p>
           <h2 id="infrastructure-heading" className="section-heading mt-4">
             {t.infrastructure.titlePart1}
-            <span className="block font-light text-muted-foreground">
+            <span className="block text-brand-blue-ink">
               {t.infrastructure.titlePart2}
             </span>
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {t.infrastructure.description}
-          </p>
+          <p className="section-lead mt-4">{t.infrastructure.description}</p>
         </div>
 
         {/* ── Bento Grid ── */}
@@ -31,7 +29,7 @@ export function Infrastructure() {
           <div className="border-b border-border p-6 sm:p-8 lg:col-span-7">
             <div className="flex h-10 w-10 items-center justify-center text-muted-foreground">
               <Globe
-                className="h-5 w-5 text-brand-blue-ink"
+                className="h-5 w-5 text-muted-foreground"
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
@@ -53,11 +51,11 @@ export function Infrastructure() {
               ].map((n) => (
                 <span
                   key={n.loc}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2 py-1 text-muted-foreground"
+                  className="inline-flex items-center gap-2 py-1 text-muted-foreground"
                 >
                   <span
                     aria-hidden="true"
-                    className="h-2 w-2 shrink-0 rounded-full bg-brand-blue"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-green-ink"
                   />
                   {n.loc}
                 </span>
@@ -75,7 +73,7 @@ export function Infrastructure() {
           <div className="border-b border-border p-6 sm:p-8 lg:col-span-5">
             <div className="flex h-10 w-10 items-center justify-center text-muted-foreground">
               <Pen
-                className="h-5 w-5 text-brand-blue-ink"
+                className="h-5 w-5 text-muted-foreground"
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
@@ -97,7 +95,7 @@ export function Infrastructure() {
           <div className="border-b border-border p-6 sm:p-8 lg:col-span-5">
             <div className="flex h-10 w-10 items-center justify-center text-muted-foreground">
               <Cpu
-                className="h-5 w-5 text-brand-blue-ink"
+                className="h-5 w-5 text-muted-foreground"
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
@@ -119,7 +117,7 @@ export function Infrastructure() {
           <div className="border-b border-border p-6 sm:p-8 lg:col-span-7">
             <div className="flex h-10 w-10 items-center justify-center text-muted-foreground">
               <LifeBuoy
-                className="h-5 w-5 text-brand-blue-ink"
+                className="h-5 w-5 text-muted-foreground"
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
@@ -138,10 +136,7 @@ export function Infrastructure() {
                 "< 4h Response",
                 "Auto Backups",
               ].map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-border bg-surface px-2 py-1"
-                >
+                <span key={tag} className="border-l border-border pl-3 py-1">
                   {tag}
                 </span>
               ))}

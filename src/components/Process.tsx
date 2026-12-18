@@ -34,9 +34,9 @@ export function Process() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative border-t border-border bg-background py-16 sm:py-24"
+      className="relative border-t border-border bg-background section-space"
     >
-      <div className="mx-auto grid max-w-6xl gap-8 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div className="site-container grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         {/* Section Header */}
         <div className="max-w-lg">
           <div className="eyebrow">
@@ -46,9 +46,7 @@ export function Process() {
           <h2 id="process-heading" className="section-heading mt-4">
             {t.process.title}
           </h2>
-          <p className="mt-3 text-base text-muted-foreground sm:text-lg">
-            {t.process.description}
-          </p>
+          <p className="section-lead mt-4">{t.process.description}</p>
         </div>
 
         <ol className="border-t border-border">

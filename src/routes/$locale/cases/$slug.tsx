@@ -90,15 +90,15 @@ function CaseStudyPage() {
     <div className="min-h-screen bg-background flex flex-col selection:bg-primary/20 selection:text-foreground">
       <Navbar />
 
-      <main className="flex-1 mx-auto w-full max-w-5xl px-6 py-28 sm:py-36">
+      <main className="flex-1 site-container page-space">
         {/* Navigation Breadcrumb */}
-        <div className="flex items-center justify-between gap-4 mb-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <Link
             to="/$locale/cases"
             params={{ locale }}
-            className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
+            className="breadcrumb-link group"
           >
-            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
+            <ArrowLeft className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:group-hover:-translate-x-1" />
             <span>Todos os Casos de Estudo</span>
           </Link>
 
@@ -109,21 +109,17 @@ function CaseStudyPage() {
 
         <article lang="pt-BR">
           {/* Header */}
-          <div className="text-center mb-12">
+          <div className="mb-10">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground uppercase tracking-wider mb-4">
               <span>{project.category}</span>
             </div>
 
-            <h1 className="text-balance text-3xl font-medium tracking-tight sm:text-5xl lg:text-6xl text-foreground">
-              {project.title}
-            </h1>
+            <h1 className="page-heading max-w-[28ch]">{project.title}</h1>
 
-            <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              {project.text}
-            </p>
+            <p className="section-lead mt-6">{project.text}</p>
 
             {project.liveUrl && cleanHostname && (
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href={project.liveUrl}
                   target="_blank"
@@ -139,7 +135,7 @@ function CaseStudyPage() {
           </div>
 
           {/* Project Metadata Ribbon */}
-          <div className="mb-12 rounded-xl border border-border bg-card p-4 sm:p-6">
+          <div className="mb-10 border-y border-border py-6">
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6 text-left">
               {project.client && (
                 <div>
@@ -176,7 +172,7 @@ function CaseStudyPage() {
                   <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
                     Escopo de Atuação
                   </p>
-                  <p className="mt-1 text-xs sm:text-sm font-medium text-foreground line-clamp-1">
+                  <p className="mt-1 text-xs sm:text-sm font-medium text-foreground break-words">
                     {project.scope}
                   </p>
                 </div>
@@ -207,7 +203,7 @@ function CaseStudyPage() {
             </div>
 
             {/* Browser Content */}
-            <div className="relative overflow-hidden bg-black/5 p-3 sm:p-4 dark:bg-black/60">
+            <div className="relative overflow-hidden bg-surface p-3 sm:p-4">
               <img
                 src={project.img}
                 srcSet={project.imgSrcSet}
@@ -225,7 +221,7 @@ function CaseStudyPage() {
 
           {/* Deliverables Pill Matrix */}
           {project.deliverables && project.deliverables.length > 0 && (
-            <div className="mb-12 rounded-xl border border-border bg-card p-6">
+            <div className="mb-12 surface-panel p-6">
               <div className="flex items-center gap-2 text-action font-mono text-xs uppercase tracking-wider mb-4">
                 <Layers className="h-4 w-4" />
                 <span>Entregas de Engenharia & Design</span>
@@ -245,14 +241,14 @@ function CaseStudyPage() {
           )}
 
           {/* Narrative Content Sections */}
-          <div className="space-y-10">
+          <div className="space-y-12 sm:space-y-16">
             {/* O Desafio */}
-            <div className="rounded-xl border border-border bg-card p-8 sm:p-10">
+            <div className="border-t border-border pt-8">
               <div className="flex items-center gap-2 text-muted-foreground font-mono text-xs uppercase tracking-wider mb-3">
                 <Target className="h-4 w-4" />
                 <span>O Desafio de Negócio & Técnico</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-foreground mb-4">
+              <h2 className="section-heading mb-4">
                 Qual era o obstáculo a superar?
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed whitespace-pre-line">
@@ -261,12 +257,12 @@ function CaseStudyPage() {
             </div>
 
             {/* A Solução de Engenharia */}
-            <div className="rounded-xl border border-border bg-card p-8 sm:p-10">
+            <div className="border-t border-border pt-8">
               <div className="flex items-center gap-2 text-action font-mono text-xs uppercase tracking-wider mb-3">
                 <Lightbulb className="h-4 w-4" />
                 <span>A Solução Implementada</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-foreground mb-4">
+              <h2 className="section-heading mb-4">
                 Como arquitetamos a solução técnica
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed whitespace-pre-line">
@@ -276,12 +272,12 @@ function CaseStudyPage() {
 
             {/* Engineered Features Grid */}
             {project.features && project.features.length > 0 && (
-              <div className="rounded-xl border border-border bg-card p-8 sm:p-10">
+              <div className="border-t border-border pt-8">
                 <div className="flex items-center gap-2 text-brand-blue-ink font-mono text-xs uppercase tracking-wider mb-3">
                   <Sparkles className="h-4 w-4" />
                   <span>Diferenciais Técnicos Desenvolvidos</span>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-foreground mb-6">
+                <h2 className="section-heading mb-6">
                   Inovações sob medida para o projeto
                 </h2>
 
@@ -289,12 +285,10 @@ function CaseStudyPage() {
                   {project.features.map((feat) => (
                     <div
                       key={feat.title}
-                      className="rounded-xl border border-border bg-surface p-4 transition-colors hover:border-input"
+                      className="border-t border-border py-4"
                     >
-                      <h3 className="text-sm font-medium text-foreground tracking-tight">
-                        {feat.title}
-                      </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                      <h3 className="card-heading">{feat.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                         {feat.description}
                       </p>
                     </div>
@@ -304,12 +298,12 @@ function CaseStudyPage() {
             )}
 
             {/* Resultados & Impacto */}
-            <div className="rounded-xl border border-border bg-card p-8 sm:p-10">
+            <div className="border-t border-border pt-8">
               <div className="flex items-center gap-2 text-brand-green-ink font-mono text-xs uppercase tracking-wider mb-3">
                 <CheckCircle2 className="h-4 w-4" />
                 <span>Resultados & Telemetria Comprovada</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-foreground mb-6">
+              <h2 className="section-heading mb-6">
                 Impacto real e mensurável após o lançamento
               </h2>
 
@@ -318,7 +312,7 @@ function CaseStudyPage() {
                 {project.stats?.map((stat, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col items-center justify-center rounded-xl border border-border bg-surface p-6 text-center"
+                    className="border-y border-border py-6 text-left"
                   >
                     <div className="text-3xl sm:text-4xl font-medium tracking-tight text-foreground mb-1 flex items-baseline">
                       {stat.value}
@@ -339,7 +333,7 @@ function CaseStudyPage() {
                 {project.results.map((result, idx) => (
                   <li key={idx} className="flex items-start gap-3">
                     <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand-green shrink-0" />
-                    <span className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    <span className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                       {result}
                     </span>
                   </li>
@@ -398,15 +392,13 @@ function CaseStudyPage() {
             <Link
               to="/$locale/cases/$slug"
               params={{ locale, slug: prevProject.slug }}
-              className="group flex flex-col rounded-xl border border-border bg-card p-4 transition-all hover:border-input"
+              className="group flex flex-col surface-panel p-4 transition-all hover:border-input"
             >
               <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground mb-1 group-hover:text-action transition-colors">
-                <ArrowLeft className="h-3 w-3 transition-transform group-hover:-translate-x-1" />
+                <ArrowLeft className="h-3 w-3 motion-safe:transition-transform motion-safe:group-hover:-translate-x-1" />
                 <span>Case Anterior</span>
               </div>
-              <p className="text-sm font-medium text-foreground tracking-tight line-clamp-1">
-                {prevProject.title}
-              </p>
+              <p className="card-heading line-clamp-1">{prevProject.title}</p>
               <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">
                 {prevProject.category}
               </p>
@@ -415,15 +407,13 @@ function CaseStudyPage() {
             <Link
               to="/$locale/cases/$slug"
               params={{ locale, slug: nextProject.slug }}
-              className="group flex flex-col items-end text-right rounded-xl border border-border bg-card p-4 transition-all hover:border-input"
+              className="group flex flex-col items-end text-right surface-panel p-4 transition-all hover:border-input"
             >
               <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground mb-1 group-hover:text-action transition-colors">
                 <span>Próximo Case</span>
                 <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
               </div>
-              <p className="text-sm font-medium text-foreground tracking-tight line-clamp-1">
-                {nextProject.title}
-              </p>
+              <p className="card-heading line-clamp-1">{nextProject.title}</p>
               <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">
                 {nextProject.category}
               </p>
@@ -431,11 +421,11 @@ function CaseStudyPage() {
           </div>
 
           {/* Bottom CTA Box */}
-          <div className="relative mt-16 overflow-hidden rounded-xl border border-border bg-card p-8 sm:p-12 text-center">
-            <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground mb-3">
+          <div className="mt-16 surface-panel p-6 sm:p-10">
+            <h3 className="section-heading mb-4">
               Quer resultados com esse padrão de engenharia?
             </h3>
-            <p className="text-muted-foreground text-sm max-w-lg mx-auto mb-8 leading-relaxed">
+            <p className="section-lead mb-6">
               Vamos conversar sobre o seu projeto e estruturar uma proposta
               técnica com prazos ágeis, arquitetura moderna e preço fixo.
             </p>

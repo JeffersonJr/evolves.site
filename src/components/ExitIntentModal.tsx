@@ -43,25 +43,25 @@ export function ExitIntentModal({
     >
       {/* Scrim */}
       <div
-        className="absolute inset-0 bg-black/40 backdrop-blur-md"
+        className="absolute inset-0 bg-foreground/40 dark:bg-black/60"
         onClick={dismiss}
         aria-hidden="true"
       />
 
       {/* Panel */}
-      <div className="relative w-full max-w-xl animate-fade-up overflow-hidden rounded-xl border border-border/60 bg-card">
+      <div className="relative w-full max-w-xl max-h-[calc(100dvh-2rem)] animate-fade-up overflow-y-auto surface-panel">
         {/* Close */}
         <button
           onClick={dismiss}
-          className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-all hover:bg-secondary hover:text-foreground hover:rotate-90 cursor-pointer duration-200"
+          className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground cursor-pointer duration-200"
           aria-label="Fechar"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <div className="px-8 pb-8 pt-8 sm:px-8 sm:pb-8 sm:pt-8">
+        <div className="p-6 sm:p-8">
           {/* Header */}
-          <div className="flex items-start gap-4">
+          <div className="flex items-start gap-3 pr-12">
             {/* Icon accent */}
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-brand-blue-ink">
               <Sparkles className="h-5 w-5" strokeWidth={1.5} />
@@ -73,7 +73,7 @@ export function ExitIntentModal({
               </p>
               <h2
                 id="exit-modal-headline"
-                className="mt-1 text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+                className="mt-1 card-heading sm:text-2xl"
               >
                 {t.exitModal.headline}
               </h2>
@@ -122,7 +122,7 @@ export function ExitIntentModal({
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
-                  className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-all focus:border-action focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="field-control"
                   placeholder={t.exitModal.namePlaceholder}
                 />
                 <input
@@ -133,7 +133,7 @@ export function ExitIntentModal({
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
-                  className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-all focus:border-action focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="field-control"
                   placeholder={t.exitModal.emailPlaceholder}
                 />
               </div>
@@ -146,7 +146,7 @@ export function ExitIntentModal({
                   setFormData({ ...formData, message: e.target.value })
                 }
                 rows={3}
-                className="w-full resize-none rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-all focus:border-action focus:outline-none focus:ring-2 focus:ring-ring"
+                className="field-control resize-y"
                 placeholder={t.exitModal.messagePlaceholder}
               />
 
@@ -154,7 +154,7 @@ export function ExitIntentModal({
               <div className="flex flex-col gap-2 pt-1">
                 <button
                   type="submit"
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-foreground px-6 py-3 text-sm font-medium text-background transition-all hover:opacity-90 active:scale-[0.98]"
+                  className="button-primary w-full cursor-pointer"
                 >
                   <span>{t.exitModal.submitBtn}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -163,7 +163,7 @@ export function ExitIntentModal({
                 <button
                   type="button"
                   onClick={dismiss}
-                  className="w-full cursor-pointer py-2 text-center text-xs text-muted-foreground transition-colors hover:text-foreground"
+                  className="button-secondary w-full cursor-pointer"
                 >
                   {t.exitModal.dismissBtn}
                 </button>

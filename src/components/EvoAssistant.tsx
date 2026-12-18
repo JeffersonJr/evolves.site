@@ -31,7 +31,7 @@ export function EvoAssistant() {
         onClick={toggle}
         aria-label={t.assistant.agentTitle}
         aria-expanded={open}
-        className="relative flex h-14 w-14 items-center justify-center rounded-full border border-white/60 bg-white shadow-soft transition-colors dark:border-border dark:bg-card cursor-pointer"
+        className="relative flex h-14 w-14 items-center justify-center rounded-full border border-border bg-card shadow-soft transition-colors hover:border-input cursor-pointer"
       >
         <EvoAvatar />
         <span className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full border-2 border-background bg-brand-green"></span>

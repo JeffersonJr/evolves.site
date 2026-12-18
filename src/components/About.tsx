@@ -81,11 +81,14 @@ export function About() {
     <section id="about" className="overflow-hidden bg-background">
       {/* Stats Section */}
       <div className="border-y border-border/60 bg-surface/40 py-12">
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="site-container">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4 md:divide-x md:divide-border/60">
             {stats.map((stat, idx) => (
-              <div key={idx} className="text-center md:px-6">
-                <div className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground mb-1">
+              <div
+                key={idx}
+                className="text-left min-w-0 md:px-6 md:first:pl-0"
+              >
+                <div className="text-3xl font-medium tracking-tight leading-none sm:text-4xl tabular-nums mb-2">
                   {stat.value}
                   <span className="text-action font-normal ml-0.5">
                     {stat.suffix}
@@ -100,16 +103,18 @@ export function About() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
+      <div className="site-container section-space">
         {/* Mission / Vision Split */}
-        <div className="grid md:grid-cols-2 gap-8 mb-28">
-          <div className="rounded-xl border border-border bg-card p-8 sm:p-12">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-surface text-brand-blue-ink mb-6">
-              <Target className="h-6 w-6" />
+        <div className="grid md:grid-cols-2 gap-8 mb-16 sm:mb-24">
+          <div className="border-t border-border py-6 sm:py-8">
+            <div className="flex h-12 w-12 items-center text-muted-foreground mb-4">
+              <Target
+                className="h-6 w-6"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
             </div>
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-3">
-              Nossa Missão
-            </h2>
+            <h2 className="card-heading mb-3">Nossa Missão</h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
               Desenvolver plataformas digitais e infraestruturas em nuvem de
               altíssima performance técnica, permitindo que empresas no Brasil e
@@ -118,13 +123,15 @@ export function About() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-border bg-card p-8 sm:p-12">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-surface text-brand-blue-ink mb-6">
-              <Lightbulb className="h-6 w-6" />
+          <div className="border-t border-border py-6 sm:py-8">
+            <div className="flex h-12 w-12 items-center text-muted-foreground mb-4">
+              <Lightbulb
+                className="h-6 w-6"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
             </div>
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-3">
-              Nossa Visão
-            </h2>
+            <h2 className="card-heading mb-3">Nossa Visão</h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
               Consolidar a Evolves como referência de estúdio de engenharia
               digital e arquitetura web sóbria, reconhecida internacionalmente
@@ -134,15 +141,11 @@ export function About() {
         </div>
 
         {/* Methodology */}
-        <div className="mb-28">
-          <div className="text-center mb-12">
-            <p className="text-xs font-mono uppercase tracking-widest text-action mb-2">
-              Metodologia
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
-              Como trabalhamos
-            </h2>
-            <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto mt-3">
+        <div className="mb-16 sm:mb-24">
+          <div className="mb-8 sm:mb-10">
+            <p className="eyebrow mb-4">Metodologia</p>
+            <h2 className="section-heading">Como trabalhamos</h2>
+            <p className="section-lead mt-4">
               Processo validado para garantir previsibilidade, transparência e
               velocidade desde o primeiro alinhamento até a produção.
             </p>
@@ -150,17 +153,12 @@ export function About() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {methodology.map((m) => (
-              <div
-                key={m.step}
-                className="rounded-xl border border-border bg-card p-8"
-              >
+              <div key={m.step} className="border-t border-border py-6">
                 <span className="font-mono text-2xl font-bold text-muted-foreground mb-4 block">
                   {m.step}
                 </span>
-                <h3 className="text-base font-semibold text-foreground mb-2">
-                  {m.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                <h3 className="card-heading mb-2">{m.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   {m.text}
                 </p>
               </div>
@@ -169,15 +167,11 @@ export function About() {
         </div>
 
         {/* Pillars Grid */}
-        <div className="mb-28">
-          <div className="text-center mb-12">
-            <p className="text-xs font-mono uppercase tracking-widest text-action mb-2">
-              Engenharia & Ética
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
-              Princípios Fundamentais
-            </h2>
-            <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto mt-3">
+        <div className="mb-16 sm:mb-24">
+          <div className="mb-8 sm:mb-10">
+            <p className="eyebrow mb-4">Engenharia & Ética</p>
+            <h2 className="section-heading">Princípios Fundamentais</h2>
+            <p className="section-lead mt-4">
               Os pilares inegociáveis que norteiam todas as nossas decisões
               técnicas e estratégicas.
             </p>
@@ -185,17 +179,16 @@ export function About() {
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {pillars.map((p) => (
-              <div
-                key={p.title}
-                className="rounded-xl border border-border bg-card p-8 transition-all hover:border-brand-blue"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-brand-blue-ink mb-4">
-                  <p.icon className="h-5 w-5" />
+              <div key={p.title} className="border-t border-border py-6">
+                <div className="flex h-10 w-10 items-center text-muted-foreground mb-4">
+                  <p.icon
+                    className="h-5 w-5"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  {p.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                <h3 className="card-heading mb-2">{p.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   {p.text}
                 </p>
               </div>
@@ -204,19 +197,17 @@ export function About() {
         </div>
 
         {/* CTA Banner */}
-        <div className="rounded-xl border border-border bg-card p-8 sm:p-12 text-center">
-          <div className="mx-auto max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-widest text-action mb-2">
-              Próximo Passo
-            </p>
-            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-foreground mb-4">
+        <div className="surface-panel p-6 sm:p-10">
+          <div className="max-w-2xl">
+            <p className="eyebrow mb-4">Próximo Passo</p>
+            <h2 className="section-heading mb-4">
               Pronto para construir o futuro digital da sua empresa?
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground mb-8 leading-relaxed">
               Converse diretamente com os nossos engenheiros de software e
               receba uma proposta técnica estruturada em até 24 horas úteis.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center gap-6">
               <Link
                 to="/$locale"
                 params={{ locale }}
@@ -229,7 +220,7 @@ export function About() {
               <Link
                 to="/$locale/cases"
                 params={{ locale }}
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-6 py-3 text-xs sm:text-sm font-medium text-foreground transition hover:bg-secondary"
+                className="action-link"
               >
                 <span>Explorar Casos de Estudo</span>
               </Link>

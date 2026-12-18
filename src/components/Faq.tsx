@@ -150,9 +150,9 @@ export function Faq() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative border-t border-border bg-background py-16 sm:py-24"
+      className="relative border-t border-border bg-background section-space"
     >
-      <div className="mx-auto max-w-4xl px-6">
+      <div className="reading-container">
         {/* Section Header */}
         <div>
           <div className="eyebrow">
@@ -162,9 +162,7 @@ export function Faq() {
           <h2 id="faq-heading" className="section-heading mt-4">
             {t.faq.title}
           </h2>
-          <p className="mt-3 text-base text-muted-foreground">
-            {t.faq.description}
-          </p>
+          <p className="section-lead mt-4">{t.faq.description}</p>
         </div>
 
         {/* Accordion Component */}
@@ -179,7 +177,7 @@ export function Faq() {
                 <AccordionTrigger className="min-h-11 text-left font-medium text-foreground hover:no-underline hover:text-action transition-colors text-sm sm:text-base cursor-pointer">
                   {f.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-xs sm:text-sm text-muted-foreground leading-relaxed whitespace-pre-line pt-2 pb-4">
+                <AccordionContent className="text-sm sm:text-base text-muted-foreground leading-relaxed whitespace-pre-line pt-2 pb-4">
                   {f.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -188,14 +186,14 @@ export function Faq() {
         </div>
 
         {/* Extra question helper */}
-        <div className="mt-8 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+        <div className="mt-8 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <MessageSquare className="h-4 w-4 text-action" />
           <span>{t.faq.needHelp}</span>
           <a
             href="https://wa.me/5513981326869?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20espec%C3%ADfica%20antes%20de%20iniciar%20meu%20projeto%20com%20a%20Evolves."
             target="_blank"
             rel="noreferrer"
-            className="text-action font-mono hover:underline"
+            className="action-link"
           >
             {t.faq.chatWhatsapp}
           </a>

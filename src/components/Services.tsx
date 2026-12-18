@@ -17,20 +17,21 @@ export function Services({
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative border-t border-border bg-surface py-16 sm:py-24"
+      className={`relative ${standalone ? "bg-background page-space" : "border-t border-border bg-surface section-space"}`}
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="site-container">
         <div className="max-w-3xl">
           <div className="eyebrow">
             <span>{t.services.eyebrow}</span>
           </div>
 
-          <Heading id="services-heading" className="section-heading mt-4">
+          <Heading
+            id="services-heading"
+            className={`mt-4 ${standalone ? "page-heading" : "section-heading"}`}
+          >
             {t.services.title}
           </Heading>
-          <p className="mt-3 text-base text-muted-foreground sm:text-lg">
-            {t.services.description}
-          </p>
+          <p className="section-lead mt-4">{t.services.description}</p>
           <p className="mx-auto mt-3 text-xs font-mono text-muted-foreground">
             {t.services.differential}
           </p>
@@ -42,16 +43,17 @@ export function Services({
               key={s.slug}
               to="/$locale/services/$slug"
               params={{ locale, slug: s.slug }}
-              className="group flex flex-col gap-5 rounded-xl border border-border bg-card p-6 sm:p-8 transition-colors hover:border-input"
+              className="group flex flex-col gap-4 surface-panel p-6 sm:p-8 transition-colors hover:border-input"
             >
               <div className="flex items-center gap-4">
                 <s.icon
-                  className="h-7 w-7 text-brand-blue-ink"
+                  className="h-6 w-6 text-muted-foreground transition-colors group-hover:text-action"
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
               </div>
               <div>
-                <h3 className="text-xl font-semibold tracking-tight text-foreground group-hover:text-action transition-colors">
+                <h3 className="card-heading group-hover:text-action transition-colors">
                   {s.title}
                 </h3>
                 <p className="mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -74,7 +76,10 @@ export function Services({
 
               <div className="mt-auto flex min-h-11 items-center justify-between gap-2 border-t border-border pt-3 text-sm font-medium text-foreground group-hover:text-action">
                 <span>{t.services.viewDetails}</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight
+                  className="h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </div>
             </Link>
           ))}

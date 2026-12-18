@@ -34,7 +34,7 @@ export function TagCloud() {
                 <Link
                   to="/$locale/services/$slug"
                   params={{ locale, slug: keyword.slug }}
-                  className="rounded-full outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                  className="rounded-lg outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   {keyword.label}
                 </Link>
