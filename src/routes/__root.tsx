@@ -109,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:site", content: "@evolvestech" },
-        // Hint browser to preload the Geist font subset used above the fold
+        // Load the brand type system without blocking initial paint.
         { name: "theme-color", content: "#fbfbfd" },
       ],
       links: [
@@ -119,7 +119,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         // Fetch without blocking initial paint. RootShell activates the stylesheet after hydration.
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400..500&display=optional",
+          href: "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=optional",
           media: "print",
         },
         { rel: "describedby", href: "/llms.txt", type: "text/plain" },
@@ -141,7 +141,7 @@ function RootShell({ children }: { children: ReactNode }) {
     // React's server HTML does not emit string onload handlers on stylesheet links.
     // Activate the already requested optional fonts without blocking first paint.
     const fonts = document.querySelector<HTMLLinkElement>(
-      'link[rel="stylesheet"][href^="https://fonts.googleapis.com/css2?family=Geist:"]',
+      'link[rel="stylesheet"][href^="https://fonts.googleapis.com/css2?family=DM+Mono:"]',
     );
     if (fonts) fonts.media = "all";
     initializeAnalytics();

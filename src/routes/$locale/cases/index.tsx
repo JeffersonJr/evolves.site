@@ -12,14 +12,14 @@ export const Route = createFileRoute("/$locale/cases/")({
       {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        name: "Cases da Evolves",
+        name: "Cases de Sucesso da Evolves",
         description:
           "Projetos de sites, sistemas e branding com desafios, soluções e resultados.",
         url: new URL(localizedPath("pt", "cases"), siteUrl).href,
       },
       breadcrumbSchema([
         { name: "Início", path: localizedPath("pt", "home") },
-        { name: "Cases", path: localizedPath("pt", "cases") },
+        { name: "Cases de Sucesso", path: localizedPath("pt", "cases") },
       ]),
     ]);
   },

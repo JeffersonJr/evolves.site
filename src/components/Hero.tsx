@@ -2,10 +2,39 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/contexts/I18nContext";
 import { Link } from "@tanstack/react-router";
 import { useLocale } from "@/lib/i18n-urls";
+import { useEffect, useState } from "react";
+
+const infrastructureCities = [
+  "São Paulo",
+  "Nova York",
+  "Lisboa",
+  "Frankfurt",
+  "Londres",
+  "Paris",
+  "Amsterdã",
+  "Madri",
+  "Milão",
+  "Zurique",
+  "Dublin",
+  "Copenhague",
+  "Estocolmo",
+];
 
 export function Hero() {
   const { t } = useI18n();
   const locale = useLocale();
+  const [cityIndex, setCityIndex] = useState(0);
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionPreference.matches) return;
+
+    const timer = window.setInterval(() => {
+      setCityIndex((current) => (current + 1) % infrastructureCities.length);
+    }, 2800);
+
+    return () => window.clearInterval(timer);
+  }, []);
 
   const metrics = [
     {
@@ -34,15 +63,18 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="home-heading"
-      className="relative bg-background pb-12 pt-28 sm:pb-16 sm:pt-36 lg:pb-20 lg:pt-40"
+      className="brand-hero relative overflow-hidden pb-12 pt-28 sm:pb-16 sm:pt-36 lg:pb-20 lg:pt-40"
     >
-      <div className="site-container">
+      <div className="hero-art" aria-hidden="true"><span /><span /></div>
+      <div className="site-container relative z-10">
         <p className="mb-8 flex items-start gap-2 text-xs font-medium leading-relaxed text-muted-foreground sm:text-sm lg:mb-10">
           <span
             aria-hidden="true"
             className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand-green-ink"
           />
-          {t.hero.badge}
+          <span aria-live="off">
+            Infraestrutura Ativa · Servidores {infrastructureCities[cityIndex]} · 99.99% Uptime
+          </span>
         </p>
 
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] lg:gap-12 xl:gap-16">

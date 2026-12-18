@@ -667,7 +667,7 @@ export function NotFoundGame() {
             <p className="mb-3 text-muted-foreground leading-relaxed">
               Este endereço não existe. Enquanto isso, um asteroids mínimo.
             </p>
-            <p className="mb-10 font-mono text-xs uppercase tracking-widest text-muted-foreground/80">
+            <p className="mb-10 font-mono text-xs uppercase tracking-widest text-muted-foreground">
               ← → girar · ↑ acelerar · espaço atirar
             </p>
             <button onClick={startGame} className="button-primary">

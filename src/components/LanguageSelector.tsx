@@ -60,7 +60,7 @@ export function LanguageSelector({ className = "" }: { className?: string }) {
         <div
           role="listbox"
           aria-label="Selecionar Idioma"
-          className="absolute right-0 mt-1.5 w-48 origin-top-right rounded-lg border border-border bg-popover p-1.5 z-[120] animate-fade-up focus:outline-none"
+          className="absolute right-0 z-[120] mt-1.5 w-[min(360px,calc(100vw-2rem))] origin-top-right rounded-2xl border border-border bg-popover p-2 shadow-soft animate-fade-up focus:outline-none"
         >
           {languages.map((item) => {
             const isSelected = item.code === language;
@@ -78,17 +78,17 @@ export function LanguageSelector({ className = "" }: { className?: string }) {
                     href: switchLocalePath(pathname, nextLocale),
                   });
                 }}
-                className={`flex min-h-11 w-full items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors cursor-pointer ${
+                className={`flex min-h-12 w-full items-center justify-start gap-3 rounded-xl px-4 py-2 text-left text-base transition-colors cursor-pointer ${
                   isSelected
                     ? "bg-primary/10 text-action font-medium"
                     : "text-foreground hover:bg-secondary"
                 }`}
               >
-                <div className="flex items-center gap-2">
-                  <span className="text-sm leading-none" aria-hidden="true">
+                <div className="flex min-w-0 flex-1 items-center justify-start gap-3 text-left">
+                  <span className="w-6 shrink-0 text-left text-base leading-none" aria-hidden="true">
                     {item.flag}
                   </span>
-                  <span>{item.name}</span>
+                  <span className="min-w-0 flex-1 text-left">{item.name}</span>
                 </div>
                 {isSelected && (
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />

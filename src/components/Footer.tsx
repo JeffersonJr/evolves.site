@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useLocale } from "@/lib/i18n-urls";
-import logo from "@/assets/evolves-logo.webp";
-import logoWhite from "@/assets/evolves-logo-white.webp";
-import { Linkedin, Mail, ArrowUpRight } from "lucide-react";
+import { BrandLogo } from "./BrandLogo";
+import { Linkedin, Mail, ArrowUpRight, MessageCircle } from "lucide-react";
 import { useI18n } from "@/contexts/I18nContext";
 
 export function Footer() {
@@ -10,7 +9,7 @@ export function Footer() {
   const locale = useLocale();
 
   return (
-    <footer className="relative border-t border-border bg-surface text-foreground">
+    <footer className="site-footer relative border-t border-border bg-surface text-foreground">
       {/* Pre-Footer Action Block */}
       <div className="site-container pt-20 pb-16">
         <div className="border-b border-border pb-10">
@@ -39,7 +38,7 @@ export function Footer() {
                 className="action-link"
               >
                 <Mail
-                  className="h-3.5 w-3.5 text-muted-foreground"
+                  className="h-4 w-4 text-[#d4e2dd]"
                   aria-hidden="true"
                 />
                 <span>{t.footer.btnEmail}</span>
@@ -60,26 +59,7 @@ export function Footer() {
               className="inline-flex items-center gap-1 mb-4 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 rounded-lg"
               aria-label="Evolves - Ir para página inicial"
             >
-              <img
-                src={logo}
-                alt="Evolves Tecnologia"
-                title="Evolves Tecnologia"
-                width={96}
-                height={24}
-                loading="lazy"
-                decoding="async"
-                className="h-6 w-auto block dark:hidden"
-              />
-              <img
-                src={logoWhite}
-                alt="Evolves Tecnologia"
-                title="Evolves Tecnologia"
-                width={96}
-                height={24}
-                loading="lazy"
-                decoding="async"
-                className="h-6 w-auto hidden dark:block"
-              />
+              <BrandLogo variant="light" title="Evolves Tecnologia" width={128} height={32} loading="lazy" decoding="async" className="h-8 w-auto" />
               <span
                 className="text-[10px] text-muted-foreground font-medium"
                 aria-hidden="true"
@@ -99,29 +79,25 @@ export function Footer() {
               <span>{t.footer.systemStatus}</span>
             </div>
 
-            <div className="mt-6 flex items-center gap-2">
+            <div className="mt-6 flex items-center gap-3" role="group" aria-label="Redes sociais">
               <a
                 href="https://www.linkedin.com/company/71072104/"
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground hover:border-input transition-colors"
+                className="social-link group flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-white/5 text-white transition-colors"
                 aria-label="LinkedIn da Evolves"
               >
-                <Linkedin className="h-3.5 w-3.5" />
+                <Linkedin className="h-5 w-5" strokeWidth={1.5} />
               </a>
               <a
                 href="https://wa.me/5513981326869"
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:text-action hover:border-input transition-colors"
+                className="social-link group flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-white/5 text-white transition-colors"
                 aria-label="WhatsApp da Evolves"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="h-3.5 w-3.5"
-                >
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.17 1.6 5.99L0 24l6.25-1.64a11.92 11.92 0 0 0 5.82 1.49h.01c6.58 0 11.93-5.35 11.93-11.93a11.86 11.86 0 0 0-3.49-8.44ZM12.08 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.88 9.88 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.91-9.92a9.86 9.86 0 0 1 7.02 2.91 9.86 9.86 0 0 1 2.9 7.02c0 5.47-4.45 9.91-9.92 9.91Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
                 </svg>
               </a>
             </div>

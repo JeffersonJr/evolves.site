@@ -13,7 +13,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { servicesData } from "@/data/services";
 import { casesData } from "@/data/cases";
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, ExternalLink } from "lucide-react";
 
 export const Route = createFileRoute("/$locale/services/$slug")({
   loader: ({ params }) => {
@@ -119,6 +119,57 @@ function ServicePage() {
           </div>
 
           <div className="h-px w-full bg-border/60 mb-16" />
+
+          {service.slug === "branding-design" && (
+            <section className="mb-20" aria-labelledby="branding-cases-title">
+              <div className="max-w-3xl mb-8">
+                <p className="eyebrow">Trabalho de marca</p>
+                <h2 id="branding-cases-title" className="section-heading mt-3">
+                  Identidades pensadas para cada negócio
+                </h2>
+                <p className="section-lead mt-4">
+                  Cada projeto parte da realidade da marca e transforma estratégia em uma identidade visual acompanhada de orientações para seu uso.
+                </p>
+              </div>
+              <div className="grid gap-4 md:grid-cols-3">
+                {[
+                  { name: "Espaço Kura", kind: "Bem-estar e terapias", theme: "kura", image: "/images/cases/kura-terapias-naturais.webp", imageAlt: "Prévia do site Espaço Kura", website: "https://www.kuraterapiasnaturais.com.br/", manual: "https://manual.evolves.site/brand/espa%C3%A7o-kura" },
+                  { name: "Jhali", kind: "Branding e identidade visual", theme: "jhali", image: null, imageAlt: "", website: null, manual: "https://manual.evolves.site/brand/jhali" },
+                  { name: "Team Elfo", kind: "Branding e identidade visual", theme: "elfo", image: null, imageAlt: "", website: null, manual: "https://manual.evolves.site/brand/team-elfo" },
+                ].map((project, index) => (
+                  <article key={project.name} className="branding-case-card surface-panel group flex min-h-[410px] flex-col overflow-hidden transition-all duration-300">
+                    <div className={`branding-case-art branding-case-art--${project.theme}`}>
+                      {project.image ? (
+                        <img src={project.image} alt={project.imageAlt} loading="lazy" />
+                      ) : (
+                        <div className="branding-case-composition" aria-hidden="true">
+                          <span className="branding-case-orbit" />
+                          <span className="branding-case-stripe" />
+                          <span className="branding-case-shape" />
+                        </div>
+                      )}
+                      <span className="branding-case-index">0{index + 1} / 03</span>
+                      <span className="branding-case-tag">MANUAL DE IDENTIDADE VISUAL</span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-6 sm:p-7">
+                      <p className="eyebrow">{project.kind}</p>
+                      <h3 className="card-heading mt-2 text-2xl">{project.name}</h3>
+                      <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-border pt-3">
+                        <a href={project.manual} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-action hover:underline underline-offset-4">
+                          Ler manual de identidade visual<ExternalLink className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                        {project.website && (
+                          <a href={project.website} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground hover:text-action hover:underline underline-offset-4">
+                            Visitar site<ExternalLink className="h-4 w-4" aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Por que Escolher */}
           <div className="mb-16">

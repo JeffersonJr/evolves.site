@@ -255,7 +255,7 @@ export const DICTIONARY: Record<Language, Translations> = {
   "pt-BR": {
     nav: {
       services: "Serviços",
-      cases: "Casos de Estudo",
+      cases: "Cases de Sucesso",
       infrastructure: "Infraestrutura",
       pricing: "Planos",
       about: "Sobre",
@@ -290,7 +290,7 @@ export const DICTIONARY: Record<Language, Translations> = {
       metric4Desc: "Dependência de plugins ou temas lentos",
     },
     cases: {
-      eyebrow: "Casos de Estudo Internacionais",
+      eyebrow: "Cases de Sucesso Internacionais",
       title: "Projetados para competir em mercados exigentes.",
       description:
         "Projetos reais com métricas auditadas, arquitetura dedicada e resultados mensuráveis de negócio.",
@@ -299,7 +299,7 @@ export const DICTIONARY: Record<Language, Translations> = {
       solutionTitle: "A Solução de Engenharia",
       viewLive: "Ver Projeto ao Vivo",
       readFullCase: "Ler estudo completo",
-      viewAllCasesCta: "Ver Todos os Casos de Estudo",
+      viewAllCasesCta: "Ver Todos os Cases de Sucesso",
       transcontinentalTitle: "Presença Transcontinental",
       transcontinentalDesc:
         "Projetos ativos e entregues em múltiplos fusos horários:",
@@ -498,7 +498,7 @@ export const DICTIONARY: Record<Language, Translations> = {
   "pt-PT": {
     nav: {
       services: "Serviços",
-      cases: "Casos de Estudo",
+      cases: "Cases de Sucesso",
       infrastructure: "Infraestrutura",
       pricing: "Planos",
       about: "Sobre",
@@ -533,7 +533,7 @@ export const DICTIONARY: Record<Language, Translations> = {
       metric4Desc: "Dependência de plugins ou temas pesados",
     },
     cases: {
-      eyebrow: "Casos de Estudo Internacionais",
+      eyebrow: "Cases de Sucesso Internacionais",
       title: "Concebidos para competir em mercados exigentes.",
       description:
         "Projetos reais com métricas auditadas, arquitetura dedicada e resultados mensuráveis de negócio.",
@@ -542,7 +542,7 @@ export const DICTIONARY: Record<Language, Translations> = {
       solutionTitle: "A Solução de Engenharia",
       viewLive: "Ver Projeto ao Vivo",
       readFullCase: "Ler estudo completo",
-      viewAllCasesCta: "Ver Todos os Casos de Estudo",
+      viewAllCasesCta: "Ver Todos os Cases de Sucesso",
       transcontinentalTitle: "Presença Transcontinental",
       transcontinentalDesc:
         "Projetos ativos e entregues em múltiplos fusos horários:",
@@ -743,7 +743,7 @@ export const DICTIONARY: Record<Language, Translations> = {
   "en-US": {
     nav: {
       services: "Services",
-      cases: "Case Studies",
+      cases: "Success Stories",
       infrastructure: "Infrastructure",
       pricing: "Pricing",
       about: "About",
@@ -778,7 +778,7 @@ export const DICTIONARY: Record<Language, Translations> = {
       metric4Desc: "Bloated plugin or theme dependencies",
     },
     cases: {
-      eyebrow: "International Case Studies",
+      eyebrow: "International Success Stories",
       title: "Engineered to compete in demanding markets.",
       description:
         "Real production projects with audited metrics, dedicated architecture, and measurable business ROI.",
@@ -787,7 +787,7 @@ export const DICTIONARY: Record<Language, Translations> = {
       solutionTitle: "The Engineering Solution",
       viewLive: "View Live Application",
       readFullCase: "Read full study",
-      viewAllCasesCta: "Explore All Case Studies",
+      viewAllCasesCta: "Explore All Success Stories",
       transcontinentalTitle: "Transcontinental Operations",
       transcontinentalDesc:
         "Active clients and deployments across multiple timezones:",
@@ -987,7 +987,7 @@ export const DICTIONARY: Record<Language, Translations> = {
   "en-GB": {
     nav: {
       services: "Services",
-      cases: "Case Studies",
+      cases: "Success Stories",
       infrastructure: "Infrastructure",
       pricing: "Pricing",
       about: "About",
@@ -1022,7 +1022,7 @@ export const DICTIONARY: Record<Language, Translations> = {
       metric4Desc: "Bloated plugin or theme dependencies",
     },
     cases: {
-      eyebrow: "International Case Studies",
+      eyebrow: "International Success Stories",
       title: "Engineered to compete in demanding markets.",
       description:
         "Real production projects with audited metrics, dedicated architecture, and measurable business ROI.",
@@ -1031,7 +1031,7 @@ export const DICTIONARY: Record<Language, Translations> = {
       solutionTitle: "The Engineering Solution",
       viewLive: "View Live Application",
       readFullCase: "Read full study",
-      viewAllCasesCta: "Explore All Case Studies",
+      viewAllCasesCta: "Explore All Success Stories",
       transcontinentalTitle: "Transcontinental Operations",
       transcontinentalDesc:
         "Active clients and deployments across multiple timezones:",
@@ -1234,7 +1234,7 @@ export const DICTIONARY: Record<Language, Translations> = {
   es: {
     nav: {
       services: "Servicios",
-      cases: "Casos de Estudio",
+      cases: "Casos de Éxito",
       infrastructure: "Infraestructura",
       pricing: "Planes",
       about: "Nosotros",
@@ -1269,7 +1269,7 @@ export const DICTIONARY: Record<Language, Translations> = {
       metric4Desc: "Sin dependencias de plugins pesados",
     },
     cases: {
-      eyebrow: "Casos de Estudio Internacionales",
+      eyebrow: "Casos de Éxito Internacionales",
       title: "Diseñados para competir en mercados exigentes.",
       description:
         "Proyectos reales en producción con métricas auditadas, arquitectura dedicada y retorno comprobado.",
@@ -1278,7 +1278,7 @@ export const DICTIONARY: Record<Language, Translations> = {
       solutionTitle: "La Solución de Ingeniería",
       viewLive: "Ver Proyecto en Vivo",
       readFullCase: "Leer estudio completo",
-      viewAllCasesCta: "Ver Todos los Casos de Estudio",
+      viewAllCasesCta: "Ver Todos los Casos de Éxito",
       transcontinentalTitle: "Presencia Transcontinental",
       transcontinentalDesc:
         "Proyectos activos y entregados en múltiples husos horarios:",
@@ -1479,7 +1479,7 @@ export const DICTIONARY: Record<Language, Translations> = {
   fr: {
     nav: {
       services: "Services",
-      cases: "Études de Cas",
+      cases: "Réalisations",
       infrastructure: "Infrastructure",
       pricing: "Tarifs",
       about: "À propos",
@@ -1514,7 +1514,7 @@ export const DICTIONARY: Record<Language, Translations> = {
       metric4Desc: "Dépendance à des plugins lourds",
     },
     cases: {
-      eyebrow: "Études de Cas Internationales",
+      eyebrow: "Réalisations Internationales",
       title: "Conçus pour rivaliser sur les marchés les plus exigeants.",
       description:
         "Des projets en production réels avec métriques auditées, architecture dédiée et ROI d'affaires mesurable.",
@@ -1523,7 +1523,7 @@ export const DICTIONARY: Record<Language, Translations> = {
       solutionTitle: "La Solution d'Ingénierie",
       viewLive: "Voir le Site en Ligne",
       readFullCase: "Lire l'étude complète",
-      viewAllCasesCta: "Voir Toutes les Études de Cas",
+      viewAllCasesCta: "Voir Toutes les Réalisations",
       transcontinentalTitle: "Présence Transcontinentale",
       transcontinentalDesc:
         "Projets actifs et livrés sur plusieurs fuseaux horaires :",
@@ -1727,7 +1727,7 @@ export const DICTIONARY: Record<Language, Translations> = {
   it: {
     nav: {
       services: "Servizi",
-      cases: "Casi Studio",
+      cases: "Progetti di Successo",
       infrastructure: "Infrastruttura",
       pricing: "Piani",
       about: "Chi Siamo",
@@ -1762,7 +1762,7 @@ export const DICTIONARY: Record<Language, Translations> = {
       metric4Desc: "Dipendenze da plugin o temi pesanti",
     },
     cases: {
-      eyebrow: "Casi Studio Internazionali",
+      eyebrow: "Progetti di Successo Internazionali",
       title: "Progettati per competere nei mercati più esigenti.",
       description:
         "Progetti reali in produzione con metriche verificate, architettura dedicata e ROI d'impresa misurabile.",
@@ -1771,7 +1771,7 @@ export const DICTIONARY: Record<Language, Translations> = {
       solutionTitle: "La Soluzione Ingegneristica",
       viewLive: "Vedi Progetto Online",
       readFullCase: "Leggi lo studio completo",
-      viewAllCasesCta: "Vedi Tutti i Casi Studio",
+      viewAllCasesCta: "Vedi Tutti i Progetti di Successo",
       transcontinentalTitle: "Presenza Transcontinentale",
       transcontinentalDesc:
         "Progetti attivi e consegnati su fusi orari multipli:",

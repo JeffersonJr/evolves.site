@@ -253,6 +253,52 @@ export function Cases({ standalone = false }: { standalone?: boolean } = {}) {
           })}
         </div>
 
+        <section className="mt-20" aria-labelledby="brand-success-cases">
+          <div className="mb-7 max-w-3xl">
+            <p className="eyebrow">Branding e identidade visual</p>
+            <h3 id="brand-success-cases" className="section-heading mt-3">
+              Cases de sucesso com identidade própria
+            </h3>
+            <p className="section-lead mt-3">
+              Veja os manuais de identidade visual criados junto com cada projeto de branding.
+            </p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              { name: "Espaço Kura", type: "Bem-estar e terapias", theme: "kura", image: "/images/cases/kura-terapias-naturais.webp", alt: "Site do Espaço Kura", manual: "https://manual.evolves.site/brand/espa%C3%A7o-kura", website: "https://www.kuraterapiasnaturais.com.br/" },
+              { name: "Jhali", type: "Branding e identidade visual", theme: "jhali", image: null, alt: "", manual: "https://manual.evolves.site/brand/jhali", website: null },
+              { name: "Team Elfo", type: "Branding e identidade visual", theme: "elfo", image: null, alt: "", manual: "https://manual.evolves.site/brand/team-elfo", website: null },
+            ].map((project) => (
+              <article key={project.name} className="branding-case-card surface-panel overflow-hidden">
+                <div className={`branding-case-art branding-case-art--${project.theme}`}>
+                  {project.image ? <img src={project.image} alt={project.alt} loading="lazy" /> : (
+                    <div className="branding-case-composition" aria-hidden="true">
+                      <span className="branding-case-orbit" />
+                      <span className="branding-case-stripe" />
+                      <span className="branding-case-shape" />
+                    </div>
+                  )}
+                  <span className="branding-case-tag">MANUAL DE IDENTIDADE VISUAL</span>
+                </div>
+                <div className="p-6">
+                  <p className="eyebrow">{project.type}</p>
+                  <h4 className="card-heading mt-2 text-xl">{project.name}</h4>
+                  <div className="mt-4 flex flex-wrap gap-x-5 border-t border-border pt-3">
+                    <a href={project.manual} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-action hover:underline underline-offset-4">
+                      Ler manual<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                    {project.website && (
+                      <a href={project.website} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground hover:text-action hover:underline underline-offset-4">
+                        Visitar site<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <Link
           to="/$locale/contact"
           params={{ locale }}

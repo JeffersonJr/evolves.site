@@ -471,17 +471,17 @@ export const servicesData: ServiceItem[] = [
   {
     slug: "branding-design",
     icon: Palette,
-    title: "Branding B2B e Identidade Visual",
-    seoTitle: "Branding B2B e Identidade Visual para Empresas | Evolves",
+    title: "Branding, Logomarca e Manual de Identidade Visual",
+    seoTitle: "Branding, Logomarca e Manual de Identidade Visual | Evolves",
     seoDescription:
-      "Estratégia de marca e identidade visual para empresas B2B. Alinhe posicionamento, linguagem e sistema visual aos públicos e objetivos do negócio.",
-    text: "Branding B2B e identidade visual para empresas que precisam comunicar com clareza seu posicionamento e diferenciais.",
-    features: ["Logotipos", "Guia de estilo", "Identidade Visual"],
+      "Criação de branding, logomarca e manual de identidade visual para empresas. Uma marca estratégica, consistente e pronta para ser aplicada.",
+    text: "Criamos o branding, a logomarca e o manual de identidade visual em um processo integrado, da estratégia às regras de aplicação.",
+    features: ["Estratégia e posicionamento de marca", "Criação de logomarca e versões", "Paleta, tipografia e elementos gráficos", "Manual completo de identidade visual"],
     description:
-      "O branding B2B organiza como uma empresa se posiciona e se apresenta a clientes, parceiros e equipes. A Evolves trabalha estratégia e identidade visual para traduzir atributos e diferenciais em uma linguagem consistente, que pode ser aplicada no site, em apresentações e nos demais pontos de contato da marca.",
+      "Criamos marcas desde a estratégia até a aplicação visual. O projeto começa pelo entendimento do negócio, do público e do posicionamento desejado. A partir daí, desenvolvemos o conceito, a logomarca e o sistema visual, reunindo as decisões em um manual de identidade visual feito junto com o branding. O manual orienta o uso da marca em diferentes formatos e pontos de contato.",
     whyChooseUs: [
       "Posicionamento e identidade visual alinhados ao contexto de compra B2B.",
-      "Sistema visual documentado para orientar aplicações futuras.",
+      "Manual de identidade visual desenvolvido junto com a marca, com regras claras de aplicação.",
       "Conceitos apresentados e refinados com base nos objetivos do negócio.",
     ],
     process: [],
@@ -514,7 +514,7 @@ export const servicesData: ServiceItem[] = [
           },
           {
             id: 4,
-            title: "Design de Logotipo",
+            title: "Criação da Logomarca",
             detail:
               "Criação do símbolo principal com todas as suas variações de aplicação.",
           },
@@ -542,9 +542,9 @@ export const servicesData: ServiceItem[] = [
         steps: [
           {
             id: 7,
-            title: "Manual da Marca (Brandbook)",
+            title: "Manual de Identidade Visual",
             detail:
-              "Guia definitivo ensinando como usar a marca em qualquer cenário.",
+              "Documento criado junto com o branding para orientar versões, cores, tipografia, composição e aplicações da identidade.",
           },
           {
             id: 8,
@@ -557,9 +557,14 @@ export const servicesData: ServiceItem[] = [
     ],
     faq: [
       {
-        question: "O que faz parte de um projeto de branding B2B?",
+        question: "O que está incluído na criação de branding?",
         answer:
-          "Conforme o escopo, o projeto pode incluir diagnóstico, posicionamento, linguagem verbal, conceito visual, logotipo, paleta, tipografia e guia de aplicação. As entregas são definidas no briefing.",
+          "O projeto é definido no briefing e pode incluir estratégia e posicionamento, conceito criativo, criação da logomarca e suas versões, paleta de cores, tipografia, grafismos e manual de identidade visual desenvolvido junto com a marca.",
+      },
+      {
+        question: "O manual de identidade visual é entregue junto com o branding?",
+        answer:
+          "Sim. O manual é criado como parte do projeto de branding e documenta como aplicar a identidade visual com consistência. O conteúdo é adaptado às necessidades e aos pontos de contato da marca.",
       },
       {
         question: "Branding é o mesmo que criar um logotipo?",
