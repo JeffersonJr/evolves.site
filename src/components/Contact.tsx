@@ -1,3 +1,4 @@
+import { trackWhatsApp } from "@/lib/analytics";
 import { useEffect, useState, type FormEvent } from "react";
 import { Mail, MessageCircle, MapPin, ArrowRight, Send } from "lucide-react";
 import { toast } from "sonner";
@@ -56,6 +57,7 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
 
     const text = `Olá, vim pelo site da Evolves!\n\nNome: ${name}\nE-mail: ${email}\nAssunto: ${form.subject}\n\nMensagem:\n${message}`;
     const url = `https://wa.me/5513981326869?text=${encodeURIComponent(text)}`;
+    trackWhatsApp("contact_form");
     window.open(url, "_blank");
     toast.success("Abrindo WhatsApp para enviar a proposta diretamente.");
   }

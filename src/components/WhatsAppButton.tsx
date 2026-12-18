@@ -1,3 +1,4 @@
+import { trackWhatsApp } from "@/lib/analytics";
 import { useState } from "react";
 import { X } from "lucide-react";
 
@@ -24,6 +25,7 @@ export function WhatsAppButton() {
     e.preventDefault();
     const text = `Olá, vim pelo site da Evolves!\n\nNome: ${formData.name}\nE-mail: ${formData.email}\nAssunto: ${formData.subject}\n\n${formData.message}`;
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    trackWhatsApp("whatsapp_form");
     window.open(url, "_blank");
     setIsOpen(false);
     setFormData({ name: "", email: "", subject: subjects[0], message: "" });

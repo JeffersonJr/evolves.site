@@ -1,3 +1,4 @@
+import { trackWhatsApp } from "@/lib/analytics";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, MessageCircle, X } from "lucide-react";
 import { useI18n } from "@/contexts/I18nContext";
@@ -294,15 +295,17 @@ export function EvoAssistantPanel({
 
         {stage === "channels" && (
           <div className="space-y-2 pt-2">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-lg min-h-11 bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
+            <button
+              type="button"
+              onClick={() => {
+                trackWhatsApp("evo_assistant");
+                window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+              }}
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg min-h-11 bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
             >
               <MessageCircle className="h-4 w-4" />
               <span>{t.assistant.continueWhatsapp}</span>
-            </a>
+            </button>
             <button
               type="button"
               onClick={openContactForm}

@@ -2,6 +2,7 @@ import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import type { Locale } from "@/lib/i18n-urls";
 import { Navbar } from "@/components/Navbar";
+import { OPEN_COOKIE_PREFERENCES } from "@/lib/analytics";
 import { Footer } from "@/components/Footer";
 
 export const Route = createFileRoute("/$locale/cookies")({
@@ -13,7 +14,10 @@ function CookiesPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <main lang="pt-BR" className="flex-1 mx-auto max-w-4xl px-6 py-32 sm:py-40">
+      <main
+        lang="pt-BR"
+        className="flex-1 mx-auto max-w-4xl px-6 py-32 sm:py-40"
+      >
         <h1 className="mb-8 text-4xl font-semibold tracking-tight sm:text-5xl">
           Política de Cookies
         </h1>
@@ -45,9 +49,10 @@ function CookiesPage() {
               corretamente.
             </li>
             <li className="mb-2">
-              <strong>Cookies de Análise:</strong> Permitem anonimamente
-              monitorar o tráfego do site e como os usuários interagem com nosso
-              conteúdo.
+              <strong>Cookies de Análise:</strong> Os cookies opcionais do
+              Google Analytics permitem medir o tráfego e as interações com
+              nosso conteúdo. O Google Analytics só é ativado após sua
+              autorização.
             </li>
             <li className="mb-2">
               <strong>Cookies de Preferências:</strong> Armazenam informações
@@ -66,6 +71,16 @@ function CookiesPage() {
             cookies afetará a funcionalidade deste e de muitos outros sites que
             você visita.
           </p>
+
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(new Event(OPEN_COOKIE_PREFERENCES))
+            }
+            className="mt-6 min-h-11 cursor-pointer rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            Alterar preferências de cookies
+          </button>
 
           <p className="mt-8 text-sm text-muted-foreground">
             Esta política é efetiva a partir de Janeiro de 2024.

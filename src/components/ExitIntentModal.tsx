@@ -1,3 +1,4 @@
+import { trackWhatsApp } from "@/lib/analytics";
 import { useState, useEffect, useRef } from "react";
 import { X, ArrowUpRight, Sparkles } from "lucide-react";
 import { useI18n } from "@/contexts/I18nContext";
@@ -27,6 +28,7 @@ export function ExitIntentModal({
     e.preventDefault();
     const text = `${formData.name}\n${formData.email}\n\n${formData.message}`;
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    trackWhatsApp("exit_intent");
     window.open(url, "_blank");
     setSubmitted(true);
     closeTimer.current = setTimeout(dismiss, 1800);
