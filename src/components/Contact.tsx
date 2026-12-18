@@ -61,25 +61,21 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
   }
 
   const field =
-    "w-full rounded-xl border border-black/[0.08] bg-card px-4 py-3 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/50 focus:border-primary/60 focus:ring-1 focus:ring-primary/40 dark:border-white/[0.08] dark:bg-black/30 shadow-xs";
+    "w-full min-h-11 rounded-lg border border-input bg-card px-4 py-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-action focus:ring-1 focus:ring-ring";
 
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative border-t border-black/[0.08] bg-surface/20 py-24 sm:py-32 dark:border-white/[0.08]"
+      className="relative border-t border-border bg-surface py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-6">
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-black/[0.03] px-3 py-1 text-[11px] font-mono tracking-wider text-primary uppercase dark:border-white/[0.08] dark:bg-white/[0.03]">
-            <Send className="h-3 w-3" />
+        <div className="max-w-3xl">
+          <div className="eyebrow">
             <span>{t.contact.eyebrow}</span>
           </div>
 
-          <Heading
-            id="contact-heading"
-            className="mt-4 text-balance text-3xl font-medium tracking-tight sm:text-5xl text-foreground"
-          >
+          <Heading id="contact-heading" className="section-heading mt-4">
             {t.contact.title}
           </Heading>
           <p className="mt-3 text-base text-muted-foreground sm:text-lg">
@@ -87,19 +83,19 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-12">
+        <div className="mt-12 grid gap-6 md:grid-cols-12">
           {/* Direct Channels */}
           <div className="space-y-4 md:col-span-5">
-            <div className="rounded-2xl border border-black/[0.08] bg-card p-6 shadow-xs dark:border-white/[0.08] dark:bg-white/[0.02]">
-              <div className="flex items-center gap-3 text-primary mb-2">
+            <div className="border-b border-border py-6">
+              <div className="flex items-center gap-3 text-muted-foreground mb-2">
                 <Mail className="h-4 w-4" aria-hidden="true" />
-                <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
                   E-mail Corporativo
                 </span>
               </div>
               <a
                 href="mailto:contato@evolvestecnologia.com.br"
-                className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+                className="text-sm font-medium text-foreground hover:text-action transition-colors"
               >
                 contato@evolvestecnologia.com.br
               </a>
@@ -108,10 +104,10 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-black/[0.08] bg-card p-6 shadow-xs dark:border-white/[0.08] dark:bg-white/[0.02]">
-              <div className="flex items-center gap-3 text-emerald-600 dark:text-emerald-400 mb-2">
+            <div className="border-b border-border py-6">
+              <div className="flex items-center gap-3 text-muted-foreground mb-2">
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
                   WhatsApp Corporativo
                 </span>
               </div>
@@ -119,7 +115,7 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
                 href="https://wa.me/5513981326869"
                 target="_blank"
                 rel="noreferrer"
-                className="text-sm font-medium text-foreground hover:text-emerald-500 transition-colors font-mono"
+                className="text-sm font-medium text-foreground hover:text-action transition-colors font-mono"
               >
                 +55 (13) 98132-6869
               </a>
@@ -128,10 +124,10 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-black/[0.08] bg-card p-6 shadow-xs dark:border-white/[0.08] dark:bg-white/[0.02]">
-              <div className="flex items-center gap-3 text-primary mb-2">
+            <div className="border-b border-border py-6">
+              <div className="flex items-center gap-3 text-muted-foreground mb-2">
                 <MapPin className="h-4 w-4" aria-hidden="true" />
-                <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
                   {t.footer.opsTitle}
                 </span>
               </div>
@@ -148,12 +144,12 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
           {/* Contact Form */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-black/[0.08] bg-card p-7 md:col-span-7 shadow-xs space-y-5 dark:border-white/[0.08] dark:bg-white/[0.02]"
+            className="rounded-xl border border-border bg-card p-8 md:col-span-7 space-y-4"
           >
             <div>
               <label
                 htmlFor="name"
-                className="block text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-2"
+                className="block text-sm font-medium text-foreground mb-2"
               >
                 {t.contact.nameLabel}
               </label>
@@ -168,11 +164,11 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
               />
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-2"
+                  className="block text-sm font-medium text-foreground mb-2"
                 >
                   {t.contact.emailLabel}
                 </label>
@@ -190,7 +186,7 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
               <div>
                 <label
                   htmlFor="subject"
-                  className="block text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-2"
+                  className="block text-sm font-medium text-foreground mb-2"
                 >
                   {t.contact.subjectLabel}
                 </label>
@@ -206,7 +202,7 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
                     <option
                       key={s}
                       value={s}
-                      className="bg-zinc-900 text-white"
+                      className="bg-card text-foreground"
                     >
                       {s}
                     </option>
@@ -218,7 +214,7 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
             <div>
               <label
                 htmlFor="message"
-                className="block text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-2"
+                className="block text-sm font-medium text-foreground mb-2"
               >
                 {t.contact.messageLabel}
               </label>
@@ -235,7 +231,7 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
 
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-foreground py-3 text-xs font-medium text-background transition hover:opacity-90 shadow-sm cursor-pointer"
+              className="button-primary w-full cursor-pointer"
             >
               <span>{t.contact.submitButton}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

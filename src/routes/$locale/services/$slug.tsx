@@ -92,7 +92,7 @@ function ServicePage() {
           {/* Header */}
           <div className="mb-16 grid md:grid-cols-12 gap-8 items-start">
             <div className="md:col-span-7">
-              <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
+              <div className="mb-6 inline-flex h-12 w-12 items-center justify-center text-muted-foreground">
                 <Icon className="h-6 w-6" strokeWidth={1.75} />
               </div>
               <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-5xl text-foreground">
@@ -103,16 +103,16 @@ function ServicePage() {
               </p>
             </div>
 
-            <div className="md:col-span-5 rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-xs">
+            <div className="md:col-span-5 border-b border-border py-6 sm:p-8">
               <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground font-mono uppercase">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                <CheckCircle2 className="h-4 w-4 text-brand-green-ink" />
                 <span>Principais Entregáveis</span>
               </h3>
               <ul className="space-y-3">
                 {service.features.map((feature, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground/90"
+                    className="flex items-start gap-2 text-xs sm:text-sm text-foreground"
                   >
                     <span className="mt-1 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
                     <span>{feature}</span>
@@ -129,13 +129,10 @@ function ServicePage() {
             <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground mb-8 text-center">
               Diferenciais de Engenharia
             </h2>
-            <div className="grid sm:grid-cols-3 gap-5">
+            <div className="grid sm:grid-cols-3 gap-8 border-t border-border">
               {service.whyChooseUs.map((reason, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-3xl border border-border bg-card p-6 shadow-xs"
-                >
-                  <span className="font-mono text-2xl font-bold text-foreground/60 dark:text-foreground/50 mb-3 block">
+                <div key={idx} className="border-b border-border py-6">
+                  <span className="font-mono text-2xl font-bold text-muted-foreground mb-3 block">
                     0{idx + 1}
                   </span>
                   <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -152,16 +149,14 @@ function ServicePage() {
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground mb-10 text-center">
                 Fases de Execução
               </h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid sm:grid-cols-2 gap-6">
                 {service.phases.map((phase, pIdx) => (
                   <div
                     key={pIdx}
-                    className="rounded-2xl border border-border bg-surface/50 p-5 flex flex-col justify-between"
+                    className="rounded-xl border border-border bg-surface/50 p-4 flex flex-col justify-between"
                   >
                     <div>
-                      <span className="text-[10px] font-mono uppercase text-primary tracking-wider">
-                        Fase 0{pIdx + 1}
-                      </span>
+                      <span className="eyebrow">Fase 0{pIdx + 1}</span>
                       <h3 className="mt-2 text-sm font-semibold text-foreground">
                         {phase.name}
                       </h3>
@@ -180,7 +175,7 @@ function ServicePage() {
                               <span className="font-medium text-foreground block">
                                 {st.title}
                               </span>
-                              <span className="text-[11px] text-muted-foreground">
+                              <span className="text-xs text-muted-foreground">
                                 {st.detail}
                               </span>
                             </li>
@@ -206,7 +201,7 @@ function ServicePage() {
                 {service.faq.map((item) => (
                   <details
                     key={item.question}
-                    className="rounded-2xl border border-border bg-card p-5"
+                    className="rounded-xl border border-border bg-card p-4"
                   >
                     <summary className="cursor-pointer font-medium">
                       {item.question}
@@ -221,7 +216,7 @@ function ServicePage() {
           )}
 
           {/* CTA Box */}
-          <div className="relative mt-20 overflow-hidden rounded-3xl border border-border bg-card p-8 sm:p-12 text-center shadow-[var(--shadow-card)]">
+          <div className="relative mt-20 overflow-hidden rounded-xl border border-border bg-card p-8 sm:p-12 text-center">
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground mb-3">
               Pronto para implementar essa solução?
             </h3>
@@ -232,7 +227,7 @@ function ServicePage() {
             <Link
               to="/$locale/contact"
               params={{ locale }}
-              className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-xs sm:text-sm font-medium text-background transition hover:opacity-90 shadow-xs"
+              className="button-primary"
             >
               <span>Solicitar Orçamento Técnico</span>
               <ArrowUpRight className="h-4 w-4" />

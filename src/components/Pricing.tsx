@@ -612,20 +612,16 @@ export function Pricing() {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="relative border-t border-black/[0.08] bg-surface/20 py-24 sm:py-32 dark:border-white/[0.08]"
+      className="relative border-t border-border bg-secondary py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-6">
         {/* Section Header */}
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-black/[0.03] px-3 py-1 text-[11px] font-mono tracking-wider text-primary uppercase dark:border-white/[0.08] dark:bg-white/[0.03]">
-            <Zap className="h-3 w-3" />
+        <div className="max-w-3xl">
+          <div className="eyebrow">
             <span>{t.pricing.eyebrow}</span>
           </div>
 
-          <h2
-            id="pricing-heading"
-            className="mt-4 text-balance text-3xl font-medium tracking-tight text-foreground sm:text-5xl"
-          >
+          <h2 id="pricing-heading" className="section-heading mt-4">
             {t.pricing.title}
           </h2>
           <p className="mt-3 text-base text-muted-foreground sm:text-lg">
@@ -633,9 +629,8 @@ export function Pricing() {
           </p>
 
           {/* Currency info badge — read only, auto-detected from region */}
-          <div className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-black/[0.08] bg-black/[0.03] px-4 py-1.5 dark:border-white/[0.08] dark:bg-white/[0.04]">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            <span className="text-[11px] font-mono text-muted-foreground">
+          <div className="mt-4 inline-flex items-center gap-2">
+            <span className="text-xs font-mono text-muted-foreground">
               {region === "BRL"
                 ? "Moeda exibida: Real Brasileiro (R$)"
                 : region === "USD"
@@ -648,19 +643,17 @@ export function Pricing() {
         </div>
 
         {/* Pricing Cards Grid */}
-        <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+        <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
           {plans.map((p) => (
             <div
               key={p.name}
-              className={`relative flex flex-col justify-between rounded-2xl border p-7 sm:p-8 transition-all duration-300 ${
-                p.highlight
-                  ? "border-primary/50 bg-primary/[0.03] ring-1 ring-primary/20 shadow-[0_0_30px_rgba(83,58,253,0.12)] lg:-translate-y-2 dark:border-primary/50 dark:bg-white/[0.04]"
-                  : "border-black/[0.08] bg-card hover:border-black/[0.14] dark:border-white/[0.08] dark:bg-white/[0.02] dark:hover:border-white/[0.14] dark:hover:bg-white/[0.03] shadow-xs"
+              className={`relative flex flex-col justify-between rounded-xl border p-6 sm:p-8 ${
+                p.highlight ? "border-action bg-card" : "border-border bg-card"
               }`}
             >
               {p.highlight && p.badge && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="rounded-full bg-primary px-3 py-0.5 text-[10px] font-mono font-medium uppercase tracking-wider text-primary-foreground shadow-sm">
+                  <span className="rounded-md border border-action bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
                     {p.badge}
                   </span>
                 </div>
@@ -671,27 +664,27 @@ export function Pricing() {
                   <h3 className="text-lg font-medium tracking-tight text-foreground">
                     {p.name}
                   </h3>
-                  <span className="rounded-full border border-black/[0.08] bg-black/[0.03] px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground dark:border-white/[0.08] dark:bg-white/[0.04]">
+                  <span className="text-xs font-mono text-muted-foreground">
                     {currencySymbol} {region}
                   </span>
                 </div>
 
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground min-h-[34px]">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground min-h-[40px]">
                   {p.target}
                 </p>
 
                 {/* Price block */}
-                <div className="mt-5 border-y border-black/[0.08] py-4 dark:border-white/[0.08]">
+                <div className="mt-4 border-y border-border py-4">
                   <p className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
                     {p.price}
                   </p>
-                  <p className="mt-0.5 text-[11px] font-mono text-muted-foreground">
+                  <p className="mt-0.5 text-xs font-mono text-muted-foreground">
                     {p.priceSub}
                   </p>
 
                   <div className="mt-3 flex items-baseline gap-1 text-xs font-mono text-foreground">
                     <span className="text-muted-foreground">+</span>
-                    <span className="font-medium text-primary text-sm">
+                    <span className="font-medium text-action text-sm">
                       {p.maintenance}
                     </span>
                     <span className="text-muted-foreground">
@@ -702,14 +695,14 @@ export function Pricing() {
                 </div>
 
                 {/* Feature Checklist */}
-                <ul className="mt-5 space-y-2.5">
+                <ul className="mt-4 space-y-2">
                   {p.features.map((feat) => (
                     <li
                       key={feat}
-                      className="flex items-start gap-2.5 text-xs text-foreground/85"
+                      className="flex items-start gap-2 text-sm text-foreground"
                     >
                       <Check
-                        className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5"
+                        className="h-3.5 w-3.5 text-muted-foreground shrink-0 mt-1"
                         strokeWidth={2}
                         aria-hidden="true"
                       />
@@ -719,22 +712,18 @@ export function Pricing() {
                 </ul>
               </div>
 
-              <div className="mt-7 pt-4 border-t border-black/[0.08] dark:border-white/[0.08]">
+              <div className="mt-8 pt-4 border-t border-border">
                 <a
                   href={p.ctaHref}
                   target="_blank"
                   rel="noreferrer"
-                  className={`flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-xs font-medium transition-all duration-200 ${
-                    p.highlight
-                      ? "bg-foreground text-background hover:opacity-90 shadow-sm"
-                      : "border border-black/[0.12] bg-card text-foreground hover:bg-black/[0.04] dark:border-white/[0.12] dark:bg-white/[0.04] dark:hover:bg-white/[0.08]"
-                  }`}
+                  className={`w-full ${p.highlight ? "button-primary" : "button-secondary"}`}
                 >
                   <span>{p.ctaText}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
 
-                <p className="mt-3 text-center text-[10px] font-mono text-muted-foreground">
+                <p className="mt-3 text-center text-xs font-mono text-muted-foreground">
                   {p.paymentNotes}
                 </p>
               </div>
@@ -743,10 +732,10 @@ export function Pricing() {
         </div>
 
         {/* Maintenance Recurrent Pillars Box */}
-        <div className="mt-14 rounded-2xl border border-black/[0.08] bg-card p-7 sm:p-9 shadow-xs dark:border-white/[0.08] dark:bg-white/[0.02]">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-black/[0.08] pb-6 dark:border-white/[0.08]">
+        <div className="mt-12 rounded-xl border border-border bg-card p-8 sm:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border pb-6">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-black/[0.08] bg-black/[0.03] text-emerald-600 dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-emerald-400">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-brand-green-ink">
                 <ShieldCheck className="h-4.5 w-4.5" />
               </div>
               <div>
@@ -763,7 +752,7 @@ export function Pricing() {
               </div>
             </div>
 
-            <span className="shrink-0 self-start sm:self-auto rounded-full border border-black/[0.08] bg-black/[0.03] px-3 py-1 text-[11px] font-mono text-muted-foreground dark:border-white/[0.08] dark:bg-white/[0.04]">
+            <span className="shrink-0 self-start sm:self-auto text-xs font-mono text-muted-foreground">
               99.99% Uptime SLA
             </span>
           </div>
@@ -774,15 +763,15 @@ export function Pricing() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-black/[0.06] bg-black/[0.02] p-4 transition-colors hover:border-black/[0.12] dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-white/[0.12]"
+                  className="rounded-xl border border-border bg-surface p-4 transition-colors hover:border-input"
                 >
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/[0.08] bg-black/[0.03] text-primary dark:border-white/[0.08] dark:bg-white/[0.04]">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-action">
                     <Icon className="h-4 w-4" strokeWidth={1.5} />
                   </div>
                   <p className="mt-3 text-xs font-medium text-foreground">
                     {item.title}
                   </p>
-                  <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
+                  <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
                     {item.desc}
                   </p>
                 </div>

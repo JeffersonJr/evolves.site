@@ -34,7 +34,7 @@ export function WhatsAppButton() {
       <button
         onClick={() => setIsOpen(true)}
         aria-label="Fale conosco no WhatsApp"
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-105"
+        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors "
       >
         <svg
           viewBox="0 0 24 24"
@@ -47,8 +47,8 @@ export function WhatsAppButton() {
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background/80 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-3xl border border-border bg-card p-6 animate-fade-up">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background/80 p-4">
+          <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 animate-fade-up">
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-xl font-semibold">
                 Fale com um Especialista
@@ -81,7 +81,7 @@ export function WhatsAppButton() {
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
-                  className="w-full rounded-xl border border-border bg-background px-4 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                  className="w-full rounded-xl border border-border bg-background px-4 py-2 text-sm focus:border-action focus:ring-1 focus:ring-ring outline-none"
                   placeholder="Seu nome"
                 />
               </div>
@@ -100,7 +100,7 @@ export function WhatsAppButton() {
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
-                  className="w-full rounded-xl border border-border bg-background px-4 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                  className="w-full rounded-xl border border-border bg-background px-4 py-2 text-sm focus:border-action focus:ring-1 focus:ring-ring outline-none"
                   placeholder="seu@email.com.br"
                 />
               </div>
@@ -117,7 +117,7 @@ export function WhatsAppButton() {
                   onChange={(e) =>
                     setFormData({ ...formData, subject: e.target.value })
                   }
-                  className="w-full rounded-xl border border-border bg-background px-4 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                  className="w-full rounded-xl border border-border bg-background px-4 py-2 text-sm focus:border-action focus:ring-1 focus:ring-ring outline-none"
                 >
                   {subjects.map((s) => (
                     <option key={s}>{s}</option>
@@ -138,13 +138,13 @@ export function WhatsAppButton() {
                   onChange={(e) =>
                     setFormData({ ...formData, message: e.target.value })
                   }
-                  className="w-full rounded-xl border border-border bg-background px-4 py-2 text-sm min-h-[100px] resize-none focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                  className="w-full rounded-xl border border-border bg-background px-4 py-2 text-sm min-h-[100px] resize-none focus:border-action focus:ring-1 focus:ring-ring outline-none"
                   placeholder="Descreva brevemente o seu projeto..."
                 />
               </div>
               <button
                 type="submit"
-                className="mt-2 w-full cursor-pointer rounded-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition-transform hover:scale-[1.02]"
+                className="mt-2 w-full cursor-pointer rounded-lg bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition-colors "
               >
                 Iniciar Conversa
               </button>

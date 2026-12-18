@@ -7,7 +7,7 @@ import logoWhite from "@/assets/evolves-logo-white.webp";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSelector } from "./LanguageSelector";
 import { useI18n } from "@/contexts/I18nContext";
-import { ArrowUpRight, X, Menu } from "lucide-react";
+import { ArrowRight, ArrowUpRight, X, Menu } from "lucide-react";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -50,20 +50,14 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50">
-        <nav
-          className={`mx-auto flex h-14 items-center justify-between px-4 transition-all duration-300 sm:px-6 lg:px-8 max-w-7xl ${
-            scrolled || open
-              ? "border-b border-black/[.06] bg-white/85 shadow-xs backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/85"
-              : "bg-transparent"
-          }`}
-        >
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
+        <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           {/* Brand */}
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             <Link
               to="/$locale"
               params={{ locale }}
-              className="flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-lg"
+              className="flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 rounded-lg"
               onClick={() => setOpen(false)}
               aria-label="Evolves - Ir para página inicial"
             >
@@ -94,21 +88,21 @@ export function Navbar() {
                 ®
               </span>
             </Link>
-
-            <span className="hidden xl:inline-block text-[11px] font-mono uppercase tracking-wider text-muted-foreground border-l border-border pl-3">
+            <span className="hidden min-[1600px]:inline-block text-[11px] font-mono uppercase tracking-wider text-muted-foreground border-l border-border pl-3">
               {t.nav.tagline}
             </span>
           </div>
 
           {/* Desktop nav links */}
-          <div className="hidden items-center gap-6 lg:gap-7 md:flex">
+          <div className="hidden items-center gap-4 xl:gap-6 xl:flex">
             {links.map((l) => (
               <Link
                 key={l.label}
                 to={l.to}
                 params={{ locale }}
                 hash={l.hash}
-                className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                activeOptions={{ exact: true, includeHash: true }}
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground [&[data-status=active]]:text-action"
               >
                 {l.label}
               </Link>
@@ -116,9 +110,9 @@ export function Navbar() {
           </div>
 
           {/* Right actions */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center justify-end gap-2">
             {/* Desktop only controls */}
-            <div className="hidden md:block">
+            <div className="hidden xl:block">
               <LanguageSelector />
             </div>
             <ThemeToggle />
@@ -126,16 +120,16 @@ export function Navbar() {
             <Link
               to="/$locale/contact"
               params={{ locale }}
-              className="hidden items-center gap-1.5 rounded-full border border-black/15 bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white transition-all hover:bg-zinc-800 dark:border-white/20 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white md:inline-flex"
+              className="button-primary hidden xl:inline-flex whitespace-nowrap"
             >
               <span>{t.nav.startProject}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
 
             {/* Hamburger — mobile only */}
             <button
               onClick={() => setOpen((v) => !v)}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-secondary text-foreground md:hidden focus:outline-none"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg transition-colors hover:bg-secondary text-foreground xl:hidden"
               aria-label={open ? "Fechar menu" : "Abrir menu"}
               aria-expanded={open}
               aria-controls="mobile-drawer"
@@ -154,7 +148,7 @@ export function Navbar() {
       {/* Scrim */}
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-foreground/10 backdrop-blur-sm md:hidden"
+          className="fixed inset-0 z-40 bg-foreground/15 xl:hidden"
           aria-hidden="true"
           onClick={() => setOpen(false)}
         />
@@ -167,15 +161,15 @@ export function Navbar() {
         role="dialog"
         aria-modal="true"
         aria-label="Navegação"
-        className={`fixed inset-x-0 top-14 z-40 md:hidden transition-all duration-300 ease-out ${
+        className={`fixed inset-x-0 top-16 z-40 xl:hidden transition-all duration-300 ease-out ${
           open
-            ? "pointer-events-auto translate-y-0 opacity-100"
-            : "pointer-events-none -translate-y-3 opacity-0"
+            ? "visible pointer-events-auto translate-y-0 opacity-100"
+            : "invisible pointer-events-none -translate-y-3 opacity-0"
         }`}
       >
-        <div className="mx-3 mt-1.5 overflow-hidden rounded-2xl border border-border bg-background/98 shadow-[var(--shadow-card)] backdrop-blur-2xl">
+        <div className="mx-3 mt-2 max-h-[calc(100dvh-5rem)] overflow-auto rounded-xl border border-border bg-background shadow-soft">
           {/* Controls row: Language */}
-          <div className="flex items-center justify-between border-b border-border/60 px-5 py-3">
+          <div className="flex items-center justify-between border-b border-border/60 px-4 py-3">
             <div className="flex items-center gap-2">
               <LanguageSelector />
             </div>
@@ -184,15 +178,14 @@ export function Navbar() {
 
           {/* Nav links */}
           <nav className="px-3 py-3">
-            {links.map((l, i) => (
+            {links.map((l) => (
               <Link
                 key={l.label}
                 to={l.to}
                 params={{ locale }}
                 hash={l.hash}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between rounded-xl px-3 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
-                style={{ animationDelay: `${i * 40}ms` }}
+                className="flex items-center justify-between rounded-lg px-4 py-3 text-sm font-medium text-foreground hover:bg-secondary"
               >
                 <span>{l.label}</span>
                 <ArrowUpRight
@@ -209,10 +202,10 @@ export function Navbar() {
               to="/$locale/contact"
               params={{ locale }}
               onClick={() => setOpen(false)}
-              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition-all hover:opacity-90"
+              className="button-primary w-full"
             >
               <span>{t.nav.startProject}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

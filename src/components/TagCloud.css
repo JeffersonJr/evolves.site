@@ -1,121 +1,35 @@
 .tag-cloud-container {
   width: 100%;
 }
-
 .tag-cloud-viewport {
-  width: 100%;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
 }
-
-.tag-cloud-track {
+.tag-cloud-list:first-child {
   display: flex;
-  width: max-content;
-  animation: tag-cloud-scroll 48s linear infinite;
-  will-change: transform;
-  transform: translate3d(0, 0, 0);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
 }
-
-.tag-cloud-list {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 2rem;
-  padding: 0 2rem 0 0;
-}
-
-.tag-cloud-item {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 0.65rem;
-  border: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
-  border-radius: 9999px;
-  background: color-mix(in oklab, var(--background) 82%, transparent);
-  padding: 0.55rem 1rem;
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
-  letter-spacing: -0.015em;
-  white-space: nowrap;
-  transition:
-    color 180ms ease,
-    border-color 180ms ease,
-    background-color 180ms ease;
-}
-
-.tag-cloud-item:hover {
-  border-color: color-mix(in oklab, var(--foreground) 20%, var(--border));
-  background: var(--background);
-  color: var(--foreground);
-}
-
+.tag-cloud-list[aria-hidden="true"],
 .tag-cloud-dot {
-  width: 0.25rem;
-  height: 0.25rem;
-  border-radius: 9999px;
-  background: currentColor;
-  opacity: 0.55;
+  display: none;
 }
-
-.tag-cloud-container:hover .tag-cloud-track,
-.tag-cloud-container:focus-within .tag-cloud-track {
-  animation-play-state: paused;
+.tag-cloud-item a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+  background: var(--card);
+  font-size: 0.875rem;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
 }
-
-@keyframes tag-cloud-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@media (min-width: 640px) {
-  .tag-cloud-item {
-    font-size: 0.9375rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tag-cloud-viewport {
-    overflow: visible;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .tag-cloud-track {
-    width: 100%;
-    animation: none;
-    transform: none;
-    will-change: auto;
-  }
-
-  .tag-cloud-list:first-child {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.625rem;
-    padding: 0 1rem;
-  }
-
-  .tag-cloud-list:nth-child(2) {
-    display: none;
-  }
+.tag-cloud-item a:hover {
+  background: var(--secondary);
+  color: var(--foreground);
 }

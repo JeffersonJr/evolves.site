@@ -7,7 +7,9 @@ import { ChevronDown, Check } from "lucide-react";
 export function LanguageSelector({ className = "" }: { className?: string }) {
   const { language, setLanguage, languages, currentLanguageOption } = useI18n();
   const navigate = useNavigate();
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -38,12 +40,12 @@ export function LanguageSelector({ className = "" }: { className?: string }) {
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-black/[0.03] px-2.5 py-1 text-xs font-mono transition-all hover:bg-black/[0.06] dark:border-white/10 dark:bg-white/[0.05] dark:hover:bg-white/[0.08] cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+        className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-foreground transition-colors hover:bg-secondary cursor-pointer"
       >
         <span className="text-sm leading-none" aria-hidden="true">
           {currentLanguageOption.flag}
         </span>
-        <span className="text-[11px] font-medium text-foreground">
+        <span className="text-xs font-medium text-foreground">
           {currentLanguageOption.short}
         </span>
         <ChevronDown
@@ -58,7 +60,7 @@ export function LanguageSelector({ className = "" }: { className?: string }) {
         <div
           role="listbox"
           aria-label="Selecionar Idioma"
-          className="absolute right-0 mt-1.5 w-48 origin-top-right rounded-2xl border border-border bg-background/95 p-1.5 shadow-[var(--shadow-card)] backdrop-blur-xl z-[120] animate-fade-up focus:outline-none"
+          className="absolute right-0 mt-1.5 w-48 origin-top-right rounded-lg border border-border bg-popover p-1.5 z-[120] animate-fade-up focus:outline-none"
         >
           {languages.map((item) => {
             const isSelected = item.code === language;
@@ -72,11 +74,13 @@ export function LanguageSelector({ className = "" }: { className?: string }) {
                   const nextLocale = languageToLocale(item.code);
                   setLanguage(item.code);
                   setOpen(false);
-                  void navigate({ href: switchLocalePath(pathname, nextLocale) });
+                  void navigate({
+                    href: switchLocalePath(pathname, nextLocale),
+                  });
                 }}
-                className={`flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-xs transition-colors cursor-pointer ${
+                className={`flex min-h-11 w-full items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors cursor-pointer ${
                   isSelected
-                    ? "bg-primary/10 text-primary font-medium"
+                    ? "bg-primary/10 text-action font-medium"
                     : "text-foreground hover:bg-secondary"
                 }`}
               >

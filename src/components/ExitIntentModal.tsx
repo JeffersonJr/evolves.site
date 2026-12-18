@@ -72,11 +72,7 @@ export function ExitIntentModal() {
       />
 
       {/* Panel */}
-      <div className="relative w-full max-w-xl animate-fade-up overflow-hidden rounded-2xl border border-border/60 bg-card shadow-[0_32px_80px_rgba(0,0,0,0.28)] dark:shadow-[0_32px_80px_rgba(0,0,0,0.6)]">
-
-        {/* Top gradient bar */}
-        <div className="h-[3px] w-full bg-gradient-to-r from-primary/0 via-primary to-primary/0" />
-
+      <div className="relative w-full max-w-xl animate-fade-up overflow-hidden rounded-xl border border-border/60 bg-card">
         {/* Close */}
         <button
           onClick={dismiss}
@@ -86,17 +82,16 @@ export function ExitIntentModal() {
           <X className="h-4 w-4" />
         </button>
 
-        <div className="px-7 pb-7 pt-7 sm:px-9 sm:pb-9 sm:pt-8">
-
+        <div className="px-8 pb-8 pt-8 sm:px-8 sm:pb-8 sm:pt-8">
           {/* Header */}
           <div className="flex items-start gap-4">
             {/* Icon accent */}
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-brand-blue-ink">
               <Sparkles className="h-5 w-5" strokeWidth={1.5} />
             </div>
 
             <div className="flex-1 min-w-0">
-              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-primary">
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-action">
                 {t.exitModal.eyebrow}
               </p>
               <h2
@@ -117,7 +112,7 @@ export function ExitIntentModal() {
           {submitted ? (
             /* Success state */
             <div className="flex flex-col items-center gap-3 py-8 text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500 ring-1 ring-emerald-500/20">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-green/10 text-brand-green-ink border border-brand-green/30">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -150,7 +145,7 @@ export function ExitIntentModal() {
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
-                  className="w-full rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 transition-all focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/15"
+                  className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-all focus:border-action focus:outline-none focus:ring-2 focus:ring-ring"
                   placeholder={t.exitModal.namePlaceholder}
                 />
                 <input
@@ -161,7 +156,7 @@ export function ExitIntentModal() {
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
-                  className="w-full rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 transition-all focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/15"
+                  className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-all focus:border-action focus:outline-none focus:ring-2 focus:ring-ring"
                   placeholder={t.exitModal.emailPlaceholder}
                 />
               </div>
@@ -174,7 +169,7 @@ export function ExitIntentModal() {
                   setFormData({ ...formData, message: e.target.value })
                 }
                 rows={3}
-                className="w-full resize-none rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 transition-all focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/15"
+                className="w-full resize-none rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-all focus:border-action focus:outline-none focus:ring-2 focus:ring-ring"
                 placeholder={t.exitModal.messagePlaceholder}
               />
 

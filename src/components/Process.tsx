@@ -1,5 +1,4 @@
 import { useI18n } from "@/contexts/I18nContext";
-import { GitCommit, ArrowRight, Layers } from "lucide-react";
 
 export function Process() {
   const { t } = useI18n();
@@ -35,20 +34,16 @@ export function Process() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative border-t border-black/[0.08] bg-background py-24 sm:py-32 dark:border-white/[0.08]"
+      className="relative border-t border-border bg-background py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto grid max-w-6xl gap-8 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         {/* Section Header */}
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-black/[0.03] px-3 py-1 text-[11px] font-mono tracking-wider text-primary uppercase dark:border-white/[0.08] dark:bg-white/[0.03]">
-            <Layers className="h-3 w-3" />
+        <div className="max-w-lg">
+          <div className="eyebrow">
             <span>{t.process.eyebrow}</span>
           </div>
 
-          <h2
-            id="process-heading"
-            className="mt-4 text-balance text-3xl font-medium tracking-tight text-foreground sm:text-5xl"
-          >
+          <h2 id="process-heading" className="section-heading mt-4">
             {t.process.title}
           </h2>
           <p className="mt-3 text-base text-muted-foreground sm:text-lg">
@@ -56,43 +51,27 @@ export function Process() {
           </p>
         </div>
 
-        {/* 4 Steps Timeline Grid */}
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, index) => (
-            <div
+        <ol className="border-t border-border">
+          {steps.map((s) => (
+            <li
               key={s.num}
-              className="group relative flex flex-col justify-between rounded-2xl border border-black/[0.08] bg-card p-7 transition-all duration-300 hover:border-black/[0.14] dark:border-white/[0.08] dark:bg-white/[0.02] dark:hover:border-white/[0.14] dark:hover:bg-white/[0.04] shadow-xs"
+              className="grid grid-cols-[3rem_1fr] gap-4 border-b border-border py-6"
             >
+              <span className="text-2xl font-medium tabular-nums text-muted-foreground">
+                {s.num}
+              </span>
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-2xl font-medium text-foreground/60 group-hover:text-primary transition-colors dark:text-foreground/50">
-                    {s.num}
-                  </span>
-                  <span className="rounded-full border border-black/[0.08] bg-black/[0.03] px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground dark:border-white/[0.08] dark:bg-white/[0.03]">
-                    {s.tag}
-                  </span>
-                </div>
-
-                <h3 className="mt-6 text-base font-medium tracking-tight text-foreground">
+                <p className="eyebrow">{s.tag}</p>
+                <h3 className="mt-2 text-lg font-semibold tracking-tight">
                   {s.title}
                 </h3>
-
-                <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground sm:text-base">
                   {s.description}
                 </p>
               </div>
-
-              <div className="mt-8 flex items-center justify-between border-t border-black/[0.06] pt-4 dark:border-white/[0.06]">
-                <span className="text-[10px] font-mono text-muted-foreground">
-                  {t.process.stepPrefix || "Etapa"} {index + 1} de 4
-                </span>
-                {index < 3 && (
-                  <ArrowRight className="h-3 w-3 text-muted-foreground group-hover:text-primary transition-colors hidden lg:block" />
-                )}
-              </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

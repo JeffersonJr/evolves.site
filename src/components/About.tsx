@@ -80,14 +80,14 @@ export function About() {
   return (
     <section id="about" className="overflow-hidden bg-background">
       {/* Stats Section */}
-      <div className="border-y border-border/60 bg-surface/40 py-14">
+      <div className="border-y border-border/60 bg-surface/40 py-12">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4 md:divide-x md:divide-border/60">
             {stats.map((stat, idx) => (
               <div key={idx} className="text-center md:px-6">
                 <div className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground mb-1">
                   {stat.value}
-                  <span className="text-primary font-normal ml-0.5">
+                  <span className="text-action font-normal ml-0.5">
                     {stat.suffix}
                   </span>
                 </div>
@@ -100,11 +100,11 @@ export function About() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
         {/* Mission / Vision Split */}
         <div className="grid md:grid-cols-2 gap-8 mb-28">
-          <div className="rounded-3xl border border-border bg-card p-8 sm:p-12 shadow-xs">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary mb-6">
+          <div className="rounded-xl border border-border bg-card p-8 sm:p-12">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-surface text-brand-blue-ink mb-6">
               <Target className="h-6 w-6" />
             </div>
             <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-3">
@@ -118,8 +118,8 @@ export function About() {
             </p>
           </div>
 
-          <div className="rounded-3xl border border-border bg-card p-8 sm:p-12 shadow-xs">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary mb-6">
+          <div className="rounded-xl border border-border bg-card p-8 sm:p-12">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-surface text-brand-blue-ink mb-6">
               <Lightbulb className="h-6 w-6" />
             </div>
             <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-3">
@@ -135,8 +135,8 @@ export function About() {
 
         {/* Methodology */}
         <div className="mb-28">
-          <div className="text-center mb-14">
-            <p className="text-xs font-mono uppercase tracking-widest text-primary mb-2">
+          <div className="text-center mb-12">
+            <p className="text-xs font-mono uppercase tracking-widest text-action mb-2">
               Metodologia
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
@@ -152,9 +152,9 @@ export function About() {
             {methodology.map((m) => (
               <div
                 key={m.step}
-                className="rounded-3xl border border-border bg-card p-7 shadow-xs"
+                className="rounded-xl border border-border bg-card p-8"
               >
-                <span className="font-mono text-2xl font-bold text-foreground/60 dark:text-foreground/50 mb-4 block">
+                <span className="font-mono text-2xl font-bold text-muted-foreground mb-4 block">
                   {m.step}
                 </span>
                 <h3 className="text-base font-semibold text-foreground mb-2">
@@ -170,8 +170,8 @@ export function About() {
 
         {/* Pillars Grid */}
         <div className="mb-28">
-          <div className="text-center mb-14">
-            <p className="text-xs font-mono uppercase tracking-widest text-primary mb-2">
+          <div className="text-center mb-12">
+            <p className="text-xs font-mono uppercase tracking-widest text-action mb-2">
               Engenharia & Ética
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
@@ -187,9 +187,9 @@ export function About() {
             {pillars.map((p) => (
               <div
                 key={p.title}
-                className="rounded-3xl border border-border bg-card p-8 transition-all hover:border-primary/40 hover:shadow-xs"
+                className="rounded-xl border border-border bg-card p-8 transition-all hover:border-brand-blue"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary mb-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-brand-blue-ink mb-4">
                   <p.icon className="h-5 w-5" />
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-2">
@@ -204,9 +204,9 @@ export function About() {
         </div>
 
         {/* CTA Banner */}
-        <div className="rounded-3xl border border-border bg-card p-8 sm:p-14 text-center shadow-[var(--shadow-card)]">
+        <div className="rounded-xl border border-border bg-card p-8 sm:p-12 text-center">
           <div className="mx-auto max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-widest text-primary mb-2">
+            <p className="text-xs font-mono uppercase tracking-widest text-action mb-2">
               Próximo Passo
             </p>
             <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-foreground mb-4">
@@ -221,7 +221,7 @@ export function About() {
                 to="/$locale"
                 params={{ locale }}
                 hash="contact"
-                className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-xs sm:text-sm font-medium text-background transition hover:opacity-90 shadow-sm"
+                className="button-primary"
               >
                 <span>Falar com Engenheiro</span>
                 <ArrowRight className="h-4 w-4" />

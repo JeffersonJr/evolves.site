@@ -52,7 +52,7 @@ export function BlogIndex({
       <Navbar />
       <main className="flex-1 mx-auto max-w-6xl px-6 py-32 sm:py-40">
         <div className="mb-12 text-center sm:text-left">
-          <h1 className="mb-4 text-5xl font-semibold tracking-tight sm:text-6xl">
+          <h1 className="mb-4 text-4xl font-semibold tracking-tight sm:text-6xl">
             {initialTerm
               ? `Resultados para “${initialTerm}”`
               : initialCategory
@@ -68,13 +68,13 @@ export function BlogIndex({
 
         {/* Search & Categories / Tags */}
         <div className="mb-12 flex flex-col gap-6">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link
               to="/$locale/blog"
               params={{ locale }}
               className={`text-sm font-medium transition-colors ${
                 !initialCategory
-                  ? "text-primary"
+                  ? "text-action"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -87,7 +87,7 @@ export function BlogIndex({
                 params={{ locale, categoria: toFriendlySlug(cat) }}
                 className={`text-sm font-medium transition-colors ${
                   initialCategory === cat
-                    ? "text-primary"
+                    ? "text-action"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -105,13 +105,13 @@ export function BlogIndex({
               value={searchQuery}
               maxLength={80}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="block w-full rounded-full border border-border bg-background py-2.5 pl-10 pr-24 text-sm outline-none transition focus:border-primary focus:ring-1 focus:ring-primary"
+              className="block w-full rounded-full border border-border bg-background py-2 pl-10 pr-24 text-sm outline-none transition focus:border-action focus:ring-1 focus:ring-ring"
               aria-label="Buscar artigos"
               placeholder="Buscar artigos..."
             />
             <button
               type="submit"
-              className="absolute inset-y-1.5 right-1.5 rounded-full bg-primary px-4 text-xs font-medium text-primary-foreground transition hover:brightness-105"
+              className="absolute inset-y-1.5 right-1.5 rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground transition hover:brightness-105"
             >
               Buscar
             </button>
@@ -153,26 +153,26 @@ export function BlogIndex({
             <Link
               to="/$locale/blog/$slug"
               params={{ locale, slug: featuredPost.slug }}
-              className="group flex flex-col gap-8 rounded-4xl bg-[#f5f5f7] p-6 transition-colors hover:bg-[#efeff2] dark:bg-surface dark:hover:bg-secondary/70 md:flex-row sm:p-10"
+              className="group flex flex-col gap-8 rounded-xl bg-card border border-border p-6 transition-colors hover:bg-surface dark:bg-surface dark:hover:bg-secondary/70 md:flex-row sm:p-10"
             >
               <div className="flex-1 flex flex-col justify-center">
                 <div className="flex items-center gap-3 mb-6">
-                  <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary ring-1 ring-primary/20">
+                  <span className="eyebrow">
                     Destaque · {featuredPost.category}
                   </span>
                   <span className="text-sm text-muted-foreground">
                     {featuredPost.readTime} leitura
                   </span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-bold mb-4 group-hover:text-primary transition-colors">
+                <h2 className="text-3xl sm:text-4xl font-bold mb-4 group-hover:text-action transition-colors">
                   {featuredPost.title}
                 </h2>
                 <p className="text-lg text-muted-foreground mb-8 line-clamp-3">
                   {featuredPost.excerpt}
                 </p>
-                <div className="flex items-center text-sm font-medium text-primary mt-auto">
+                <div className="flex items-center text-sm font-medium text-action mt-auto">
                   Ler artigo completo
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="ml-2 h-4 w-4 " />
                 </div>
               </div>
               <div className="flex-1 hidden md:block">
@@ -184,7 +184,7 @@ export function BlogIndex({
                   src={featuredPost.imageThumbnail}
                   alt={featuredPost.imageAlt}
                   title={featuredPost.title}
-                  className="w-full h-full object-cover rounded-3xl"
+                  className="w-full h-full object-cover rounded-xl"
                 />
               </div>
             </Link>
@@ -198,7 +198,7 @@ export function BlogIndex({
               Nenhum artigo encontrado.
             </p>
             <Link
-              className="mt-4 inline-block text-primary font-medium hover:underline"
+              className="mt-4 inline-block text-action font-medium hover:underline"
               to="/$locale/blog"
               params={{ locale }}
             >
@@ -212,7 +212,7 @@ export function BlogIndex({
                 key={post.slug}
                 to="/$locale/blog/$slug"
                 params={{ locale, slug: post.slug }}
-                className="group flex flex-col justify-between overflow-hidden rounded-3xl bg-[#f5f5f7] transition-colors hover:bg-[#efeff2] dark:bg-surface dark:hover:bg-secondary/70"
+                className="group flex flex-col justify-between overflow-hidden rounded-xl bg-card border border-border transition-colors hover:bg-surface dark:bg-surface dark:hover:bg-secondary/70"
               >
                 <div className="h-48 w-full shrink-0 overflow-hidden">
                   <img
@@ -223,19 +223,17 @@ export function BlogIndex({
                     src={post.imageThumbnail}
                     alt={post.imageAlt}
                     title={post.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover "
                   />
                 </div>
                 <div className="p-6 flex-1 flex flex-col">
                   <div className="flex items-center gap-2 mb-4">
-                    <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
-                      {post.category}
-                    </span>
+                    <span className="eyebrow">{post.category}</span>
                     <span className="text-xs text-muted-foreground">
                       {post.readTime} leitura
                     </span>
                   </div>
-                  <h2 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                  <h2 className="text-xl font-semibold mb-2 group-hover:text-action transition-colors line-clamp-2">
                     {post.title}
                   </h2>
                   <p className="text-sm text-muted-foreground line-clamp-3 mb-6">
@@ -244,8 +242,8 @@ export function BlogIndex({
                 </div>
                 <div className="px-6 pb-6 mt-auto">
                   <div className="flex items-center justify-between text-sm font-medium pt-4 border-t border-border/50">
-                    <span className="text-primary">Ler artigo</span>
-                    <ArrowRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-1" />
+                    <span className="text-action">Ler artigo</span>
+                    <ArrowRight className="h-4 w-4 text-action " />
                   </div>
                 </div>
               </Link>

@@ -16,7 +16,7 @@ export function CookieBanner() {
   if (!show) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.5)] sm:p-6">
+    <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background p-4 sm:p-6">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
         <p className="text-sm text-muted-foreground text-center sm:text-left">
           Nós usamos cookies para analisar o tráfego e melhorar sua experiência
@@ -24,7 +24,7 @@ export function CookieBanner() {
           <Link
             to="/$locale/privacy"
             params={{ locale }}
-            className="text-primary font-medium underline underline-offset-4 hover:text-primary/80"
+            className="text-action font-medium underline underline-offset-4 hover:text-action hover:decoration-2"
           >
             Política de Privacidade
           </Link>{" "}
@@ -32,7 +32,7 @@ export function CookieBanner() {
           <Link
             to="/$locale/cookies"
             params={{ locale }}
-            className="text-primary font-medium underline underline-offset-4 hover:text-primary/80"
+            className="text-action font-medium underline underline-offset-4 hover:text-action hover:decoration-2"
           >
             Política de Cookies
           </Link>
@@ -44,7 +44,7 @@ export function CookieBanner() {
               localStorage.setItem("cookies_accepted", "true");
               setShow(false);
             }}
-            className="whitespace-nowrap rounded-md bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="whitespace-nowrap rounded-lg bg-primary px-6 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
           >
             Aceitar e Continuar
           </button>

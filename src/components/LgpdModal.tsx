@@ -31,14 +31,14 @@ export function LgpdModal() {
 
   return (
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[300] w-[calc(100%-2rem)] max-w-xl animate-fade-up">
-      <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-card/95 px-5 py-4 backdrop-blur-xl sm:flex-row sm:items-center">
-        <Cookie className="h-5 w-5 text-primary shrink-0 mt-0.5 sm:mt-0" />
+      <div className="flex flex-col items-start gap-4 rounded-xl border border-border bg-card/95 px-4 py-4 sm:flex-row sm:items-center">
+        <Cookie className="h-5 w-5 text-action shrink-0 mt-0.5 sm:mt-0" />
         <p className="text-xs text-muted-foreground leading-relaxed flex-1">
           Usamos cookies para melhorar sua experiência.{" "}
           <Link
             to="/$locale/privacy"
             params={{ locale }}
-            className="text-primary font-medium underline underline-offset-2 hover:text-primary/80"
+            className="text-action font-medium underline underline-offset-2 hover:text-action hover:decoration-2"
           >
             Saiba mais
           </Link>
@@ -52,7 +52,7 @@ export function LgpdModal() {
           </button>
           <button
             onClick={accept}
-            className="cursor-pointer flex-1 sm:flex-none rounded-full bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground transition-transform hover:scale-[1.02]"
+            className="cursor-pointer flex-1 sm:flex-none rounded-lg bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground transition-colors "
           >
             Aceitar
           </button>

@@ -7,7 +7,7 @@
 /*
  * Evolves — Engineering-grade design system
  * Reference: Vercel, Stripe, Linear, Apple Developer
- * Mode: Dark-first with editorial light variant
+ * Mode: Light editorial, with an accessible dark alternative
  */
 
 @theme inline {
@@ -27,6 +27,12 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-action: var(--action);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-green: var(--brand-green);
+  --color-brand-blue-ink: var(--brand-blue-ink);
+  --color-brand-green-ink: var(--brand-green-ink);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -53,117 +59,73 @@
     monospace;
   /* font-display:optional prevents invisible text / layout shift from font swap */
 
-  /* Dark-tuned shadows — no heavy drop shadows, only diffuse glow */
-  --shadow-soft: 0 4px 24px -8px rgba(0, 0, 0, 0.5);
-  --shadow-card:
-    0 0 0 1px rgba(255, 255, 255, 0.06), 0 8px 32px -8px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 60px -20px rgba(83, 58, 253, 0.4);
-  --shadow-glow-cyan: 0 0 40px -16px rgba(0, 112, 243, 0.35);
+  --shadow-soft: 0 2px 8px rgb(24 28 32 / 0.06);
+  --shadow-card: 0 1px 3px rgb(24 28 32 / 0.06);
 }
 
-/* ── LIGHT MODE (editorial clean) ── */
+/* Neutral surfaces with accessible brand accents. */
 :root {
-  --radius: 0.875rem;
-
-  /* Apple #FBFBFD editorial white */
-  --background: oklch(0.993 0.001 264);
-  --foreground: oklch(0.1 0.008 264);
-
-  --card: oklch(0.99 0.001 264);
-  --card-foreground: oklch(0.1 0.008 264);
-
-  --popover: oklch(0.99 0.001 264);
-  --popover-foreground: oklch(0.1 0.008 264);
-
-  /* Indigo/Violet accent — #533AFD mapped to oklch */
-  --primary: oklch(0.52 0.24 271);
-  --primary-foreground: oklch(0.99 0 0);
-
-  --secondary: oklch(0.96 0.002 264);
-  --secondary-foreground: oklch(0.22 0.006 264);
-
-  --surface: oklch(0.97 0.002 264);
-  --surface-foreground: oklch(0.1 0.008 264);
-
-  --muted: oklch(0.96 0.002 264);
-  --muted-foreground: oklch(0.28 0.01 264);
-
-  --accent: oklch(0.94 0.03 271);
-  --accent-foreground: oklch(0.45 0.22 271);
-
-  --surface-dark: oklch(0.12 0.012 264);
-  --surface-dark-foreground: oklch(0.97 0 0);
-
-  --destructive: oklch(0.6 0.22 25);
-  --destructive-foreground: oklch(0.99 0 0);
-
-  /* Hairline borders — ultra-subtle */
-  --border: oklch(0.91 0.003 264);
-  --input: oklch(0.91 0.003 264);
-  --ring: oklch(0.52 0.24 271);
-
-  /* Hero gradient: subtle violet blush */
-  --gradient-hero: radial-gradient(
-    ellipse 80% 50% at 50% -10%,
-    oklch(0.92 0.04 271 / 0.5) 0%,
-    transparent 60%
-  );
-  /* Primary brand gradient: Indigo → Blue */
-  --gradient-primary: linear-gradient(
-    135deg,
-    oklch(0.52 0.24 271) 0%,
-    oklch(0.55 0.22 250) 100%
-  );
+  --radius: 0.5rem;
+  --background: #fafafa;
+  --foreground: #182028;
+  --card: #ffffff;
+  --card-foreground: #182028;
+  --popover: #ffffff;
+  --popover-foreground: #182028;
+  --brand-blue: #3c91bb;
+  --brand-green: #17cba2;
+  --brand-blue-ink: #1d5b79;
+  --brand-green-ink: #08765c;
+  --primary: #1d5b79;
+  --primary-foreground: #ffffff;
+  --primary-hover: #16465e;
+  --action: #1d5b79;
+  --secondary: #eef1f3;
+  --secondary-foreground: #182028;
+  --surface: #f4f6f7;
+  --surface-foreground: #182028;
+  --muted: #eef1f3;
+  --muted-foreground: #56616b;
+  --accent: #e8f1f6;
+  --accent-foreground: #1d5b79;
+  --surface-dark: #172128;
+  --surface-dark-foreground: #f9fafb;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #dfe4e7;
+  --input: #909ba5;
+  --ring: #1d5b79;
 }
-
-/* ── DARK MODE (Vercel/Linear deep dark) ── */
 .dark {
-  /* Deep engineering dark: #0B0F17 mapped */
-  --background: oklch(0.1 0.008 264);
-  --foreground: oklch(0.97 0.002 264);
-
-  /* Cards: 1 stop lighter than background */
-  --card: oklch(0.135 0.01 264);
-  --card-foreground: oklch(0.97 0.002 264);
-
-  --popover: oklch(0.135 0.01 264);
-  --popover-foreground: oklch(0.97 0.002 264);
-
-  /* Indigo accent brightened for dark bg */
-  --primary: oklch(0.68 0.2 271);
-  --primary-foreground: oklch(0.08 0 0);
-
-  --secondary: oklch(0.18 0.008 264);
-  --secondary-foreground: oklch(0.97 0.002 264);
-
-  --surface: oklch(0.15 0.009 264);
-  --surface-foreground: oklch(0.97 0.002 264);
-
-  --muted: oklch(0.18 0.008 264);
-  --muted-foreground: oklch(0.7 0.008 264);
-
-  --accent: oklch(0.22 0.05 271);
-  --accent-foreground: oklch(0.85 0.08 271);
-
-  --destructive: oklch(0.6 0.22 25);
-  --destructive-foreground: oklch(0.99 0 0);
-
-  /* Hairline borders: rgba(255,255,255,0.08) */
-  --border: oklch(0.28 0.006 264);
-  --input: oklch(0.22 0.008 264);
-  --ring: oklch(0.68 0.2 271);
-
-  /* Hero: upward indigo radial, Vercel-style */
-  --gradient-hero: radial-gradient(
-    ellipse 80% 50% at 50% 100%,
-    oklch(0.52 0.24 271 / 0.18) 0%,
-    transparent 60%
-  );
-  --gradient-primary: linear-gradient(
-    135deg,
-    oklch(0.68 0.2 271) 0%,
-    oklch(0.6 0.22 250) 100%
-  );
+  --background: #10171c;
+  --foreground: #f4f6f7;
+  --card: #192329;
+  --card-foreground: #f4f6f7;
+  --popover: #192329;
+  --popover-foreground: #f4f6f7;
+  --brand-blue: #3c91bb;
+  --brand-green: #17cba2;
+  --brand-blue-ink: #8acbe8;
+  --brand-green-ink: #66dfbc;
+  --primary: #8acbe8;
+  --primary-foreground: #10171c;
+  --primary-hover: #b7ddf0;
+  --action: #8acbe8;
+  --secondary: #26323a;
+  --secondary-foreground: #f4f6f7;
+  --surface: #151e24;
+  --surface-foreground: #f4f6f7;
+  --muted: #26323a;
+  --muted-foreground: #b4c0c8;
+  --accent: #233d4b;
+  --accent-foreground: #b7ddf0;
+  --surface-dark: #10171c;
+  --surface-dark-foreground: #f4f6f7;
+  --destructive: #ffb4ab;
+  --destructive-foreground: #531b16;
+  --border: #33434d;
+  --input: #71818c;
+  --ring: #8acbe8;
 }
 
 @layer base {
@@ -182,10 +144,16 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    line-height: 1.6;
     font-feature-settings:
       "kern" 1,
       "liga" 1,
       "calt" 1;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 
   /* Engineering mono class for labels/badges */
@@ -204,43 +172,68 @@
   text-wrap: balance;
 }
 
-/* Indigo/Blue gradient text — used on hero headline accents */
-@utility gradient-text {
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+@utility section-heading {
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  line-height: 1.13;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
-
-@utility bg-gradient-primary {
-  background: var(--gradient-primary);
+@utility eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--muted-foreground);
 }
-
-/* Hero radial glow from bottom */
-@utility hero-glow {
-  background: var(--gradient-hero);
+@utility button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: 1px solid var(--brand-blue-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 150ms ease;
+  &:hover {
+    background: var(--primary-hover);
+  }
 }
-
-/* Glass nav — backdrop-filter: blur(16px) as spec */
-@utility glass-nav {
-  background: oklch(0.1 0.008 264 / 0.75);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border-bottom: 1px solid oklch(1 0 0 / 0.06);
+@utility button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 150ms ease;
+  &:hover {
+    background: var(--secondary);
+  }
 }
-
-@utility glass-nav-light {
-  background: oklch(0.993 0.001 264 / 0.82);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border-bottom: 1px solid oklch(0 0 0 / 0.06);
-}
-
-/* Bento card glow on hover */
-@utility bento-glow {
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+@utility action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--input);
+  &:hover {
+    color: var(--action);
+  }
 }
 
 /* ── Animations (strictly GPU composited: translate3d, opacity) ── */
@@ -265,18 +258,6 @@
   }
 }
 
-@keyframes pulse-dot {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale3d(1, 1, 1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale3d(0.92, 0.92, 1);
-  }
-}
-
 @utility animate-fade-up {
   animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: transform, opacity;
@@ -287,43 +268,18 @@
   will-change: opacity;
 }
 
-/* Animated status dot */
-@utility pulse-dot {
-  animation: pulse-dot 2s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
 /* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-fade-up,
   .animate-fade-in,
-  .shimmer-border,
   .tag-cloud-track {
     animation: none !important;
     opacity: 1;
     transform: none;
   }
-}
-
-/* ── GPU-composited ping override (Lighthouse: non-composited animations) ── */
-/* Replace Tailwind's scale()-based ping with scale3d so it runs on compositor */
-@keyframes ping-composited {
-  0% {
-    opacity: 0.75;
-    transform: scale3d(1, 1, 1);
-  }
-  75%,
-  100% {
-    opacity: 0;
-    transform: scale3d(2, 2, 1);
-  }
-}
-
-.animate-ping {
-  animation: ping-composited 1s cubic-bezier(0, 0, 0.2, 1) infinite;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  transform: translateZ(0);
 }
 
 /* ── CSS Containment for off-screen sections (CLS + paint performance) ── */
@@ -338,29 +294,41 @@ section {
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
-.blog-article-content p, .blog-article-content ul, .blog-article-content ol {
+.blog-article-content p,
+.blog-article-content ul,
+.blog-article-content ol {
   margin-block: 1rem;
 }
 .blog-article-content h2 {
   font-size: clamp(1.35rem, 3vw, 1.75rem);
   font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.35;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
   margin: 2.4rem 0 1rem;
   scroll-margin-top: 6rem;
 }
 .blog-article-content h3 {
   font-size: 1.15rem;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.2;
   margin: 1.65rem 0 0.6rem;
 }
-.blog-article-content ul { list-style: disc; padding-inline-start: 1.6rem; }
-.blog-article-content ol { list-style: decimal; padding-inline-start: 1.6rem; }
-.blog-article-content li + li { margin-top: 0.65rem; }
+.blog-article-content ul {
+  list-style: disc;
+  padding-inline-start: 1.6rem;
+}
+.blog-article-content ol {
+  list-style: decimal;
+  padding-inline-start: 1.6rem;
+}
+.blog-article-content li + li {
+  margin-top: 0.65rem;
+}
 .blog-article-content a {
-  color: var(--primary);
+  color: var(--action);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.blog-article-content img { height: auto; }
+.blog-article-content img {
+  height: auto;
+}

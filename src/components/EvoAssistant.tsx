@@ -8,7 +8,7 @@ type Stage = "services" | "other" | "other-details" | "name" | "channels";
 function EvoAvatar({ small = false }: { small?: boolean }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white shadow-sm ${small ? "h-8 w-8" : "h-12 w-12"}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground ${small ? "h-8 w-8" : "h-12 w-12"}`}
       aria-hidden="true"
     >
       <svg
@@ -32,11 +32,11 @@ function EvoAvatar({ small = false }: { small?: boolean }) {
           fill="white"
           fillOpacity=".96"
         />
-        <circle cx="15.5" cy="20" r="2" fill="#3978D8" />
-        <circle cx="24.5" cy="20" r="2" fill="#3978D8" />
+        <circle cx="15.5" cy="20" r="2" fill="var(--primary)" />
+        <circle cx="24.5" cy="20" r="2" fill="var(--primary)" />
         <path
           d="M15.5 25c1.2 1.4 2.7 2 4.5 2s3.3-.6 4.5-2"
-          stroke="#3978D8"
+          stroke="var(--primary)"
           strokeWidth="1.8"
           strokeLinecap="round"
         />
@@ -201,7 +201,7 @@ export function EvoAssistant() {
     <div className="fixed bottom-5 right-5 z-[150]">
       {open && (
         <section
-          className="absolute bottom-[4.5rem] right-0 flex h-[min(42rem,calc(100dvh-7.5rem))] w-[min(24rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl border border-border bg-background shadow-[0_20px_70px_-24px_rgba(15,23,42,.38)] backdrop-blur-2xl"
+          className="absolute bottom-[4.5rem] right-0 flex h-[min(42rem,calc(100dvh-7.5rem))] w-[min(24rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-xl border border-border bg-background"
           aria-label={t.assistant.agentTitle}
         >
           <header className="flex items-center gap-3 border-b border-border/70 px-4 py-3 bg-surface/50">
@@ -215,7 +215,7 @@ export function EvoAssistant() {
             <button
               type="button"
               onClick={restart}
-              className="rounded-full px-2.5 py-1 text-xs text-muted-foreground transition hover:bg-secondary hover:text-foreground cursor-pointer"
+              className="rounded-full px-2 py-1 text-xs text-muted-foreground transition hover:bg-secondary hover:text-foreground cursor-pointer"
             >
               {t.assistant.restart}
             </button>
@@ -259,7 +259,7 @@ export function EvoAssistant() {
                     key={service}
                     type="button"
                     onClick={() => chooseService(service)}
-                    className="flex w-full items-center justify-between rounded-xl border border-border bg-card px-3.5 py-2.5 text-left text-xs font-medium text-foreground transition hover:border-primary/50 hover:bg-secondary/60 cursor-pointer"
+                    className="flex min-h-11 w-full items-center justify-between rounded-xl border border-border bg-card px-4 py-2 text-left text-xs font-medium text-foreground transition hover:border-primary/50 hover:bg-secondary/60 cursor-pointer"
                   >
                     <span>{service}</span>
                     <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
@@ -275,7 +275,7 @@ export function EvoAssistant() {
                     key={opt}
                     type="button"
                     onClick={() => chooseOther(opt)}
-                    className="flex w-full items-center justify-between rounded-xl border border-border bg-card px-3.5 py-2.5 text-left text-xs font-medium text-foreground transition hover:border-primary/50 hover:bg-secondary/60 cursor-pointer"
+                    className="flex min-h-11 w-full items-center justify-between rounded-xl border border-border bg-card px-4 py-2 text-left text-xs font-medium text-foreground transition hover:border-primary/50 hover:bg-secondary/60 cursor-pointer"
                   >
                     <span>{opt}</span>
                     <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
@@ -292,12 +292,12 @@ export function EvoAssistant() {
                     value={customDetail}
                     onChange={(e) => setCustomDetail(e.target.value)}
                     placeholder={t.assistant.placeholder}
-                    className="flex-1 rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground focus:border-primary focus:outline-none"
+                    className="flex-1 rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground focus:border-action focus:outline-none"
                     autoFocus
                   />
                   <button
                     type="submit"
-                    className="rounded-xl bg-primary px-3 py-2 text-xs font-medium text-primary-foreground hover:brightness-105 cursor-pointer"
+                    className="rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground hover:brightness-105 cursor-pointer"
                   >
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
@@ -313,12 +313,12 @@ export function EvoAssistant() {
                     value={nameDraft}
                     onChange={(e) => setNameDraft(e.target.value)}
                     placeholder={t.contact.nameLabel}
-                    className="flex-1 rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground focus:border-primary focus:outline-none"
+                    className="flex-1 rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground focus:border-action focus:outline-none"
                     autoFocus
                   />
                   <button
                     type="submit"
-                    className="rounded-xl bg-primary px-3 py-2 text-xs font-medium text-primary-foreground hover:brightness-105 cursor-pointer"
+                    className="rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground hover:brightness-105 cursor-pointer"
                   >
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
@@ -332,7 +332,7 @@ export function EvoAssistant() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-medium text-white transition hover:brightness-105 shadow-xs"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg min-h-11 bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>{t.assistant.continueWhatsapp}</span>
@@ -340,7 +340,7 @@ export function EvoAssistant() {
                 <button
                   type="button"
                   onClick={openContactForm}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-xs font-medium text-foreground transition hover:bg-secondary cursor-pointer"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-xs font-medium text-foreground transition hover:bg-secondary cursor-pointer"
                 >
                   <span>{t.assistant.fillForm}</span>
                 </button>
@@ -358,10 +358,10 @@ export function EvoAssistant() {
         onClick={() => setOpen((prev) => !prev)}
         aria-label={t.assistant.agentTitle}
         aria-expanded={open}
-        className="relative flex h-14 w-14 items-center justify-center rounded-full border border-white/60 bg-white shadow-[0_8px_28px_-12px_rgba(15,23,42,.45)] transition-transform hover:scale-105 dark:border-border dark:bg-card cursor-pointer"
+        className="relative flex h-14 w-14 items-center justify-center rounded-full border border-white/60 bg-white shadow-soft transition-colors dark:border-border dark:bg-card cursor-pointer"
       >
         <EvoAvatar />
-        <span className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full border-2 border-background bg-emerald-500"></span>
+        <span className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full border-2 border-background bg-brand-green"></span>
       </button>
     </div>
   );

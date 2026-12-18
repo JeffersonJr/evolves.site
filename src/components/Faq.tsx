@@ -150,20 +150,16 @@ export function Faq() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative border-t border-black/[0.08] bg-background py-24 sm:py-32 dark:border-white/[0.08]"
+      className="relative border-t border-border bg-background py-16 sm:py-24"
     >
       <div className="mx-auto max-w-4xl px-6">
         {/* Section Header */}
-        <div className="text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-black/[0.03] px-3 py-1 text-[11px] font-mono tracking-wider text-primary uppercase dark:border-white/[0.08] dark:bg-white/[0.03]">
-            <HelpCircle className="h-3 w-3" />
+        <div>
+          <div className="eyebrow">
             <span>{t.faq.eyebrow}</span>
           </div>
 
-          <h2
-            id="faq-heading"
-            className="mt-4 text-balance text-3xl font-medium tracking-tight text-foreground sm:text-5xl"
-          >
+          <h2 id="faq-heading" className="section-heading mt-4">
             {t.faq.title}
           </h2>
           <p className="mt-3 text-base text-muted-foreground">
@@ -172,15 +168,15 @@ export function Faq() {
         </div>
 
         {/* Accordion Component */}
-        <div className="mt-12 rounded-2xl border border-black/[0.08] bg-card p-6 sm:p-8 shadow-xs dark:border-white/[0.08] dark:bg-white/[0.02]">
+        <div className="mt-8 border-t border-border">
           <Accordion type="single" collapsible className="w-full">
             {faqs.map((f) => (
               <AccordionItem
                 key={f.id}
                 value={f.id}
-                className="border-black/[0.06] py-2 dark:border-white/[0.06]"
+                className="border-border py-2"
               >
-                <AccordionTrigger className="text-left font-medium text-foreground hover:no-underline hover:text-primary transition-colors text-sm sm:text-base cursor-pointer">
+                <AccordionTrigger className="min-h-11 text-left font-medium text-foreground hover:no-underline hover:text-action transition-colors text-sm sm:text-base cursor-pointer">
                   {f.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-xs sm:text-sm text-muted-foreground leading-relaxed whitespace-pre-line pt-2 pb-4">
@@ -193,13 +189,13 @@ export function Faq() {
 
         {/* Extra question helper */}
         <div className="mt-8 flex items-center justify-center gap-2 text-xs text-muted-foreground">
-          <MessageSquare className="h-4 w-4 text-primary" />
+          <MessageSquare className="h-4 w-4 text-action" />
           <span>{t.faq.needHelp}</span>
           <a
             href="https://wa.me/5513981326869?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20espec%C3%ADfica%20antes%20de%20iniciar%20meu%20projeto%20com%20a%20Evolves."
             target="_blank"
             rel="noreferrer"
-            className="text-primary font-mono hover:underline"
+            className="text-action font-mono hover:underline"
           >
             {t.faq.chatWhatsapp}
           </a>

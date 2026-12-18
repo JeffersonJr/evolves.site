@@ -185,7 +185,7 @@ export function NotFoundGame() {
   const paletteRef = useRef({
     fg: "#111111",
     bg: "#ffffff",
-    primary: "#5b5bd6",
+    primary: "#1D5B79",
   });
   const rafRef = useRef(0);
   const lastRef = useRef(0);
@@ -291,7 +291,7 @@ export function NotFoundGame() {
         bg: resolveCssColor(canvasCs.backgroundColor, "#ffffff"),
         primary: resolveCssColor(
           swatch ? getComputedStyle(swatch).color : "",
-          "#5b5bd6",
+          "#1D5B79",
         ),
       };
     };
@@ -618,7 +618,7 @@ export function NotFoundGame() {
         <Link
           to="/$locale"
           params={{ locale }}
-          className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+          className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-action"
         >
           <ArrowLeft className="h-4 w-4" />
           Voltar para a Home
@@ -626,7 +626,7 @@ export function NotFoundGame() {
       </div>
 
       <div ref={wrapRef} className="absolute inset-0">
-        <span ref={primarySwatchRef} className="sr-only text-primary" />
+        <span ref={primarySwatchRef} className="sr-only text-action" />
         <canvas
           ref={canvasRef}
           className="block h-full w-full bg-background text-foreground"
@@ -637,7 +637,7 @@ export function NotFoundGame() {
         <div className="pointer-events-none absolute top-24 left-6 right-6 z-40 flex items-start justify-between font-mono text-sm tracking-widest text-foreground/80">
           <div>
             <p className="text-[11px] uppercase text-muted-foreground">Score</p>
-            <p className="text-2xl tabular-nums text-primary">{score}</p>
+            <p className="text-2xl tabular-nums text-action">{score}</p>
           </div>
           <div
             className="flex items-center gap-2 pt-5"
@@ -647,7 +647,7 @@ export function NotFoundGame() {
               <span
                 key={i}
                 className={`inline-block h-0 w-0 border-x-[5px] border-b-[10px] border-x-transparent ${
-                  i < lives ? "border-b-primary" : "border-b-border"
+                  i < lives ? "border-b-action" : "border-b-border"
                 }`}
               />
             ))}
@@ -658,7 +658,7 @@ export function NotFoundGame() {
       {!playing && !gameOver && (
         <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pt-20">
           <div className="max-w-xl text-center">
-            <h1 className="mb-4 text-8xl font-bold tracking-tighter text-primary sm:text-9xl">
+            <h1 className="mb-4 text-8xl font-bold tracking-tighter text-action sm:text-9xl">
               404
             </h1>
             <h2 className="mb-3 text-2xl font-bold sm:text-3xl">
@@ -672,7 +672,7 @@ export function NotFoundGame() {
             </p>
             <button
               onClick={startGame}
-              className="inline-flex items-center rounded-full bg-primary px-8 py-4 text-base font-bold text-primary-foreground shadow-xl shadow-primary/25 transition-all hover:scale-105 hover:bg-primary/90"
+              className="inline-flex items-center rounded-full bg-primary px-8 py-4 text-base font-bold text-primary-foreground transition-all hover:bg-primary-hover"
             >
               Jogar
             </button>
@@ -682,7 +682,7 @@ export function NotFoundGame() {
 
       {gameOver && (
         <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pt-20">
-          <div className="w-full max-w-md rounded-3xl border border-border bg-background/70 p-10 text-center shadow-[var(--shadow-card)] backdrop-blur-md">
+          <div className="w-full max-w-md rounded-xl border border-border bg-background p-10 text-center">
             <h2 className="mb-2 text-3xl font-bold">Nave destruída</h2>
             <p className="mb-8 text-muted-foreground">
               Os asteroides ficaram com a rota.
@@ -692,7 +692,7 @@ export function NotFoundGame() {
                 <p className="mb-1 text-sm font-medium text-muted-foreground">
                   Pontuação
                 </p>
-                <p className="text-5xl font-bold text-primary">{score}</p>
+                <p className="text-5xl font-bold text-action">{score}</p>
               </div>
               <div className="h-16 w-px bg-border" />
               <div>
@@ -706,7 +706,7 @@ export function NotFoundGame() {
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <button
                 onClick={startGame}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-3 text-sm font-bold text-primary-foreground transition-all hover:scale-105 hover:bg-primary/90 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-3 text-sm font-bold text-primary-foreground transition-all hover:bg-primary-hover sm:w-auto"
               >
                 <RefreshCcw className="h-4 w-4" />
                 Jogar de novo

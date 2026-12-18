@@ -10,12 +10,12 @@ export function Footer() {
   const locale = useLocale();
 
   return (
-    <footer className="relative border-t border-black/[0.08] bg-surface/30 text-foreground dark:border-white/[0.08]">
+    <footer className="relative border-t border-border bg-surface text-foreground">
       {/* Pre-Footer Action Block */}
       <div className="mx-auto max-w-6xl px-6 pt-20 pb-16">
-        <div className="relative overflow-hidden rounded-2xl border border-black/[0.08] bg-card p-8 sm:p-12 lg:p-16 shadow-[var(--shadow-card)] text-center dark:border-white/[0.08] dark:bg-white/[0.02]">
-          <div className="mx-auto max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-black/[0.03] px-3 py-1 text-[11px] font-mono tracking-wider text-primary uppercase dark:border-white/[0.08] dark:bg-white/[0.03]">
+        <div className="border-b border-border pb-10">
+          <div className="max-w-2xl">
+            <div className="eyebrow">
               <span>{t.footer.preTitle}</span>
             </div>
             <h2 className="mt-4 text-balance text-2xl font-medium tracking-tight sm:text-4xl text-foreground">
@@ -25,12 +25,12 @@ export function Footer() {
               {t.footer.preSub}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-4">
               <a
                 href="https://wa.me/5513981326869?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20proposta%20t%C3%A9cnica%20para%20o%20site%20da%20minha%20empresa."
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-xs font-medium text-background transition-all hover:opacity-90 shadow-sm"
+                className="button-primary"
               >
                 <span>{t.footer.btnWhatsapp}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -38,7 +38,7 @@ export function Footer() {
 
               <a
                 href="mailto:contato@evolvestecnologia.com.br"
-                className="inline-flex items-center gap-2 rounded-full border border-black/[0.12] bg-card px-6 py-3 text-xs font-medium text-foreground transition-all hover:bg-secondary dark:border-white/[0.12] dark:bg-white/[0.04] dark:hover:bg-white/[0.08]"
+                className="action-link"
               >
                 <Mail
                   className="h-3.5 w-3.5 text-muted-foreground"
@@ -59,7 +59,7 @@ export function Footer() {
             <Link
               to="/$locale"
               params={{ locale }}
-              className="inline-flex items-center gap-1 mb-4 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-lg"
+              className="inline-flex items-center gap-1 mb-4 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 rounded-lg"
               aria-label="Evolves - Ir para página inicial"
             >
               <img
@@ -94,20 +94,19 @@ export function Footer() {
               {t.footer.brandDesc}
             </p>
 
-            <div className="mt-5 flex items-center gap-2 text-xs font-mono text-muted-foreground">
+            <div className="mt-4 flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground">
               <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 [will-change:transform,opacity]"></span>
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-green"></span>
               </span>
               <span>{t.footer.systemStatus}</span>
             </div>
 
-            <div className="mt-6 flex items-center gap-2.5">
+            <div className="mt-6 flex items-center gap-2">
               <a
                 href="https://www.linkedin.com/company/71072104/"
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.08] bg-card text-muted-foreground hover:text-foreground hover:border-black/[0.16] dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-white/[0.16] transition-colors"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:text-foreground hover:border-input transition-colors"
                 aria-label="LinkedIn da Evolves"
               >
                 <Linkedin className="h-3.5 w-3.5" />
@@ -116,7 +115,7 @@ export function Footer() {
                 href="https://wa.me/5513981326869"
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.08] bg-card text-muted-foreground hover:text-emerald-500 hover:border-black/[0.16] dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-white/[0.16] transition-colors"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:text-action hover:border-input transition-colors"
                 aria-label="WhatsApp da Evolves"
               >
                 <svg
@@ -132,10 +131,10 @@ export function Footer() {
 
           {/* Nav links */}
           <div>
-            <h3 className="text-[11px] font-mono uppercase tracking-wider text-foreground mb-4">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-foreground mb-4">
               {t.footer.navTitle}
             </h3>
-            <ul className="space-y-2.5 text-xs text-muted-foreground">
+            <ul className="space-y-3 text-sm text-muted-foreground">
               <li>
                 <Link
                   to="/$locale"
@@ -207,10 +206,10 @@ export function Footer() {
 
           {/* Legal / Compliance */}
           <div>
-            <h3 className="text-[11px] font-mono uppercase tracking-wider text-foreground mb-4">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-foreground mb-4">
               {t.footer.complianceTitle}
             </h3>
-            <ul className="space-y-2.5 text-xs text-muted-foreground">
+            <ul className="space-y-3 text-sm text-muted-foreground">
               <li>
                 <Link
                   to="/$locale/privacy"
@@ -252,10 +251,10 @@ export function Footer() {
 
           {/* Regional coverage */}
           <div>
-            <h3 className="text-[11px] font-mono uppercase tracking-wider text-foreground mb-4">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-foreground mb-4">
               {t.footer.opsTitle}
             </h3>
-            <ul className="space-y-2.5 text-xs text-muted-foreground font-mono">
+            <ul className="space-y-3 text-sm text-muted-foreground font-mono">
               <li>🇵🇹 {t.footer.countryPT}</li>
               <li>🇬🇧 {t.footer.countryUK}</li>
               <li>🇧🇷 {t.footer.countryBR}</li>
@@ -268,9 +267,9 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-14 border-t border-black/[0.08] pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground font-mono dark:border-white/[0.08]">
+        <div className="mt-12 border-t border-border pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground font-mono">
           <p>{t.footer.copyright}</p>
-          <p className="text-[11px]">{t.footer.subCopyright}</p>
+          <p className="text-xs">{t.footer.subCopyright}</p>
         </div>
       </div>
     </footer>
