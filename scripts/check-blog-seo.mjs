@@ -44,6 +44,10 @@ for (const url of urls) {
   const path = new URL(url).pathname;
   const { status, html } = await render(path);
   assert.equal(status, 200, path);
+  assert(
+    !html.includes("YOUR_CLOUDFLARE_ANALYTICS_TOKEN"),
+    `unconfigured Cloudflare Web Analytics token: ${path}`,
+  );
   assert.deepEqual(canonical(html), [url], `canonical: ${path}`);
   assert(!robots(html).some((value) => value.includes("noindex")), path);
   assert.equal(
